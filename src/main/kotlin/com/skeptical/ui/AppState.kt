@@ -42,7 +42,10 @@ import com.skeptical.models.TweakSource
 import com.skeptical.models.TweakStatus
 import com.skeptical.models.User
 import com.skeptical.services.ActionResult
+import com.skeptical.services.InstalledProgram
 import com.skeptical.services.LiveSample
+import com.skeptical.services.RemovalService
+import com.skeptical.services.RemovalTarget
 import com.skeptical.tweaks.CatalogSnapshot
 import com.skeptical.util.AppLogger
 import com.skeptical.util.Format
@@ -218,6 +221,15 @@ class AppState(val container: AppContainer) {
     var accountMessage by mutableStateOf<String?>(null)
     var accountError by mutableStateOf<String?>(null)
 
+    // ---------------------------------------------------------------- force delete (programs / apps / features / capabilities)
+    var installedPrograms by mutableStateOf<List<InstalledProgram>?>(null); private set
+    var installedProgramsError by mutableStateOf<String?>(null); private set
+    var programsLoading by mutableStateOf(false); private set
+    /** Targets removed during this session and hidden until the refreshed discovery replaces them. */
+    var forceDeletedIds by mutableStateOf<Set<String>>(emptySet()); private set
+    val forceDeleting = mutableStateMapOf<String, Boolean>()
+    private var programsLoadedAt = 0L
+
     init {
         restoreSessionOnStart()
         scope.launch { loadCatalog() }
@@ -288,6 +300,7 @@ class AppState(val container: AppContainer) {
                 }
             }
             catalogSnapshot = snap
+            forceDeletedIds = emptySet()
         } catch (t: Throwable) {
             AppLogger.error("Catalog load failed", t)
             catalogError = t.message ?: "Catalog could not be loaded."
@@ -299,6 +312,87 @@ class AppState(val container: AppContainer) {
     fun reloadCatalog() {
         if (catalogLoading) return
         scope.launch { loadCatalog(force = true) }
+    }
+
+    // ================================================================ force delete
+
+    /** Loads the classic Windows "Apps & features" list (uninstall registry). Read-only. */
+    fun refreshPrograms(force: Boolean = false) {
+        if (programsLoading) return
+        if (!force && installedPrograms != null && System.currentTimeMillis() - programsLoadedAt < 60_000L) return
+        programsLoading = true
+        scope.launch {
+            try {
+                val list = withContext(io) { RemovalService.listInstalledPrograms() }
+                installedPrograms = list
+                installedProgramsError = null
+                programsLoadedAt = System.currentTimeMillis()
+            } catch (t: Throwable) {
+                installedProgramsError = t.message ?: "Could not read installed programs."
+            } finally {
+                programsLoading = false
+            }
+        }
+    }
+
+    /** Asks for confirmation, then force deletes exactly one item. */
+    fun requestForceDelete(target: RemovalTarget) {
+        if (forceDeleting.containsKey(target.id) || batchRunning) return
+        if (target is RemovalTarget.Program && target.program.requiresAdmin && !isAdmin) {
+            toast("Administrator privileges required", "Restart Skeptical as administrator to force delete a machine-wide program.", ToastKind.WARNING)
+            return
+        }
+        if ((target is RemovalTarget.Feature || target is RemovalTarget.Capability) && !isAdmin) {
+            toast("Administrator privileges required", "Restart Skeptical as administrator to force delete Windows features or capabilities.", ToastKind.WARNING)
+            return
+        }
+        val warning = when (target) {
+            is RemovalTarget.Program -> "This runs the program's uninstaller silently, stops its processes, deletes its uninstall entry and removes its install folder. Skeptical cannot undo this."
+            is RemovalTarget.AppPackage -> "This removes the app package for the current user and, with administrator rights, for all users and from the Windows image. Reinstalling needs Microsoft Store or the original installer."
+            is RemovalTarget.Feature -> "This disables the Windows feature and removes its files with DISM. Windows may need a restart. Turning the feature back on later needs Windows Update or install media."
+            is RemovalTarget.Capability -> "This removes the Windows capability with DISM. Adding it back later needs Windows Update or install media."
+        }
+        askConfirm(
+            ConfirmRequest(
+                title = "Force delete ${target.kindLabel}: ${target.title}?",
+                message = "$warning\n\nOnly this item is removed. If Windows protects it, Skeptical shows the error and changes nothing.",
+                confirmLabel = "Force delete",
+                danger = true,
+                showRestorePointOption = isAdmin && target !is RemovalTarget.AppPackage,
+                restorePointDefault = settings.autoRestorePoint,
+                onConfirm = { rp -> performForceDelete(target, rp) },
+            )
+        )
+    }
+
+    private fun performForceDelete(target: RemovalTarget, createRestorePoint: Boolean) {
+        if (forceDeleting.containsKey(target.id)) return
+        forceDeleting[target.id] = true
+        scope.launch {
+            try {
+                if (createRestorePoint) {
+                    val rp = withContext(io) { container.maintenance.createRestorePoint("Skeptical: before removing ${target.title.take(40)}") }
+                    if (!rp.ok) toast("Restore point was not created", rp.detail, ToastKind.WARNING)
+                }
+                val res = withContext(io) { RemovalService.forceDelete(target) }
+                if (res.ok) {
+                    forceDeletedIds = forceDeletedIds + target.id
+                    if (target is RemovalTarget.Program) installedPrograms = installedPrograms?.filterNot { it.id == target.program.id }
+                    toast("Force deleted: ${target.title}", listOf(res.message, res.detail).filter { it.isNotBlank() }.joinToString(" "), ToastKind.SUCCESS)
+                    reloadCatalog()
+                } else if (res.needsAdmin) {
+                    toast("Administrator privileges required", listOf(res.message, res.detail).filter { it.isNotBlank() }.joinToString(" "), ToastKind.WARNING)
+                } else {
+                    toast("Could not force delete: ${target.title}", listOf(res.message, res.detail).filter { it.isNotBlank() }.joinToString(" "), ToastKind.ERROR)
+                }
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (t: Throwable) {
+                toast("Could not force delete: ${target.title}", t.message ?: t.javaClass.simpleName, ToastKind.ERROR)
+            } finally {
+                forceDeleting.remove(target.id)
+            }
+        }
     }
 
     private fun startDashboardPolling() {
