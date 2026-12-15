@@ -1,0 +1,25 @@
+# Build output and local tooling
+build/
+.gradle/
+.kotlin/
+*.log
+
+# Packaged installers (too large for Git; rebuild with Gradle)
+Skeptical-*.exe
+Skeptical-*.msi
+
+# Local app data, tools and attachments
+.freebuff/
+.cloud-attachments/
+.local/
+.tmp/
+
+# Auth server dependencies
+server/node_modules/
+
+# IDE and OS files
+.idea/
+*.iml
+.vscode/
+Thumbs.db
+desktop.ini

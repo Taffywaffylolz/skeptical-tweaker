@@ -1,0 +1,402 @@
+[
+ {
+  "featureName": "TFTP",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "LegacyComponents",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "DirectPlay",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "SimpleTCP",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "Windows-Identity-Foundation",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "WCF-HTTP-Activation",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "WCF-NonHTTP-Activation",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "WCF-Services45",
+  "state": "Enabled"
+ },
+ {
+  "featureName": "WCF-HTTP-Activation45",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "WCF-TCP-Activation45",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "WCF-Pipe-Activation45",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "WCF-MSMQ-Activation45",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "WCF-TCP-PortSharing45",
+  "state": "Enabled"
+ },
+ {
+  "featureName": "MediaPlayback",
+  "state": "Enabled"
+ },
+ {
+  "featureName": "WindowsMediaPlayer",
+  "state": "Enabled"
+ },
+ {
+  "featureName": "Printing-PrintToPDFServices-Features",
+  "state": "Enabled"
+ },
+ {
+  "featureName": "Windows-Defender-Default-Definitions",
+  "state": "Enabled"
+ },
+ {
+  "featureName": "Printing-XPSServices-Features",
+  "state": "Enabled"
+ },
+ {
+  "featureName": "MSRDC-Infrastructure",
+  "state": "Enabled"
+ },
+ {
+  "featureName": "TelnetClient",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "SMB1Protocol-Deprecation",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "SearchEngine-Client-Package",
+  "state": "Enabled"
+ },
+ {
+  "featureName": "Microsoft-SnippingTool",
+  "state": "Enabled"
+ },
+ {
+  "featureName": "Microsoft-RemoteDesktopConnection",
+  "state": "Enabled"
+ },
+ {
+  "featureName": "TIFFIFilter",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "WorkFolders-Client",
+  "state": "Enabled"
+ },
+ {
+  "featureName": "Printing-Foundation-Features",
+  "state": "Enabled"
+ },
+ {
+  "featureName": "Printing-Foundation-InternetPrinting-Client",
+  "state": "Enabled"
+ },
+ {
+  "featureName": "Printing-Foundation-LPDPrintService",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "Printing-Foundation-LPRPortMonitor",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "MicrosoftWindowsPowerShellV2Root",
+  "state": "Enabled"
+ },
+ {
+  "featureName": "MicrosoftWindowsPowerShellV2",
+  "state": "Enabled"
+ },
+ {
+  "featureName": "Microsoft-Windows-Subsystem-Linux",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "Client-ProjFS",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "NetFx3",
+  "state": "DisabledWithPayloadRemoved"
+ },
+ {
+  "featureName": "IIS-WebServerRole",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-WebServer",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-CommonHttpFeatures",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-HttpErrors",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-HttpRedirect",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-ApplicationDevelopment",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-Security",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-RequestFiltering",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-NetFxExtensibility",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-NetFxExtensibility45",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-HealthAndDiagnostics",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-HttpLogging",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-LoggingLibraries",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-RequestMonitor",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-HttpTracing",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-URLAuthorization",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-IPSecurity",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-Performance",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-HttpCompressionDynamic",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-WebServerManagementTools",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-ManagementScriptingTools",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-IIS6ManagementCompatibility",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-Metabase",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "WAS-WindowsActivationService",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "WAS-ProcessModel",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "WAS-NetFxEnvironment",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "WAS-ConfigurationAPI",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-HostableWebCore",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-StaticContent",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-DefaultDocument",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-DirectoryBrowsing",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-WebDAV",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-WebSockets",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-ApplicationInit",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-ASPNET",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-ASPNET45",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-ASP",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-CGI",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-ISAPIExtensions",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-ISAPIFilter",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-ServerSideIncludes",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-CustomLogging",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-BasicAuthentication",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-HttpCompressionStatic",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-ManagementConsole",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-ManagementService",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-WMICompatibility",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-LegacyScripts",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-LegacySnapIn",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-FTPServer",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-FTPSvc",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "IIS-FTPExtensibility",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "MSMQ-Container",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "MSMQ-DCOMProxy",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "MSMQ-Server",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "MSMQ-HTTP",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "MSMQ-Multicast",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "MSMQ-Triggers",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "NetFx4-AdvSrvs",
+  "state": "Enabled"
+ },
+ {
+  "featureName": "NetFx4Extended-ASPNET45",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "SMB1Protocol",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "SMB1Protocol-Client",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "SMB1Protocol-Server",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "HypervisorPlatform",
+  "state": "Disabled"
+ },
+ {
+  "featureName": "VirtualMachinePlatform",
+  "state": "Disabled"
+ }
+]

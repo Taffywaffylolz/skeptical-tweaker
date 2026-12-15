@@ -1,0 +1,19 @@
+{
+  "name": "skeptical-auth",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hosted login and register API for the Skeptical desktop app",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "pg-mem": "^3.0.14"
+  }
+}

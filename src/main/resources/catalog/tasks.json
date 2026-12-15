@@ -1,0 +1,906 @@
+[
+ {
+  "taskPath": "\\",
+  "taskName": "BraveSoftwareUpdateTaskMachineCore{E7E5B340-6B20-4F4A-9768-4450AF66F315}"
+ },
+ {
+  "taskPath": "\\",
+  "taskName": "BraveSoftwareUpdateTaskMachineUA{BADB69EF-E656-48BD-A423-8B68151A3BA0}"
+ },
+ {
+  "taskPath": "\\",
+  "taskName": "CloudflareWARPServiceRecovery"
+ },
+ {
+  "taskPath": "\\",
+  "taskName": "MicrosoftEdgeUpdateTaskMachineCore1dd7148e60d9500"
+ },
+ {
+  "taskPath": "\\",
+  "taskName": "MicrosoftEdgeUpdateTaskMachineUA"
+ },
+ {
+  "taskPath": "\\",
+  "taskName": "npcapwatchdog"
+ },
+ {
+  "taskPath": "\\",
+  "taskName": "NvDriverUpdateCheckDaily_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}"
+ },
+ {
+  "taskPath": "\\",
+  "taskName": "NVIDIA App SelfUpdate_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}"
+ },
+ {
+  "taskPath": "\\",
+  "taskName": "OneDrive Reporting Task-S-1-5-21-660093416-487372159-2170515777-1001"
+ },
+ {
+  "taskPath": "\\",
+  "taskName": "OneDrive Standalone Update Task-S-1-5-21-660093416-487372159-2170515777-1001"
+ },
+ {
+  "taskPath": "\\",
+  "taskName": "OneDrive Startup Task-S-1-5-21-660093416-487372159-2170515777-1001"
+ },
+ {
+  "taskPath": "\\Microsoft\\VisualStudio\\Updates\\",
+  "taskName": "BackgroundDownload"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\.NET Framework\\",
+  "taskName": ".NET Framework NGEN v4.0.30319"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\.NET Framework\\",
+  "taskName": ".NET Framework NGEN v4.0.30319 64"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\.NET Framework\\",
+  "taskName": ".NET Framework NGEN v4.0.30319 64 Critical"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\.NET Framework\\",
+  "taskName": ".NET Framework NGEN v4.0.30319 Critical"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Active Directory Rights Management Services Client\\",
+  "taskName": "AD RMS Rights Policy Template Management (Automated)"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Active Directory Rights Management Services Client\\",
+  "taskName": "AD RMS Rights Policy Template Management (Manual)"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\AppID\\",
+  "taskName": "EDP Policy Manager"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\AppID\\",
+  "taskName": "PolicyConverter"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\AppID\\",
+  "taskName": "VerifiedPublisherCertStoreCheck"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Application Experience\\",
+  "taskName": "MareBackup"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Application Experience\\",
+  "taskName": "Microsoft Compatibility Appraiser"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Application Experience\\",
+  "taskName": "PcaPatchDbTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Application Experience\\",
+  "taskName": "PcaWallpaperAppDetect"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Application Experience\\",
+  "taskName": "ProgramDataUpdater"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Application Experience\\",
+  "taskName": "StartupAppTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\ApplicationData\\",
+  "taskName": "appuriverifierdaily"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\ApplicationData\\",
+  "taskName": "appuriverifierinstall"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\ApplicationData\\",
+  "taskName": "CleanupTemporaryState"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\ApplicationData\\",
+  "taskName": "DsSvcCleanup"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\AppListBackup\\",
+  "taskName": "Backup"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\AppListBackup\\",
+  "taskName": "BackupNonMaintenance"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\AppxDeploymentClient\\",
+  "taskName": "Pre-staged app cleanup"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\AppxDeploymentClient\\",
+  "taskName": "UCPD velocity"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Autochk\\",
+  "taskName": "Proxy"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\BitLocker\\",
+  "taskName": "BitLocker Encrypt All Drives"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\BitLocker\\",
+  "taskName": "BitLocker MDM policy Refresh"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Bluetooth\\",
+  "taskName": "UninstallDeviceTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\BrokerInfrastructure\\",
+  "taskName": "BgTaskRegistrationMaintenanceTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\CertificateServicesClient\\",
+  "taskName": "AikCertEnrollTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\CertificateServicesClient\\",
+  "taskName": "CryptoPolicyTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\CertificateServicesClient\\",
+  "taskName": "KeyPreGenTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\CertificateServicesClient\\",
+  "taskName": "SystemTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\CertificateServicesClient\\",
+  "taskName": "UserTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\CertificateServicesClient\\",
+  "taskName": "UserTask-Roam"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Chkdsk\\",
+  "taskName": "ProactiveScan"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Chkdsk\\",
+  "taskName": "SyspartRepair"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Clip\\",
+  "taskName": "ClipESU"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Clip\\",
+  "taskName": "ClipESUConsumer"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Clip\\",
+  "taskName": "ClipESUConsumerProcessECUpdate"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Clip\\",
+  "taskName": "ClipEsuConsumerProcessPreOrder"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Clip\\",
+  "taskName": "ClipEsuConsumerProcessRefund"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Clip\\",
+  "taskName": "EnableClipESU"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Clip\\",
+  "taskName": "License Validation"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\CloudExperienceHost\\",
+  "taskName": "CreateObjectTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\CloudRestore\\",
+  "taskName": "Backup"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\ConsentUX\\UnifiedConsent\\",
+  "taskName": "UnifiedConsentSyncTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\",
+  "taskName": "Consolidator"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\",
+  "taskName": "UsbCeip"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Data Integrity Scan\\",
+  "taskName": "Data Integrity Check And Scan"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Data Integrity Scan\\",
+  "taskName": "Data Integrity Scan"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Data Integrity Scan\\",
+  "taskName": "Data Integrity Scan for Crash Recovery"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Defrag\\",
+  "taskName": "ScheduledDefrag"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Device Information\\",
+  "taskName": "Device"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Device Information\\",
+  "taskName": "Device User"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Device Setup\\",
+  "taskName": "Metadata Refresh"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\DeviceDirectoryClient\\",
+  "taskName": "HandleCommand"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\DeviceDirectoryClient\\",
+  "taskName": "HandleWnsCommand"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\DeviceDirectoryClient\\",
+  "taskName": "IntegrityCheck"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\DeviceDirectoryClient\\",
+  "taskName": "LocateCommandUserSession"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\DeviceDirectoryClient\\",
+  "taskName": "RegisterDeviceAccountChange"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\DeviceDirectoryClient\\",
+  "taskName": "RegisterDeviceLocationRightsChange"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\DeviceDirectoryClient\\",
+  "taskName": "RegisterDevicePeriodic24"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\DeviceDirectoryClient\\",
+  "taskName": "RegisterDevicePolicyChange"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\DeviceDirectoryClient\\",
+  "taskName": "RegisterDeviceProtectionStateChanged"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\DeviceDirectoryClient\\",
+  "taskName": "RegisterDeviceSettingChange"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\DeviceDirectoryClient\\",
+  "taskName": "RegisterDeviceWnsFallback"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\DeviceDirectoryClient\\",
+  "taskName": "RegisterUserDevice"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Diagnosis\\",
+  "taskName": "RecommendedTroubleshootingScanner"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Diagnosis\\",
+  "taskName": "Scheduled"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\DirectX\\",
+  "taskName": "DirectXDatabaseUpdater"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\DirectX\\",
+  "taskName": "DXGIAdapterCache"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\DiskCleanup\\",
+  "taskName": "SilentCleanup"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\DiskDiagnostic\\",
+  "taskName": "Microsoft-Windows-DiskDiagnosticDataCollector"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\DiskDiagnostic\\",
+  "taskName": "Microsoft-Windows-DiskDiagnosticResolver"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\DiskFootprint\\",
+  "taskName": "Diagnostics"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\DiskFootprint\\",
+  "taskName": "StorageSense"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\DUSM\\",
+  "taskName": "dusmtask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\EDP\\",
+  "taskName": "EDP App Launch Task"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\EDP\\",
+  "taskName": "EDP Auth Task"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\EDP\\",
+  "taskName": "EDP Inaccessible Credentials Task"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\EDP\\",
+  "taskName": "StorageCardEncryption Task"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\EnterpriseMgmt\\",
+  "taskName": "MDMMaintenenceTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\ExploitGuard\\",
+  "taskName": "ExploitGuard MDM policy Refresh"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Feedback\\Siuf\\",
+  "taskName": "DmClient"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Feedback\\Siuf\\",
+  "taskName": "DmClientOnScenarioDownload"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\FileHistory\\",
+  "taskName": "File History (maintenance mode)"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Flighting\\FeatureConfig\\",
+  "taskName": "ReconcileFeatures"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Flighting\\FeatureConfig\\",
+  "taskName": "UsageDataFlushing"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Flighting\\FeatureConfig\\",
+  "taskName": "UsageDataReporting"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Flighting\\OneSettings\\",
+  "taskName": "RefreshCache"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\HelloFace\\",
+  "taskName": "FODCleanupTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Input\\",
+  "taskName": "LocalUserSyncDataAvailable"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Input\\",
+  "taskName": "MouseSyncDataAvailable"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Input\\",
+  "taskName": "PenSyncDataAvailable"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Input\\",
+  "taskName": "TouchpadSyncDataAvailable"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\InstallService\\",
+  "taskName": "ScanForUpdates"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\InstallService\\",
+  "taskName": "ScanForUpdatesAsUser"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\InstallService\\",
+  "taskName": "SmartRetry"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\InstallService\\",
+  "taskName": "WakeUpAndContinueUpdates"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\InstallService\\",
+  "taskName": "WakeUpAndScanForUpdates"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\International\\",
+  "taskName": "Synchronize Language Settings"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\LanguageComponentsInstaller\\",
+  "taskName": "Installation"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\LanguageComponentsInstaller\\",
+  "taskName": "ReconcileLanguageResources"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\LanguageComponentsInstaller\\",
+  "taskName": "Uninstallation"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\License Manager\\",
+  "taskName": "TempSignedLicenseExchange"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Location\\",
+  "taskName": "Notifications"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Location\\",
+  "taskName": "WindowsActionDialog"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Maintenance\\",
+  "taskName": "WinSAT"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Management\\Autopilot\\",
+  "taskName": "DetectHardwareChange"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Management\\Autopilot\\",
+  "taskName": "RemediateHardwareChange"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Management\\Provisioning\\",
+  "taskName": "Cellular"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Management\\Provisioning\\",
+  "taskName": "Logon"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Management\\Provisioning\\",
+  "taskName": "Retry"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Management\\Provisioning\\",
+  "taskName": "RunOnReboot"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Maps\\",
+  "taskName": "MapsToastTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Maps\\",
+  "taskName": "MapsUpdateTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\MemoryDiagnostic\\",
+  "taskName": "ProcessMemoryDiagnosticEvents"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\MemoryDiagnostic\\",
+  "taskName": "RunFullMemoryDiagnostic"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Mobile Broadband Accounts\\",
+  "taskName": "MNO Metadata Parser"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\MUI\\",
+  "taskName": "LPRemove"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Multimedia\\",
+  "taskName": "SystemSoundsService"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\NetTrace\\",
+  "taskName": "GatherNetworkInfo"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\NlaSvc\\",
+  "taskName": "WiFiTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\PI\\",
+  "taskName": "Secure-Boot-Update"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\PI\\",
+  "taskName": "Sqm-Tasks"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Plug and Play\\",
+  "taskName": "Device Install Group Policy"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Plug and Play\\",
+  "taskName": "Device Install Reboot Required"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Plug and Play\\",
+  "taskName": "Sysprep Generalize Drivers"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Power Efficiency Diagnostics\\",
+  "taskName": "AnalyzeSystem"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Printing\\",
+  "taskName": "EduPrintProv"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Printing\\",
+  "taskName": "PrinterCleanupTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\PushToInstall\\",
+  "taskName": "LoginCheck"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\PushToInstall\\",
+  "taskName": "Registration"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Ras\\",
+  "taskName": "MobilityManager"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\RecoveryEnvironment\\",
+  "taskName": "VerifyWinRE"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Registry\\",
+  "taskName": "RegIdleBackup"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\RemoteAssistance\\",
+  "taskName": "RemoteAssistanceTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Servicing\\",
+  "taskName": "StartComponentCleanup"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\SettingSync\\",
+  "taskName": "BackgroundUploadTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\SettingSync\\",
+  "taskName": "NetworkStateChangeTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\SharedPC\\",
+  "taskName": "Account Cleanup"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Shell\\",
+  "taskName": "CreateObjectTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Shell\\",
+  "taskName": "FamilySafetyMonitor"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Shell\\",
+  "taskName": "FamilySafetyRefreshTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Shell\\",
+  "taskName": "IndexerAutomaticMaintenance"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Shell\\",
+  "taskName": "ThemesSyncedImageDownload"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Shell\\",
+  "taskName": "UpdateUserPictureTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\SoftwareProtectionPlatform\\",
+  "taskName": "SvcRestartTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\SoftwareProtectionPlatform\\",
+  "taskName": "SvcRestartTaskLogon"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\SoftwareProtectionPlatform\\",
+  "taskName": "SvcRestartTaskNetwork"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\SpacePort\\",
+  "taskName": "SpaceAgentTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\SpacePort\\",
+  "taskName": "SpaceManagerTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Speech\\",
+  "taskName": "SpeechModelDownloadTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\StateRepository\\",
+  "taskName": "MaintenanceTasks"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Storage Tiers Management\\",
+  "taskName": "Storage Tiers Management Initialization"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Storage Tiers Management\\",
+  "taskName": "Storage Tiers Optimization"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Subscription\\",
+  "taskName": "EnableLicenseAcquisition"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Subscription\\",
+  "taskName": "LicenseAcquisition"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Sysmain\\",
+  "taskName": "HybridDriveCachePrepopulate"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Sysmain\\",
+  "taskName": "HybridDriveCacheRebalance"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Sysmain\\",
+  "taskName": "ResPriStaticDbSync"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Sysmain\\",
+  "taskName": "WsSwapAssessmentTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\SystemRestore\\",
+  "taskName": "SR"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Task Manager\\",
+  "taskName": "Interactive"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\TextServicesFramework\\",
+  "taskName": "MsCtfMonitor"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Time Synchronization\\",
+  "taskName": "ForceSynchronizeTime"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Time Synchronization\\",
+  "taskName": "SynchronizeTime"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Time Zone\\",
+  "taskName": "SynchronizeTimeZone"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\TPM\\",
+  "taskName": "Tpm-HASCertRetr"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\TPM\\",
+  "taskName": "Tpm-Maintenance"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\UNP\\",
+  "taskName": "RunUpdateNotificationMgr"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\UpdateOrchestrator\\",
+  "taskName": "Reboot_AC"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\UpdateOrchestrator\\",
+  "taskName": "Reboot_Battery"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\UpdateOrchestrator\\",
+  "taskName": "Report policies"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\UpdateOrchestrator\\",
+  "taskName": "Schedule Maintenance Work"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\UpdateOrchestrator\\",
+  "taskName": "Schedule Scan"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\UpdateOrchestrator\\",
+  "taskName": "Schedule Scan Static Task"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\UpdateOrchestrator\\",
+  "taskName": "Schedule Wake To Work"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\UpdateOrchestrator\\",
+  "taskName": "Schedule Work"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\UpdateOrchestrator\\",
+  "taskName": "Start Oobe Expedite Work"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\UpdateOrchestrator\\",
+  "taskName": "StartOobeAppsScanAfterUpdate"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\UpdateOrchestrator\\",
+  "taskName": "StartOobeAppsScan_LicenseAccepted"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\UpdateOrchestrator\\",
+  "taskName": "UpdateModelTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\UpdateOrchestrator\\",
+  "taskName": "USO_UxBroker"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\UPnP\\",
+  "taskName": "UPnPHostConfig"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\USB\\",
+  "taskName": "Usb-Notifications"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\User Profile Service\\",
+  "taskName": "HiveUploadTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\WaaSMedic\\",
+  "taskName": "PerformRemediation"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\WCM\\",
+  "taskName": "WiFiTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\WDI\\",
+  "taskName": "ResolutionHost"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Windows Defender\\",
+  "taskName": "Windows Defender Cache Maintenance"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Windows Defender\\",
+  "taskName": "Windows Defender Cleanup"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Windows Defender\\",
+  "taskName": "Windows Defender Scheduled Scan"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Windows Defender\\",
+  "taskName": "Windows Defender Verification"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Windows Error Reporting\\",
+  "taskName": "QueueReporting"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Windows Filtering Platform\\",
+  "taskName": "BfeOnServiceStartTypeChange"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Windows Media Sharing\\",
+  "taskName": "UpdateLibrary"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\WindowsColorSystem\\",
+  "taskName": "Calibration Loader"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\WindowsUpdate\\",
+  "taskName": "Refresh Group Policy Cache"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\WindowsUpdate\\",
+  "taskName": "Scheduled Start"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\WindowsUpdate\\RUXIM\\",
+  "taskName": "PLUGScheduler"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Wininet\\",
+  "taskName": "CacheTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\WlanSvc\\",
+  "taskName": "CDSSync"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\WOF\\",
+  "taskName": "WIM-Hash-Management"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\WOF\\",
+  "taskName": "WIM-Hash-Validation"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Work Folders\\",
+  "taskName": "Work Folders Logon Synchronization"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Work Folders\\",
+  "taskName": "Work Folders Maintenance Work"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Workplace Join\\",
+  "taskName": "Automatic-Device-Join"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Workplace Join\\",
+  "taskName": "Device-Sync"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\Workplace Join\\",
+  "taskName": "Recovery-Check"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\WwanSvc\\",
+  "taskName": "NotificationTask"
+ },
+ {
+  "taskPath": "\\Microsoft\\Windows\\WwanSvc\\",
+  "taskName": "OobeDiscovery"
+ },
+ {
+  "taskPath": "\\Microsoft\\XblGameSave\\",
+  "taskName": "XblGameSaveTask"
+ },
+ {
+  "taskPath": "\\Real\\",
+  "taskName": "Launch"
+ }
+]

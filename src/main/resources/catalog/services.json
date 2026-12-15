@@ -1,0 +1,2081 @@
+[
+ {
+  "name": "AJRouter",
+  "displayName": "AllJoyn Router Service",
+  "defaultStart": "Manual",
+  "description": "IoT integration.",
+  "onHost": true
+ },
+ {
+  "name": "ALG",
+  "displayName": "Application Layer Gateway Service",
+  "defaultStart": "Manual",
+  "description": "Enables plugins for  internet connection sharing. Primarily used for FTP sessions through  network address translation (NAT).",
+  "onHost": true
+ },
+ {
+  "name": "AppIDSvc",
+  "displayName": "Application Identity",
+  "defaultStart": "Manual",
+  "description": "Verify Application identity, used by AppLocker.",
+  "onHost": true
+ },
+ {
+  "name": "Appinfo",
+  "displayName": "Application Information",
+  "defaultStart": "Manual",
+  "description": "Facilitates running applications with additional administrative privileges. If disabled those additional privileges will not be available.",
+  "onHost": true
+ },
+ {
+  "name": "AppReadiness",
+  "displayName": "App Readiness",
+  "defaultStart": "Manual",
+  "description": "Runs at first logon to prepare apps for use.",
+  "onHost": true
+ },
+ {
+  "name": "AppXSvc",
+  "displayName": "AppX Deployment Service (AppXSVC)",
+  "defaultStart": "Manual",
+  "description": "Windows Store integration. Cannot be disabled.",
+  "onHost": true
+ },
+ {
+  "name": "AudioEndpointBuilder",
+  "displayName": "Windows Audio Endpoint Builder",
+  "defaultStart": "Auto",
+  "description": "Manage Audio devices.",
+  "onHost": true
+ },
+ {
+  "name": "Audiosrv",
+  "displayName": "Windows Audio",
+  "defaultStart": "Auto",
+  "description": "Manage Audio.",
+  "onHost": true
+ },
+ {
+  "name": "autotimesvc",
+  "displayName": "Cellular Time",
+  "defaultStart": "Manual",
+  "description": "Set the time based on NITZ messages from a mobile network.",
+  "onHost": true
+ },
+ {
+  "name": "AxInstSV",
+  "displayName": "ActiveX Installer (AxInstSV)",
+  "defaultStart": "Manual",
+  "description": "UAC validation to control the installation of Active-X controls via the internet.",
+  "onHost": true
+ },
+ {
+  "name": "BDESVC",
+  "displayName": "BitLocker Drive Encryption Service",
+  "defaultStart": "Manual",
+  "description": "Secure startup and volume encryption.",
+  "onHost": true
+ },
+ {
+  "name": "BFE",
+  "displayName": "Base Filtering Engine",
+  "defaultStart": "Auto",
+  "description": "Manage Windows Firewall and IPsec policies and implements user mode filtering. Do not disable.",
+  "onHost": true
+ },
+ {
+  "name": "BITS",
+  "displayName": "Background Intelligent Transfer Service",
+  "defaultStart": "Manual",
+  "description": "Transfer files.",
+  "onHost": true
+ },
+ {
+  "name": "brave",
+  "displayName": "Brave Update Service (brave)",
+  "defaultStart": "Auto",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "BraveElevationService",
+  "displayName": "Brave Elevation Service (BraveElevationService)",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "bravem",
+  "displayName": "Brave Update Service (bravem)",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "BrokerInfrastructure",
+  "displayName": "Background Tasks Infrastructure Service",
+  "defaultStart": "Auto",
+  "description": "Cannot be disabled.",
+  "onHost": true
+ },
+ {
+  "name": "BTAGService",
+  "displayName": "Bluetooth Audio Gateway Service",
+  "defaultStart": "Manual",
+  "description": "Bluetooth Audio - Wireless headsets.",
+  "onHost": true
+ },
+ {
+  "name": "BthAvctpSvc",
+  "displayName": "AVCTP service",
+  "defaultStart": "Manual",
+  "description": "Audio Video Control TP service - Bluetooth / Wireless.",
+  "onHost": true
+ },
+ {
+  "name": "bthserv",
+  "displayName": "Bluetooth Support Service",
+  "defaultStart": "Manual",
+  "description": "Discovery of Bluetooth devices.",
+  "onHost": true
+ },
+ {
+  "name": "camsvc",
+  "displayName": "Capability Access Manager Service",
+  "defaultStart": "Manual",
+  "description": "Manage UWP apps.",
+  "onHost": true
+ },
+ {
+  "name": "CDPSvc",
+  "displayName": "Connected Devices Platform Service",
+  "defaultStart": "Auto",
+  "description": "Connected Devices Platform.",
+  "onHost": true
+ },
+ {
+  "name": "CertPropSvc",
+  "displayName": "Certificate Propagation",
+  "defaultStart": "Manual",
+  "description": "Manage certificates for Smart Card login.",
+  "onHost": true
+ },
+ {
+  "name": "ClipSVC",
+  "displayName": "Client License Service (ClipSVC)",
+  "defaultStart": "Manual",
+  "description": "Support for Microsoft store, cannot be disabled.",
+  "onHost": true
+ },
+ {
+  "name": "CloudflareWARP",
+  "displayName": "Cloudflare One Client",
+  "defaultStart": "Auto",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "COMSysApp",
+  "displayName": "COM+ System Application",
+  "defaultStart": "Manual",
+  "description": "Network discovery of systems on local network.",
+  "onHost": true
+ },
+ {
+  "name": "CoreMessagingRegistrar",
+  "displayName": "CoreMessaging",
+  "defaultStart": "Auto",
+  "description": "Cannot be disabled. Manages communication between system components.",
+  "onHost": true
+ },
+ {
+  "name": "cplspcon",
+  "displayName": "Intel(R) Content Protection HDCP Service",
+  "defaultStart": "Auto",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "CryptSvc",
+  "displayName": "Cryptographic Services",
+  "defaultStart": "Auto",
+  "description": "Manage root certificates.",
+  "onHost": true
+ },
+ {
+  "name": "DcomLaunch",
+  "displayName": "DCOM Server Process Launcher",
+  "defaultStart": "Auto",
+  "description": "Required for COM and DCOM object activation requests.",
+  "onHost": true
+ },
+ {
+  "name": "dcsvc",
+  "displayName": "Declared Configuration(DC) service",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "defragsvc",
+  "displayName": "Optimise drives",
+  "defaultStart": "Manual",
+  "description": "Optimise file storage by defragmenting on disc.",
+  "onHost": true
+ },
+ {
+  "name": "DeviceAssociationService",
+  "displayName": "Device Association Service",
+  "defaultStart": "Manual",
+  "description": "Pairing between the system and wired or wireless devices.",
+  "onHost": true
+ },
+ {
+  "name": "DeviceInstall",
+  "displayName": "Device Install Service",
+  "defaultStart": "Manual",
+  "description": "Recognise new hardware, do not disable.",
+  "onHost": true
+ },
+ {
+  "name": "DevQueryBroker",
+  "displayName": "DevQuery Background Discovery Broker",
+  "defaultStart": "Manual",
+  "description": "Enable apps to discover devices with a background task.",
+  "onHost": true
+ },
+ {
+  "name": "Dhcp",
+  "displayName": "DHCP Client",
+  "defaultStart": "Auto",
+  "description": "Allocate an IP address to this computer automatically.",
+  "onHost": true
+ },
+ {
+  "name": "diagnosticshub.standardcollector.service",
+  "displayName": "Microsoft (R) Diagnostics Hub Standard Collector Service",
+  "defaultStart": "Manual",
+  "description": "Collect real-time Event Tracing for Windows (ETW) events.",
+  "onHost": true
+ },
+ {
+  "name": "diagsvc",
+  "displayName": "Diagnostic Execution Service",
+  "defaultStart": "Manual",
+  "description": "Enable troubleshooting support.",
+  "onHost": true
+ },
+ {
+  "name": "DiagTrack",
+  "displayName": "Connected User Experiences and Telemetry",
+  "defaultStart": "Auto",
+  "description": "Feedback and Diagnostics.",
+  "onHost": true
+ },
+ {
+  "name": "DiscordSystemHelperPhoenix",
+  "displayName": "Discord System Helper Phoenix",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "DispBrokerDesktopSvc",
+  "displayName": "Display Policy Service",
+  "defaultStart": "Auto",
+  "description": "Connection and configuration of local and remote displays.",
+  "onHost": true
+ },
+ {
+  "name": "DisplayEnhancementService",
+  "displayName": "Display Enhancement Service",
+  "defaultStart": "Manual",
+  "description": "Brightness.",
+  "onHost": true
+ },
+ {
+  "name": "DmEnrollmentSvc",
+  "displayName": "Device Management Enrollment Service",
+  "defaultStart": "Manual",
+  "description": "Device enrolment/management.",
+  "onHost": true
+ },
+ {
+  "name": "dmwappushservice",
+  "displayName": "Device Management Wireless Application Protocol (WAP) Push message Routing Service",
+  "defaultStart": "Manual",
+  "description": "WAP - Sync device sessions.",
+  "onHost": true
+ },
+ {
+  "name": "Dnscache",
+  "displayName": "DNS Client",
+  "defaultStart": "Auto",
+  "description": "Cache DNS queries and register the computername.",
+  "onHost": true
+ },
+ {
+  "name": "DoSvc",
+  "displayName": "Delivery Optimization",
+  "defaultStart": "Auto",
+  "description": "Content delivery Optimisation.",
+  "onHost": true
+ },
+ {
+  "name": "dot3svc",
+  "displayName": "Wired AutoConfig",
+  "defaultStart": "Manual",
+  "description": "IEEE 802.1 authentication over Ethernet.",
+  "onHost": true
+ },
+ {
+  "name": "DPS",
+  "displayName": "Diagnostic Policy Service",
+  "defaultStart": "Auto",
+  "description": "Enable problem detection, troubleshooting and resolution for Windows components.",
+  "onHost": true
+ },
+ {
+  "name": "dptftcs",
+  "displayName": "Intel(R) Dynamic Tuning Technology Telemetry Service",
+  "defaultStart": "Auto",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "DsmSvc",
+  "displayName": "Device Setup Manager",
+  "defaultStart": "Manual",
+  "description": "Install device drivers.",
+  "onHost": true
+ },
+ {
+  "name": "DsSvc",
+  "displayName": "Data Sharing Service",
+  "defaultStart": "Manual",
+  "description": "Data brokering between applications.",
+  "onHost": true
+ },
+ {
+  "name": "DusmSvc",
+  "displayName": "Data Usage",
+  "defaultStart": "Auto",
+  "description": "Network data usage,data limit/metered networks.",
+  "onHost": true
+ },
+ {
+  "name": "Eaphost",
+  "displayName": "Extensible Authentication Protocol",
+  "defaultStart": "Manual",
+  "description": "Network Authentication - VPN NAP and Wireless.",
+  "onHost": true
+ },
+ {
+  "name": "EasyAntiCheat_EOS",
+  "displayName": "Easy Anti-Cheat (Epic Online Services)",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "edgeupdate",
+  "displayName": "Microsoft Edge Update Service (edgeupdate)",
+  "defaultStart": "Auto",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "edgeupdatem",
+  "displayName": "Microsoft Edge Update Service (edgeupdatem)",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "EFS",
+  "displayName": "Encrypting File System (EFS)",
+  "defaultStart": "Manual",
+  "description": "Allow storage of encrypted files on NTFS file systems.",
+  "onHost": true
+ },
+ {
+  "name": "ELANFPService",
+  "displayName": "ELAN Service",
+  "defaultStart": "Auto",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "embeddedmode",
+  "displayName": "Embedded Mode",
+  "defaultStart": "Manual",
+  "description": "Activate background applications.",
+  "onHost": true
+ },
+ {
+  "name": "EntAppSvc",
+  "displayName": "Enterprise App Management Service",
+  "defaultStart": "Manual",
+  "description": "Cannot be disabled. Enterprise Application management.",
+  "onHost": true
+ },
+ {
+  "name": "EpicGamesUpdater",
+  "displayName": "Epic Games Updater",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "EpicOnlineServices",
+  "displayName": "Epic Online Services",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "EventLog",
+  "displayName": "Windows Event Log",
+  "defaultStart": "Auto",
+  "description": "Manage and query event logs.",
+  "onHost": true
+ },
+ {
+  "name": "EventSystem",
+  "displayName": "COM+ Event System",
+  "defaultStart": "Auto",
+  "description": "COM Event notification service, required for COM+",
+  "onHost": true
+ },
+ {
+  "name": "Fax",
+  "displayName": "Fax",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "fdPHost",
+  "displayName": "Function Discovery Provider Host",
+  "defaultStart": "Manual",
+  "description": "Network discovery and Web Service discovery.",
+  "onHost": true
+ },
+ {
+  "name": "FDResPub",
+  "displayName": "Function Discovery Resource Publication",
+  "defaultStart": "Manual",
+  "description": "Publish this computer and resources over the network.",
+  "onHost": true
+ },
+ {
+  "name": "fhsvc",
+  "displayName": "File History Service",
+  "defaultStart": "Disabled",
+  "description": "Used by Windows Backup.",
+  "onHost": true
+ },
+ {
+  "name": "FontCache",
+  "displayName": "Windows Font Cache Service",
+  "defaultStart": "Auto",
+  "description": "Cache font data.",
+  "onHost": true
+ },
+ {
+  "name": "FrameServer",
+  "displayName": "Windows Camera Frame Server",
+  "defaultStart": "Manual",
+  "description": "Access video frames from camera devices.",
+  "onHost": true
+ },
+ {
+  "name": "FvSvc",
+  "displayName": "NVIDIA FrameView SDK service",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "GameInputRedistService",
+  "displayName": "GameInput Redist Service",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "GameInputSvc",
+  "displayName": "GameInput Service",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "gpsvc",
+  "displayName": "Group Policy Client",
+  "defaultStart": "Auto",
+  "description": "Cannot be disabled. Apply admin settings through group policy.",
+  "onHost": true
+ },
+ {
+  "name": "GraphicsPerfSvc",
+  "displayName": "GraphicsPerfSvc",
+  "defaultStart": "Manual",
+  "description": "Monitor graphics performance.",
+  "onHost": true
+ },
+ {
+  "name": "hidserv",
+  "displayName": "Human Interface Device Service",
+  "defaultStart": "Manual",
+  "description": "Activate and maintain hot buttons on keyboards and other controls.",
+  "onHost": true
+ },
+ {
+  "name": "HvHost",
+  "displayName": "HV Host Service",
+  "defaultStart": "Manual",
+  "description": "Hyper-V interface for performance counters.",
+  "onHost": true
+ },
+ {
+  "name": "icssvc",
+  "displayName": "Windows Mobile Hotspot Service",
+  "defaultStart": "Manual",
+  "description": "Share a Mobile Data Connection with another device.",
+  "onHost": true
+ },
+ {
+  "name": "igccservice",
+  "displayName": "Intel(R) Graphics Command Center Service",
+  "defaultStart": "Auto",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "IKEEXT",
+  "displayName": "IKE and AuthIP IPsec Keying Modules",
+  "defaultStart": "Manual",
+  "description": "Internet Key exchange.",
+  "onHost": true
+ },
+ {
+  "name": "InstallService",
+  "displayName": "Microsoft Store Install Service",
+  "defaultStart": "Manual",
+  "description": "Microsoft Store.",
+  "onHost": true
+ },
+ {
+  "name": "Intel(R) Platform License Manager Service",
+  "displayName": "Intel(R) Platform License Manager Service",
+  "defaultStart": "Auto",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "IntelAudioService",
+  "displayName": "Intel(R) Audio Service",
+  "defaultStart": "Auto",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "ipfsvc",
+  "displayName": "Intel(R) Innovation Platform Framework Service",
+  "defaultStart": "Auto",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "iphlpsvc",
+  "displayName": "IP Helper",
+  "defaultStart": "Auto",
+  "description": "IPv6 translation.",
+  "onHost": true
+ },
+ {
+  "name": "IpxlatCfgSvc",
+  "displayName": "IP Translation Configuration Service",
+  "defaultStart": "Manual",
+  "description": "IPv6 translation.",
+  "onHost": true
+ },
+ {
+  "name": "jhi_service",
+  "displayName": "Intel(R) Dynamic Application Loader Host Interface Service",
+  "defaultStart": "Auto",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "KeyIso",
+  "displayName": "CNG Key Isolation",
+  "defaultStart": "Manual",
+  "description": "Secure long lived keys for cryptographic operations.",
+  "onHost": true
+ },
+ {
+  "name": "KtmRm",
+  "displayName": "KtmRm for Distributed Transaction Coordinator",
+  "defaultStart": "Manual",
+  "description": "Co-ordinates distributed transactions. MSDTC/KTM.",
+  "onHost": true
+ },
+ {
+  "name": "LanmanServer",
+  "displayName": "Server",
+  "defaultStart": "Auto",
+  "description": "File, Print and named pipe sharing over the network.\r\nThe Server service is not started  while in Safe Mode.",
+  "onHost": true
+ },
+ {
+  "name": "LanmanWorkstation",
+  "displayName": "Workstation",
+  "defaultStart": "Auto",
+  "description": "Connect to remote servers using SMB 2.0 or 3.0",
+  "onHost": true
+ },
+ {
+  "name": "lfsvc",
+  "displayName": "Geolocation Service",
+  "defaultStart": "Manual",
+  "description": "Manage Geofences - a geographic location with associated events.",
+  "onHost": true
+ },
+ {
+  "name": "LicenseManager",
+  "displayName": "Windows License Manager Service",
+  "defaultStart": "Manual",
+  "description": "Windows Store.",
+  "onHost": true
+ },
+ {
+  "name": "lltdsvc",
+  "displayName": "Link-Layer Topology Discovery Mapper",
+  "defaultStart": "Manual",
+  "description": "Creates a Network map describing each PC and device.",
+  "onHost": true
+ },
+ {
+  "name": "lmhosts",
+  "displayName": "TCP/IP NetBIOS Helper",
+  "defaultStart": "Manual",
+  "description": "Provides NetBIOS over TCP/IP (NetBT) Enables sharing Files, Printers and logon to the network.",
+  "onHost": true
+ },
+ {
+  "name": "LSM",
+  "displayName": "LSM",
+  "defaultStart": "Unknown",
+  "description": "Cannot be disabled. Manage local user sessions.",
+  "onHost": true
+ },
+ {
+  "name": "LxpSvc",
+  "displayName": "Language Experience Service",
+  "defaultStart": "Manual",
+  "description": "Deployment infrastructure for configuring additional languages.",
+  "onHost": true
+ },
+ {
+  "name": "MapsBroker",
+  "displayName": "Downloaded Maps Manager",
+  "defaultStart": "Auto",
+  "description": "Windows/Bing maps.",
+  "onHost": true
+ },
+ {
+  "name": "McpManagementService",
+  "displayName": "McpManagementService",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "MicrosoftEdgeElevationService",
+  "displayName": "Microsoft Edge Elevation Service (MicrosoftEdgeElevationService)",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "MixedRealityOpenXRSvc",
+  "displayName": "Windows Mixed Reality OpenXR Service",
+  "defaultStart": "Manual",
+  "description": "Enable Mixed reality OpenXR runtime.",
+  "onHost": true
+ },
+ {
+  "name": "mpssvc",
+  "displayName": "Windows Defender Firewall",
+  "defaultStart": "Auto",
+  "description": "Firewall. Cannot be disabled.",
+  "onHost": true
+ },
+ {
+  "name": "MSDTC",
+  "displayName": "Distributed Transaction Coordinator",
+  "defaultStart": "Manual",
+  "description": "Co-ordinate transactions between resource managers, database, file and message queues.",
+  "onHost": true
+ },
+ {
+  "name": "MSiSCSI",
+  "displayName": "Microsoft iSCSI Initiator Service",
+  "defaultStart": "Manual",
+  "description": "Manage iSCSI devices.",
+  "onHost": true
+ },
+ {
+  "name": "msiserver",
+  "displayName": "Windows Installer",
+  "defaultStart": "Manual",
+  "description": "Install applications from an .MSI or .MSP package. Cannot be disabled.",
+  "onHost": true
+ },
+ {
+  "name": "NaturalAuthentication",
+  "displayName": "Natural Authentication",
+  "defaultStart": "Manual",
+  "description": "Signal aggregator service for automatic device lock/unlock.",
+  "onHost": true
+ },
+ {
+  "name": "NcaSvc",
+  "displayName": "Network Connectivity Assistant",
+  "defaultStart": "Manual",
+  "description": "DirectAccess status notification.",
+  "onHost": true
+ },
+ {
+  "name": "NcbService",
+  "displayName": "Network Connection Broker",
+  "defaultStart": "Manual",
+  "description": "Broker connections between Windows store apps and the internet.",
+  "onHost": true
+ },
+ {
+  "name": "NcdAutoSetup",
+  "displayName": "Network Connected Devices Auto-Setup",
+  "defaultStart": "Manual",
+  "description": "Discover and install qualified devices.",
+  "onHost": true
+ },
+ {
+  "name": "Netlogon",
+  "displayName": "Netlogon",
+  "defaultStart": "Manual",
+  "description": "Connect to a domain controller.",
+  "onHost": true
+ },
+ {
+  "name": "Netman",
+  "displayName": "Network Connections",
+  "defaultStart": "Manual",
+  "description": "Manage network and Dial-up connections.",
+  "onHost": true
+ },
+ {
+  "name": "netprofm",
+  "displayName": "Network List Service",
+  "defaultStart": "Manual",
+  "description": "Identify networks.",
+  "onHost": true
+ },
+ {
+  "name": "NetSetupSvc",
+  "displayName": "NetSetupSvc",
+  "defaultStart": "Unknown",
+  "description": "Manage installation and configuration of network drivers.",
+  "onHost": true
+ },
+ {
+  "name": "NetTcpPortSharing",
+  "displayName": "Net.Tcp Port Sharing Service",
+  "defaultStart": "Disabled",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "NgcCtnrSvc",
+  "displayName": "Microsoft Passport Container",
+  "defaultStart": "Manual",
+  "description": "Manage Local user identity keys and smartcard access. Cannot be disabled.",
+  "onHost": true
+ },
+ {
+  "name": "NgcSvc",
+  "displayName": "Microsoft Passport",
+  "defaultStart": "Manual",
+  "description": "Process isolation for cryptographic keys. Cannot be disabled.",
+  "onHost": true
+ },
+ {
+  "name": "NlaSvc",
+  "displayName": "Network Location Awareness",
+  "defaultStart": "Auto",
+  "description": "Notify changes in the network configuration.",
+  "onHost": true
+ },
+ {
+  "name": "nsi",
+  "displayName": "Network Store Interface Service",
+  "defaultStart": "Auto",
+  "description": "Network notifications for user mode clients.",
+  "onHost": true
+ },
+ {
+  "name": "NvContainerLocalSystem",
+  "displayName": "NVIDIA LocalSystem Container",
+  "defaultStart": "Auto",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "NVDisplay.ContainerLocalSystem",
+  "displayName": "NVIDIA Display Container LS",
+  "defaultStart": "Auto",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "p2pimsvc",
+  "displayName": "Peer Networking Identity Manager",
+  "defaultStart": "Manual",
+  "description": "Identity services for peer Name resolution and peer-peer grouping services.",
+  "onHost": true
+ },
+ {
+  "name": "p2psvc",
+  "displayName": "Peer Networking Grouping",
+  "defaultStart": "Manual",
+  "description": "Enables multi-party communication using peer-peer grouping. (Home Group).",
+  "onHost": true
+ },
+ {
+  "name": "PcaSvc",
+  "displayName": "Program Compatibility Assistant Service",
+  "defaultStart": "Manual",
+  "description": "Program Compatibility Assistant (PCA)",
+  "onHost": true
+ },
+ {
+  "name": "perceptionsimulation",
+  "displayName": "Windows Perception Simulation Service",
+  "defaultStart": "Manual",
+  "description": "Enables spatial perception simulation - camera and spatial input simulation.",
+  "onHost": true
+ },
+ {
+  "name": "PerfHost",
+  "displayName": "Performance Counter DLL Host",
+  "defaultStart": "Manual",
+  "description": "Enable remote users and 64 bit processes to query perf counters provided by 32-bit DLLs.",
+  "onHost": true
+ },
+ {
+  "name": "PhoneSvc",
+  "displayName": "Phone Service",
+  "defaultStart": "Manual",
+  "description": "Manage the telephony state.",
+  "onHost": true
+ },
+ {
+  "name": "pla",
+  "displayName": "Performance Logs & Alerts",
+  "defaultStart": "Manual",
+  "description": "Collect performance data from local or remote computers.",
+  "onHost": true
+ },
+ {
+  "name": "PlugPlay",
+  "displayName": "Plug and Play",
+  "defaultStart": "Manual",
+  "description": "Recognise new hardware. Do not disable.",
+  "onHost": true
+ },
+ {
+  "name": "PNRPAutoReg",
+  "displayName": "PNRP Machine Name Publication Service",
+  "defaultStart": "Manual",
+  "description": "Publish a machine name using Peer name resolution protocol.",
+  "onHost": true
+ },
+ {
+  "name": "PNRPsvc",
+  "displayName": "Peer Name Resolution Protocol",
+  "defaultStart": "Manual",
+  "description": "Enable serverless peer name resolution over the internet (Remote Assistance).",
+  "onHost": true
+ },
+ {
+  "name": "PolicyAgent",
+  "displayName": "IPsec Policy Agent",
+  "defaultStart": "Manual",
+  "description": "Network level peer authentication. Enforces IPsec policies.",
+  "onHost": true
+ },
+ {
+  "name": "Power",
+  "displayName": "Power",
+  "defaultStart": "Auto",
+  "description": "Manage power policy and power policy notifications.",
+  "onHost": true
+ },
+ {
+  "name": "PrintNotify",
+  "displayName": "Printer Extensions and Notifications",
+  "defaultStart": "Manual",
+  "description": "Open custom printer dialogue boxes and handle notifications from a remote print server or printer.",
+  "onHost": true
+ },
+ {
+  "name": "ProfSvc",
+  "displayName": "User Profile Service",
+  "defaultStart": "Auto",
+  "description": "Loading and unloading of user profiles.",
+  "onHost": true
+ },
+ {
+  "name": "PushToInstall",
+  "displayName": "Windows PushToInstall Service",
+  "defaultStart": "Manual",
+  "description": "Windows Store.",
+  "onHost": true
+ },
+ {
+  "name": "QWAVE",
+  "displayName": "Quality Windows Audio Video Experience",
+  "defaultStart": "Manual",
+  "description": "Platform for A/V streaming applications on IP home networks.",
+  "onHost": true
+ },
+ {
+  "name": "RasAuto",
+  "displayName": "Remote Access Auto Connection Manager",
+  "defaultStart": "Manual",
+  "description": "Automatically connect to a remote network whenever a DNS name is used.",
+  "onHost": true
+ },
+ {
+  "name": "RasMan",
+  "displayName": "Remote Access Connection Manager",
+  "defaultStart": "Auto",
+  "description": "Manage Dial-Up and VPM connections.",
+  "onHost": true
+ },
+ {
+  "name": "RemoteAccess",
+  "displayName": "Routing and Remote Access",
+  "defaultStart": "Disabled",
+  "description": "LAN and WAN routing to other businesses.",
+  "onHost": true
+ },
+ {
+  "name": "RemoteRegistry",
+  "displayName": "Remote Registry",
+  "defaultStart": "Disabled",
+  "description": "Enable remote users to modify the registry on this computer.",
+  "onHost": true
+ },
+ {
+  "name": "RetailDemo",
+  "displayName": "Retail Demo Service",
+  "defaultStart": "Manual",
+  "description": "Allows running the Retail Demo mode which will erase all files and restore Windows to a factory default. You may prefer to disable this.",
+  "onHost": true
+ },
+ {
+  "name": "RmSvc",
+  "displayName": "Radio Management Service",
+  "defaultStart": "Manual",
+  "description": "Radio Management and Airplane Mode - wireless comms / Bluetooth.",
+  "onHost": true
+ },
+ {
+  "name": "RpcEptMapper",
+  "displayName": "RPC Endpoint Mapper",
+  "defaultStart": "Auto",
+  "description": "Resolve RPC interface identifiers to a transport endpoint. Cannot be disabled.",
+  "onHost": true
+ },
+ {
+  "name": "RpcLocator",
+  "displayName": "Remote Procedure Call (RPC) Locator",
+  "defaultStart": "Manual",
+  "description": "No functionality in Windows 10, this is provided for Application Compatibility.",
+  "onHost": true
+ },
+ {
+  "name": "RpcSs",
+  "displayName": "Remote Procedure Call (RPC)",
+  "defaultStart": "Auto",
+  "description": "Object activation for COM and DCOM. Cannot be disabled.",
+  "onHost": true
+ },
+ {
+  "name": "RstMwService",
+  "displayName": "Intel(R) Storage Middleware Service",
+  "defaultStart": "Auto",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "RtkAudioUniversalService",
+  "displayName": "Realtek Audio Universal Service",
+  "defaultStart": "Auto",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "SamSs",
+  "displayName": "Security Accounts Manager",
+  "defaultStart": "Auto",
+  "description": "Allows SAM to accept request from other services.",
+  "onHost": true
+ },
+ {
+  "name": "SCardSvr",
+  "displayName": "Smart Card",
+  "defaultStart": "Manual",
+  "description": "Support for Smart Card login/logout.",
+  "onHost": true
+ },
+ {
+  "name": "ScDeviceEnum",
+  "displayName": "Smart Card Device Enumeration Service",
+  "defaultStart": "Manual",
+  "description": "Support for Smart Card login/logout.",
+  "onHost": true
+ },
+ {
+  "name": "Schedule",
+  "displayName": "Task Scheduler",
+  "defaultStart": "Auto",
+  "description": "Schedule Automated Tasks. Cannot be Stopped or disabled.",
+  "onHost": true
+ },
+ {
+  "name": "SCPolicySvc",
+  "displayName": "Smart Card Removal Policy",
+  "defaultStart": "Manual",
+  "description": "Support for Smart Card login/logout.",
+  "onHost": true
+ },
+ {
+  "name": "SDRSVC",
+  "displayName": "Windows Backup",
+  "defaultStart": "Manual",
+  "description": "Windows Backup.",
+  "onHost": true
+ },
+ {
+  "name": "seclogon",
+  "displayName": "Secondary Logon",
+  "defaultStart": "Manual",
+  "description": "Enable starting processes under alternate credentials.",
+  "onHost": true
+ },
+ {
+  "name": "SecurityHealthService",
+  "displayName": "Windows Security Service",
+  "defaultStart": "Manual",
+  "description": "Device protection.",
+  "onHost": true
+ },
+ {
+  "name": "SEMgrSvc",
+  "displayName": "Payments and NFC/SE Manager",
+  "defaultStart": "Manual",
+  "description": "Manage payments and Near Field Communication (NFC) based secure elements.",
+  "onHost": true
+ },
+ {
+  "name": "SENS",
+  "displayName": "System Event Notification Service",
+  "defaultStart": "Auto",
+  "description": "Monitor system events and notify COM+ subscribers.",
+  "onHost": true
+ },
+ {
+  "name": "SensorDataService",
+  "displayName": "Sensor Data Service",
+  "defaultStart": "Manual",
+  "description": "Delivers data from a variety of sensors.",
+  "onHost": true
+ },
+ {
+  "name": "SensorService",
+  "displayName": "Sensor Service",
+  "defaultStart": "Manual",
+  "description": "Manage Simple Device Orientation (SDO) and History for sensors. Reports device orientation changes.",
+  "onHost": true
+ },
+ {
+  "name": "SensrSvc",
+  "displayName": "Sensor Monitoring Service",
+  "defaultStart": "Manual",
+  "description": "Monitor sensors to expose data and user state e.g. Adjust brightness.",
+  "onHost": true
+ },
+ {
+  "name": "SessionEnv",
+  "displayName": "Remote Desktop Configuration",
+  "defaultStart": "Manual",
+  "description": "Remote Desktop related activities, temporary folders,themes and certificates.",
+  "onHost": true
+ },
+ {
+  "name": "SharedAccess",
+  "displayName": "Internet Connection Sharing (ICS)",
+  "defaultStart": "Manual",
+  "description": "Provides NAT/name resolution for small office networks. Very rarely needed.",
+  "onHost": true
+ },
+ {
+  "name": "SharedRealitySvc",
+  "displayName": "Spatial Data Service",
+  "defaultStart": "Manual",
+  "description": "Virtual Reality data manager.",
+  "onHost": true
+ },
+ {
+  "name": "ShellHWDetection",
+  "displayName": "Shell Hardware Detection",
+  "defaultStart": "Auto",
+  "description": "Autoplay notification.",
+  "onHost": true
+ },
+ {
+  "name": "shpamsvc",
+  "displayName": "Shared PC Account Manager",
+  "defaultStart": "Disabled",
+  "description": "Manage profiles and accounts on a SharedPC configured device.",
+  "onHost": true
+ },
+ {
+  "name": "smphost",
+  "displayName": "Microsoft Storage Spaces SMP",
+  "defaultStart": "Manual",
+  "description": "Manage storage pools with multiple disks (WSS).",
+  "onHost": true
+ },
+ {
+  "name": "SmsRouter",
+  "displayName": "Microsoft Windows SMS Router Service.",
+  "defaultStart": "Manual",
+  "description": "Route messages.",
+  "onHost": true
+ },
+ {
+  "name": "SNMPTRAP",
+  "displayName": "SNMP Trap",
+  "defaultStart": "Manual",
+  "description": "Handle Simple Network Management Protocol (SNMP) agent messages.",
+  "onHost": true
+ },
+ {
+  "name": "spectrum",
+  "displayName": "Windows Perception Service",
+  "defaultStart": "Manual",
+  "description": "Virtual Reality Service.",
+  "onHost": true
+ },
+ {
+  "name": "Spooler",
+  "displayName": "Print Spooler",
+  "defaultStart": "Auto",
+  "description": "Spool print jobs. Do not disable.",
+  "onHost": true
+ },
+ {
+  "name": "sppsvc",
+  "displayName": "Software Protection",
+  "defaultStart": "Auto",
+  "description": "Download and install Digital Licences. Cannot be disabled.",
+  "onHost": true
+ },
+ {
+  "name": "SSDPSRV",
+  "displayName": "SSDP Discovery",
+  "defaultStart": "Manual",
+  "description": "Discover UPnP /SSDP devices. Enables SSDP device discovery. Can be disabled.",
+  "onHost": true
+ },
+ {
+  "name": "ssh-agent",
+  "displayName": "OpenSSH Authentication Agent",
+  "defaultStart": "Disabled",
+  "description": "Agent to hold private keys used for public key authentication.",
+  "onHost": true
+ },
+ {
+  "name": "SstpSvc",
+  "displayName": "Secure Socket Tunneling Protocol Service",
+  "defaultStart": "Manual",
+  "description": "SSTP VPN Capability.",
+  "onHost": true
+ },
+ {
+  "name": "StateRepository",
+  "displayName": "State Repository Service",
+  "defaultStart": "Manual",
+  "description": "Reports Application State. Cannot be disabled.",
+  "onHost": true
+ },
+ {
+  "name": "Steam Client Service",
+  "displayName": "Steam Client Service",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "stisvc",
+  "displayName": "Windows Image Acquisition (WIA)",
+  "defaultStart": "Manual",
+  "description": "Image acquisition for scanners and cameras.",
+  "onHost": true
+ },
+ {
+  "name": "StorSvc",
+  "displayName": "Storage Service",
+  "defaultStart": "Auto",
+  "description": "Adds 'System Volume Information' folder to external USB memory devices. Required for Windows Store.",
+  "onHost": true
+ },
+ {
+  "name": "svsvc",
+  "displayName": "Spot Verifier",
+  "defaultStart": "Manual",
+  "description": "Verify potential file system corruptions.",
+  "onHost": true
+ },
+ {
+  "name": "swprv",
+  "displayName": "Microsoft Software Shadow Copy Provider",
+  "defaultStart": "Manual",
+  "description": "Volume Shadow Copy. Used by Windows Backup.",
+  "onHost": true
+ },
+ {
+  "name": "SysMain",
+  "displayName": "SysMain",
+  "defaultStart": "Auto",
+  "description": "Tune system performance over time.",
+  "onHost": true
+ },
+ {
+  "name": "SystemEventsBroker",
+  "displayName": "System Events Broker",
+  "defaultStart": "Auto",
+  "description": "Co-ordinates background work for WinRT. Cannot be disabled.",
+  "onHost": true
+ },
+ {
+  "name": "TabletInputService",
+  "displayName": "Touch Keyboard and Handwriting Panel Service",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "TapiSrv",
+  "displayName": "Telephony",
+  "defaultStart": "Manual",
+  "description": "Support for programs that control telephony devices.",
+  "onHost": true
+ },
+ {
+  "name": "TermService",
+  "displayName": "Remote Desktop Services",
+  "defaultStart": "Manual",
+  "description": "Allow users to connect interactively with a remote computer. To prevent remote use of this computer clear the checkboxes on the Remote tab of the system properties control panel item.",
+  "onHost": true
+ },
+ {
+  "name": "Themes",
+  "displayName": "Themes",
+  "defaultStart": "Auto",
+  "description": "User Theme Management.",
+  "onHost": true
+ },
+ {
+  "name": "TieringEngineService",
+  "displayName": "Storage Tiers Management",
+  "defaultStart": "Manual",
+  "description": "Optimise the placement of data in storage tiers on all tiered storage spaces.",
+  "onHost": true
+ },
+ {
+  "name": "TimeBrokerSvc",
+  "displayName": "Time Broker",
+  "defaultStart": "Manual",
+  "description": "Microsoft core process, manages permissions for all Universal Windows Platform (UWP) apps and Windows Store/WinRT apps. \r\naka 'Runtime Broker' in earlier builds.",
+  "onHost": true
+ },
+ {
+  "name": "TokenBroker",
+  "displayName": "Web Account Manager",
+  "defaultStart": "Manual",
+  "description": "Provide single sign on to apps and services.",
+  "onHost": true
+ },
+ {
+  "name": "TrkWks",
+  "displayName": "Distributed Link Tracking Client",
+  "defaultStart": "Auto",
+  "description": "Attempt to maintain valid links between NTFS files across a network.",
+  "onHost": true
+ },
+ {
+  "name": "TroubleshootingSvc",
+  "displayName": "Recommended Troubleshooting Service",
+  "defaultStart": "Manual",
+  "description": "Automatic mitigation for known problems and recommended troubleshooting options.",
+  "onHost": true
+ },
+ {
+  "name": "TrustedInstaller",
+  "displayName": "Windows Modules Installer",
+  "defaultStart": "Manual",
+  "description": "Windows Update, installer service.",
+  "onHost": true
+ },
+ {
+  "name": "tzautoupdate",
+  "displayName": "Auto Time Zone Updater",
+  "defaultStart": "Disabled",
+  "description": "Automatically set the Time Zone.",
+  "onHost": true
+ },
+ {
+  "name": "uhssvc",
+  "displayName": "Microsoft Update Health Service",
+  "defaultStart": "Disabled",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "UmRdpService",
+  "displayName": "Remote Desktop Services UserMode Port Redirector",
+  "defaultStart": "Manual",
+  "description": "Allow redirection of Printers/Drivers/Ports for RDP connections.",
+  "onHost": true
+ },
+ {
+  "name": "upnphost",
+  "displayName": "UPnP Device Host",
+  "defaultStart": "Manual",
+  "description": "Allows UPnP devices to be hosted on this computer.",
+  "onHost": true
+ },
+ {
+  "name": "UserManager",
+  "displayName": "User Manager",
+  "defaultStart": "Auto",
+  "description": "Support for Multi-User interaction.",
+  "onHost": true
+ },
+ {
+  "name": "UsoSvc",
+  "displayName": "Update Orchestrator Service",
+  "defaultStart": "Auto",
+  "description": "Manages Windows Updates.",
+  "onHost": true
+ },
+ {
+  "name": "VacSvc",
+  "displayName": "Volumetric Audio Compositor Service",
+  "defaultStart": "Manual",
+  "description": "Hosts spacial analysis for mixed reality audio simulation.",
+  "onHost": true
+ },
+ {
+  "name": "VaultSvc",
+  "displayName": "Credential Manager",
+  "defaultStart": "Manual",
+  "description": "Secure storage and retrieval of credentials. Control Panel: Credential Manager.",
+  "onHost": true
+ },
+ {
+  "name": "vds",
+  "displayName": "Virtual Disk",
+  "defaultStart": "Manual",
+  "description": "Magagement of disks and volumes.",
+  "onHost": true
+ },
+ {
+  "name": "vmicguestinterface",
+  "displayName": "Hyper-V Guest Service Interface",
+  "defaultStart": "Manual",
+  "description": "Hyper-V interface for VM services.",
+  "onHost": true
+ },
+ {
+  "name": "vmicheartbeat",
+  "displayName": "Hyper-V Heartbeat Service",
+  "defaultStart": "Manual",
+  "description": "Hyper-V identify frozen VMs.",
+  "onHost": true
+ },
+ {
+  "name": "vmickvpexchange",
+  "displayName": "Hyper-V Data Exchange Service",
+  "defaultStart": "Manual",
+  "description": "Hyper-V interface for data exchange.",
+  "onHost": true
+ },
+ {
+  "name": "vmicrdv",
+  "displayName": "Hyper-V Remote Desktop Virtualization Service",
+  "defaultStart": "Manual",
+  "description": "Hyper-V desktop interface. Not Available in Win 10 home.",
+  "onHost": true
+ },
+ {
+  "name": "vmicshutdown",
+  "displayName": "Hyper-V Guest Shutdown Service",
+  "defaultStart": "Manual",
+  "description": "Hyper-V interface for VM shutdown.",
+  "onHost": true
+ },
+ {
+  "name": "vmictimesync",
+  "displayName": "Hyper-V Time Synchronization Service",
+  "defaultStart": "Manual",
+  "description": "Hyper-V time sync.",
+  "onHost": true
+ },
+ {
+  "name": "vmicvmsession",
+  "displayName": "Hyper-V PowerShell Direct Service",
+  "defaultStart": "Manual",
+  "description": "Hyper-V interface for PowerShell.",
+  "onHost": true
+ },
+ {
+  "name": "vmicvss",
+  "displayName": "Hyper-V Volume Shadow Copy Requestor",
+  "defaultStart": "Manual",
+  "description": "Hyper-V shadow copy/backup.",
+  "onHost": true
+ },
+ {
+  "name": "VSInstallerElevationService",
+  "displayName": "Visual Studio Installer Elevation Service",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "VSS",
+  "displayName": "Volume Shadow Copy",
+  "defaultStart": "Manual",
+  "description": "Manages and implements Volume Shadow copies used for backup and other purposes.",
+  "onHost": true
+ },
+ {
+  "name": "VSStandardCollectorService150",
+  "displayName": "Visual Studio Standard Collector Service 150",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "W32Time",
+  "displayName": "Windows Time",
+  "defaultStart": "Auto",
+  "description": "Date and Time Synchronisation.",
+  "onHost": true
+ },
+ {
+  "name": "WaaSMedicSvc",
+  "displayName": "Windows Update Medic Service",
+  "defaultStart": "Manual",
+  "description": "Remediation and protection of Windows Update components.",
+  "onHost": true
+ },
+ {
+  "name": "WalletService",
+  "displayName": "WalletService",
+  "defaultStart": "Manual",
+  "description": "Objects used by clients of the wallet.",
+  "onHost": true
+ },
+ {
+  "name": "WarpJITSvc",
+  "displayName": "WarpJITSvc",
+  "defaultStart": "Manual",
+  "description": "JIT out of process service for Windows Advanced Rasterization Platform (WARP) when running with Arbitrary Code Guard (ACG) enabled.",
+  "onHost": true
+ },
+ {
+  "name": "wbengine",
+  "displayName": "Block Level Backup Engine Service",
+  "defaultStart": "Manual",
+  "description": "Used by Windows Backup.",
+  "onHost": true
+ },
+ {
+  "name": "WbioSrvc",
+  "displayName": "Windows Biometric Service",
+  "defaultStart": "Auto",
+  "description": "Capture and edit biometric data without gaining direct access to any biometric hardware or samples.",
+  "onHost": true
+ },
+ {
+  "name": "Wcmsvc",
+  "displayName": "Windows Connection Manager",
+  "defaultStart": "Auto",
+  "description": "Makes automatic connect/disconnect decisions based on the network connectivity options currently available to the PC.",
+  "onHost": true
+ },
+ {
+  "name": "wcncsvc",
+  "displayName": "Windows Connect Now - Config Registrar",
+  "defaultStart": "Manual",
+  "description": "Wireless Protected Setup (WPS) protocol.",
+  "onHost": true
+ },
+ {
+  "name": "WdiServiceHost",
+  "displayName": "Diagnostic Service Host",
+  "defaultStart": "Manual",
+  "description": "Diagnostics for Local Services.",
+  "onHost": true
+ },
+ {
+  "name": "WdiSystemHost",
+  "displayName": "Diagnostic System Host",
+  "defaultStart": "Manual",
+  "description": "Diagnostics for the Local System.",
+  "onHost": true
+ },
+ {
+  "name": "WdNisSvc",
+  "displayName": "Microsoft Defender Antivirus Network Inspection Service",
+  "defaultStart": "Disabled",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "WebClient",
+  "displayName": "WebClient",
+  "defaultStart": "Manual",
+  "description": "Enable Windows based programs to create access and modify internet based files.",
+  "onHost": true
+ },
+ {
+  "name": "Wecsvc",
+  "displayName": "Windows Event Collector",
+  "defaultStart": "Manual",
+  "description": "Remote event log management.",
+  "onHost": true
+ },
+ {
+  "name": "WEPHOSTSVC",
+  "displayName": "Windows Encryption Provider Host Service",
+  "defaultStart": "Manual",
+  "description": "Exchange Active Sync (EAS) policies for Email encryption with 3rd parties.",
+  "onHost": true
+ },
+ {
+  "name": "wercplsupport",
+  "displayName": "Problem Reports Control Panel Support",
+  "defaultStart": "Manual",
+  "description": "System level problem reports.",
+  "onHost": true
+ },
+ {
+  "name": "WerSvc",
+  "displayName": "Windows Error Reporting Service",
+  "defaultStart": "Manual",
+  "description": "Allows errors to be reported.",
+  "onHost": true
+ },
+ {
+  "name": "WFDSConMgrSvc",
+  "displayName": "Wi-Fi Direct Services Connection Manager Service",
+  "defaultStart": "Manual",
+  "description": "Connect to wireless display and/or dock.",
+  "onHost": true
+ },
+ {
+  "name": "WiaRpc",
+  "displayName": "Still Image Acquisition Events",
+  "defaultStart": "Manual",
+  "description": "Launch applications associated with still image acquisition.",
+  "onHost": true
+ },
+ {
+  "name": "WinDefend",
+  "displayName": "Microsoft Defender Antivirus Service",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "WinHttpAutoProxySvc",
+  "displayName": "WinHTTP Web Proxy Auto-Discovery Service",
+  "defaultStart": "Manual",
+  "description": "Web Proxy Auto-Discovery over HTTP.",
+  "onHost": true
+ },
+ {
+  "name": "Winmgmt",
+  "displayName": "Windows Management Instrumentation",
+  "defaultStart": "Auto",
+  "description": "Windows Management Instrumentation (WMI).",
+  "onHost": true
+ },
+ {
+  "name": "WinRM",
+  "displayName": "Windows Remote Management (WS-Management)",
+  "defaultStart": "Manual",
+  "description": "Remote Management.",
+  "onHost": true
+ },
+ {
+  "name": "wisvc",
+  "displayName": "Windows Insider Service",
+  "defaultStart": "Manual",
+  "description": "Used only for Windows insider - beta testing of new versions of Windows.",
+  "onHost": true
+ },
+ {
+  "name": "WlanSvc",
+  "displayName": "WLAN AutoConfig",
+  "defaultStart": "Auto",
+  "description": "Connect and Disconnect from a Wireless LAN, it is strongly recommended that this service is left set to Automatic if a Wireless Card is installed.",
+  "onHost": true
+ },
+ {
+  "name": "wlidsvc",
+  "displayName": "Microsoft Account Sign-in Assistant",
+  "defaultStart": "Manual",
+  "description": "Running if using MS account to log in to computer.",
+  "onHost": true
+ },
+ {
+  "name": "wlpasvc",
+  "displayName": "Local Profile Assistant Service",
+  "defaultStart": "Manual",
+  "description": "Profile management for local subscriber identity modules.",
+  "onHost": true
+ },
+ {
+  "name": "WManSvc",
+  "displayName": "Windows Management Service",
+  "defaultStart": "Manual",
+  "description": "Provisioning and enrolment services.",
+  "onHost": true
+ },
+ {
+  "name": "wmiApSrv",
+  "displayName": "WMI Performance Adapter",
+  "defaultStart": "Manual",
+  "description": "Provide performance information from WMI providers to clients on the network.",
+  "onHost": true
+ },
+ {
+  "name": "WMIRegistrationService",
+  "displayName": "Intel(R) Management Engine WMI Provider Registration",
+  "defaultStart": "Auto",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "WMPNetworkSvc",
+  "displayName": "Windows Media Player Network Sharing Service",
+  "defaultStart": "Manual",
+  "description": "Share Windows Media Player libraries with other devices using PnP.",
+  "onHost": true
+ },
+ {
+  "name": "workfolderssvc",
+  "displayName": "Work Folders",
+  "defaultStart": "Manual",
+  "description": "Sync files with the Work Folders server enabling you to use the files on any PC where you have setup Work Folders.",
+  "onHost": true
+ },
+ {
+  "name": "WpcMonSvc",
+  "displayName": "Parental Controls",
+  "defaultStart": "Manual",
+  "description": "Enforces parental controls in Windows.",
+  "onHost": true
+ },
+ {
+  "name": "WPDBusEnum",
+  "displayName": "Portable Device Enumerator Service",
+  "defaultStart": "Manual",
+  "description": "Enforce group policy for removable mass storage devices. Enables transferring and synchronising content.",
+  "onHost": true
+ },
+ {
+  "name": "WpnService",
+  "displayName": "Windows Push Notifications System Service",
+  "defaultStart": "Auto",
+  "description": "Push Notifications.",
+  "onHost": true
+ },
+ {
+  "name": "wscsvc",
+  "displayName": "Security Center",
+  "defaultStart": "Auto",
+  "description": "Monitor and report security health settings: Firewall, Anti-Virus,Anti-Spyware.",
+  "onHost": true
+ },
+ {
+  "name": "WSearch",
+  "displayName": "Windows Search",
+  "defaultStart": "Auto",
+  "description": "Search content indexing.",
+  "onHost": true
+ },
+ {
+  "name": "wuauserv",
+  "displayName": "Windows Update",
+  "defaultStart": "Manual",
+  "description": "Windows Update.",
+  "onHost": true
+ },
+ {
+  "name": "WwanSvc",
+  "displayName": "WWAN AutoConfig",
+  "defaultStart": "Manual",
+  "description": "Manages Mobile Broadband Data Connections (GSM and CDMA) by auto-configuring the network.",
+  "onHost": true
+ },
+ {
+  "name": "XblAuthManager",
+  "displayName": "Xbox Live Auth Manager",
+  "defaultStart": "Manual",
+  "description": "Xbox Authentication.",
+  "onHost": true
+ },
+ {
+  "name": "XblGameSave",
+  "displayName": "Xbox Live Game Save",
+  "defaultStart": "Manual",
+  "description": "Xbox sync with game server.",
+  "onHost": true
+ },
+ {
+  "name": "XboxGipSvc",
+  "displayName": "Xbox Accessory Management Service",
+  "defaultStart": "Manual",
+  "description": "Xbox Accessories.",
+  "onHost": true
+ },
+ {
+  "name": "XboxNetApiSvc",
+  "displayName": "Xbox Live Networking Service",
+  "defaultStart": "Manual",
+  "description": "Xbox API.",
+  "onHost": true
+ },
+ {
+  "name": "AarSvc_112ac0",
+  "displayName": "Agent Activation Runtime_112ac0",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "BcastDVRUserService_112ac0",
+  "displayName": "GameDVR and Broadcast User Service_112ac0",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "BluetoothUserService_112ac0",
+  "displayName": "Bluetooth User Support Service_112ac0",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "CaptureService_112ac0",
+  "displayName": "CaptureService_112ac0",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "cbdhsvc_112ac0",
+  "displayName": "Clipboard User Service_112ac0",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "CDPUserSvc_112ac0",
+  "displayName": "Connected Devices Platform User Service_112ac0",
+  "defaultStart": "Auto",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "ConsentUxUserSvc_112ac0",
+  "displayName": "ConsentUX_112ac0",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "CredentialEnrollmentManagerUserSvc_112ac0",
+  "displayName": "CredentialEnrollmentManagerUserSvc_112ac0",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "DeviceAssociationBrokerSvc_112ac0",
+  "displayName": "DeviceAssociationBroker_112ac0",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "DevicePickerUserSvc_112ac0",
+  "displayName": "DevicePicker_112ac0",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "DevicesFlowUserSvc_112ac0",
+  "displayName": "DevicesFlow_112ac0",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "MessagingService_112ac0",
+  "displayName": "MessagingService_112ac0",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "OneSyncSvc_112ac0",
+  "displayName": "Sync Host_112ac0",
+  "defaultStart": "Auto",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "PimIndexMaintenanceSvc_112ac0",
+  "displayName": "Contact Data_112ac0",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "PrintWorkflowUserSvc_112ac0",
+  "displayName": "PrintWorkflow_112ac0",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "UdkUserSvc_112ac0",
+  "displayName": "Udk User Service_112ac0",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "UnistoreSvc_112ac0",
+  "displayName": "User Data Storage_112ac0",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "UserDataSvc_112ac0",
+  "displayName": "User Data Access_112ac0",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "WpnUserService_112ac0",
+  "displayName": "Windows Push Notifications User Service_112ac0",
+  "defaultStart": "Auto",
+  "description": "",
+  "onHost": true
+ },
+ {
+  "name": "AppMgmt",
+  "displayName": "Application Management",
+  "defaultStart": "Manual",
+  "description": "Required for Group Policy software management, Not Available in Win 10 home.",
+  "onHost": false
+ },
+ {
+  "name": "AssignedAccessManagerSvc",
+  "displayName": "AssignedAccessManager Service",
+  "defaultStart": "Manual",
+  "description": "Kiosk mode, Not Available in Win 10 home.",
+  "onHost": false
+ },
+ {
+  "name": "PeerDistSvc",
+  "displayName": "BranchCache",
+  "defaultStart": "Manual",
+  "description": "Used by Windows Update for download sharing on the local subnet.",
+  "onHost": false
+ },
+ {
+  "name": "DialogBlockingService",
+  "displayName": "DialogBlockingService",
+  "defaultStart": "Disabled",
+  "description": "DialogBlockingService",
+  "onHost": false
+ },
+ {
+  "name": "FileSyncHelper",
+  "displayName": "FileSyncHelper",
+  "defaultStart": "Manual",
+  "description": "One Drive (if installed)",
+  "onHost": false
+ },
+ {
+  "name": "AppVClient",
+  "displayName": "Microsoft App-V Client",
+  "defaultStart": "Disabled",
+  "description": "Manage App-V users and virtual applications. Not Available in Win 10 home.",
+  "onHost": false
+ },
+ {
+  "name": "cloudidsvc",
+  "displayName": "Microsoft Cloud Identity Service",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": false
+ },
+ {
+  "name": "MDCoreSvc",
+  "displayName": "Microsoft Defender Core Service",
+  "defaultStart": "Automatic",
+  "description": "",
+  "onHost": false
+ },
+ {
+  "name": "MsKeyboardFilter",
+  "displayName": "Microsoft Keyboard Filter",
+  "defaultStart": "Not Installed",
+  "description": "Control keystroke filtering and mapping.",
+  "onHost": false
+ },
+ {
+  "name": "lpasvc",
+  "displayName": "Microsoft Policy Platform Local Authority",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": false
+ },
+ {
+  "name": "lppsvc",
+  "displayName": "Microsoft Policy Platform Processor",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": false
+ },
+ {
+  "name": "MicrosoftSearchinBing",
+  "displayName": "Microsoft Search in Bing",
+  "defaultStart": "Automatic",
+  "description": "Workplace search",
+  "onHost": false
+ },
+ {
+  "name": "Net.TcpPortSharing",
+  "displayName": "Net.Tcp Port Sharing Service",
+  "defaultStart": "Disabled",
+  "description": "Provides ability to share TCP ports over net.tcp",
+  "onHost": false
+ },
+ {
+  "name": "CscService",
+  "displayName": "Offline Files",
+  "defaultStart": "Manual",
+  "description": "Perform offline maintenance on the offline files cache. Not Available in Win 10 home.",
+  "onHost": false
+ },
+ {
+  "name": "OneDrive Updater Service",
+  "displayName": "OneDrive Updater Service",
+  "defaultStart": "Manual",
+  "description": "",
+  "onHost": false
+ },
+ {
+  "name": "sysmon",
+  "displayName": "sysmon",
+  "defaultStart": "",
+  "description": "",
+  "onHost": false
+ },
+ {
+  "name": "SgrmBroker",
+  "displayName": "System Guard Runtime Monitor Broker",
+  "defaultStart": "Automatic",
+  "description": "Attests to Windows platform integrity.",
+  "onHost": false
+ },
+ {
+  "name": "TextInputManagementService",
+  "displayName": "Text Input Management Service",
+  "defaultStart": "Automatic",
+  "description": "",
+  "onHost": false
+ },
+ {
+  "name": "UdkUserSvc",
+  "displayName": "Udk User Service",
+  "defaultStart": "",
+  "description": "User Share process template (per-user services)",
+  "onHost": false
+ },
+ {
+  "name": "UevAgentService",
+  "displayName": "User Experience Virtualization Service",
+  "defaultStart": "Disabled",
+  "description": "Support for the roaming of OS and application settings. Not Available in Win 10 home.",
+  "onHost": false
+ },
+ {
+  "name": "webthreatdefsvc",
+  "displayName": "Web Threat Defense Service",
+  "defaultStart": "Manual",
+  "description": "Microsoft Defender",
+  "onHost": false
+ },
+ {
+  "name": "FrameServerMonitor",
+  "displayName": "Windows Camera Frame Server Monitor",
+  "defaultStart": "Automatic",
+  "description": "",
+  "onHost": false
+ },
+ {
+  "name": "Sense",
+  "displayName": "Windows Defender Advanced Threat Protection Service",
+  "defaultStart": "Manual",
+  "description": "Security event monitor. Not Available in Win 10 home",
+  "onHost": false
+ },
+ {
+  "name": "FontCache3.0.0.0",
+  "displayName": "Windows Presentation Foundation Font Cache 3.0.0.0",
+  "defaultStart": "Not Installed",
+  "description": "Optimise the performance of WPF applications by caching commonly used files.",
+  "onHost": false
+ }
+]

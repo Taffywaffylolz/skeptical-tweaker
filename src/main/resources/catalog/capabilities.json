@@ -1,0 +1,282 @@
+[
+ {
+  "capabilityName": "Accessibility.Braille~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Analog.Holographic.Desktop~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "App.StepsRecorder~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "App.Support.QuickAssist~~~~0.0.1.0",
+  "state": "Installed",
+  "installed": true
+ },
+ {
+  "capabilityName": "App.WirelessDisplay.Connect~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Browser.InternetExplorer~~~~0.0.11.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "DirectX.Configuration.Database~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Hello.Face.18967~~~~0.0.1.0",
+  "state": "Installed",
+  "installed": true
+ },
+ {
+  "capabilityName": "Hello.Face.Migration.18967~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "MathRecognizer~~~~0.0.1.0",
+  "state": "Installed",
+  "installed": true
+ },
+ {
+  "capabilityName": "Media.WindowsMediaPlayer~~~~0.0.12.0",
+  "state": "Installed",
+  "installed": true
+ },
+ {
+  "capabilityName": "Microsoft.Onecore.StorageManagement~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Microsoft.WebDriver~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Microsoft.Windows.MSPaint~~~~0.0.1.0",
+  "state": "Installed",
+  "installed": true
+ },
+ {
+  "capabilityName": "Microsoft.Windows.Notepad~~~~0.0.1.0",
+  "state": "Installed",
+  "installed": true
+ },
+ {
+  "capabilityName": "Microsoft.Windows.PowerShell.ISE~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Microsoft.Windows.StorageManagement~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Microsoft.Windows.WordPad~~~~0.0.1.0",
+  "state": "Installed",
+  "installed": true
+ },
+ {
+  "capabilityName": "Msix.PackagingTool.Driver~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "NetFX3~~~~",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Network.Irda~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "OneCoreUAP.OneSync~~~~0.0.1.0",
+  "state": "Installed",
+  "installed": true
+ },
+ {
+  "capabilityName": "OpenSSH.Client~~~~0.0.1.0",
+  "state": "Installed",
+  "installed": true
+ },
+ {
+  "capabilityName": "OpenSSH.Server~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Print.Fax.Scan~~~~0.0.1.0",
+  "state": "Installed",
+  "installed": true
+ },
+ {
+  "capabilityName": "Print.Management.Console~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "RasCMAK.Client~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "RIP.Listener~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Rsat.ActiveDirectory.DS-LDS.Tools~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Rsat.BitLocker.Recovery.Tools~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Rsat.CertificateServices.Tools~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Rsat.DHCP.Tools~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Rsat.Dns.Tools~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Rsat.FailoverCluster.Management.Tools~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Rsat.FileServices.Tools~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Rsat.GroupPolicy.Management.Tools~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Rsat.IPAM.Client.Tools~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Rsat.LLDP.Tools~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Rsat.NetworkController.Tools~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Rsat.NetworkLoadBalancing.Tools~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Rsat.RemoteAccess.Management.Tools~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Rsat.RemoteDesktop.Services.Tools~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Rsat.ServerManager.Tools~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Rsat.Shielded.VM.Tools~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Rsat.StorageMigrationService.Management.Tools~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Rsat.StorageReplica.Tools~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Rsat.SystemInsights.Management.Tools~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Rsat.VolumeActivation.Tools~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Rsat.WSUS.Tools~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "SNMP.Client~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Tools.DeveloperMode.Core~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "Tools.Graphics.DirectX~~~~0.0.1.0",
+  "state": "Installed",
+  "installed": true
+ },
+ {
+  "capabilityName": "Windows.Client.ShellComponents~~~~0.0.1.0",
+  "state": "Installed",
+  "installed": true
+ },
+ {
+  "capabilityName": "Windows.Desktop.EMS-SAC.Tools~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "WMI-SNMP-Provider.Client~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ },
+ {
+  "capabilityName": "XPS.Viewer~~~~0.0.1.0",
+  "state": "NotPresent",
+  "installed": false
+ }
+]

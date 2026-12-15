@@ -1,0 +1,477 @@
+[
+ {
+  "packageName": "windows.immersivecontrolpanel",
+  "packageFullName": "windows.immersivecontrolpanel_10.0.2.1000_neutral_neutral_cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "Windows.PrintDialog",
+  "packageFullName": "Windows.PrintDialog_6.2.1.0_neutral_neutral_cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "AppUp.IntelGraphicsExperience",
+  "packageFullName": "AppUp.IntelGraphicsExperience_1.100.5688.0_x64__8j3eq9eme6ctt",
+  "allUsers": true
+ },
+ {
+  "packageName": "AppUp.IntelOptaneMemoryandStorageManagement",
+  "packageFullName": "AppUp.IntelOptaneMemoryandStorageManagement_20.0.1024.0_x64__8j3eq9eme6ctt",
+  "allUsers": true
+ },
+ {
+  "packageName": "RealtekSemiconductorCorp.RealtekAudioControl",
+  "packageFullName": "RealtekSemiconductorCorp.RealtekAudioControl_1.1.137.0_x64__dt26b99r8h8gj",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.MicrosoftEdge.Stable",
+  "packageFullName": "Microsoft.MicrosoftEdge.Stable_157.0.4341.46_neutral__8wekyb3d8bbwe",
+  "allUsers": true
+ },
+ {
+  "packageName": "AcerIncorporated.AcerPurifiedVoiceConsoleR",
+  "packageFullName": "AcerIncorporated.AcerPurifiedVoiceConsoleR_2.0.14.0_x64__48frkmn4z8aw4",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.LanguageExperiencePacken-GB",
+  "packageFullName": "Microsoft.LanguageExperiencePacken-GB_19041.62.219.0_neutral__8wekyb3d8bbwe",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.XboxGameOverlay",
+  "packageFullName": "Microsoft.XboxGameOverlay_1.54.4001.0_x64__8wekyb3d8bbwe",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.Office.OneNote",
+  "packageFullName": "Microsoft.Office.OneNote_16001.14326.22594.0_x64__8wekyb3d8bbwe",
+  "allUsers": true
+ },
+ {
+  "packageName": "microsoft.windowscommunicationsapps",
+  "packageFullName": "microsoft.windowscommunicationsapps_16005.14326.22342.0_x64__8wekyb3d8bbwe",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.WindowsSoundRecorder",
+  "packageFullName": "Microsoft.WindowsSoundRecorder_10.2103.28.0_x64__8wekyb3d8bbwe",
+  "allUsers": true
+ },
+ {
+  "packageName": "1527c705-839a-4832-9118-54d4Bd6a0c89",
+  "packageFullName": "1527c705-839a-4832-9118-54d4Bd6a0c89_10.0.19041.4239_neutral_neutral_cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "c5e2524a-ea46-4f67-841f-6a9465d9d515",
+  "packageFullName": "c5e2524a-ea46-4f67-841f-6a9465d9d515_10.0.19041.4239_neutral_neutral_cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "E2A4F912-2574-4A75-9BB0-0D023378592B",
+  "packageFullName": "E2A4F912-2574-4A75-9BB0-0D023378592B_10.0.19041.4239_neutral_neutral_cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "F46D4000-FD22-4DB4-AC8E-4E1DDDE828FE",
+  "packageFullName": "F46D4000-FD22-4DB4-AC8E-4E1DDDE828FE_10.0.19041.4239_neutral_neutral_cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.AAD.BrokerPlugin",
+  "packageFullName": "Microsoft.AAD.BrokerPlugin_1000.19041.4239.0_neutral_neutral_cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.AccountsControl",
+  "packageFullName": "Microsoft.AccountsControl_10.0.19041.4239_neutral__cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.AsyncTextService",
+  "packageFullName": "Microsoft.AsyncTextService_10.0.19041.4239_neutral__8wekyb3d8bbwe",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.BioEnrollment",
+  "packageFullName": "Microsoft.BioEnrollment_10.0.19041.4239_neutral__cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.CredDialogHost",
+  "packageFullName": "Microsoft.CredDialogHost_10.0.19041.4239_neutral__cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.ECApp",
+  "packageFullName": "Microsoft.ECApp_10.0.19041.4597_neutral__8wekyb3d8bbwe",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.LockApp",
+  "packageFullName": "Microsoft.LockApp_10.0.19041.4239_neutral__cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.MicrosoftEdgeDevToolsClient",
+  "packageFullName": "Microsoft.MicrosoftEdgeDevToolsClient_1000.19041.4239.0_neutral_neutral_8wekyb3d8bbwe",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.Win32WebViewHost",
+  "packageFullName": "Microsoft.Win32WebViewHost_10.0.19041.4239_neutral_neutral_cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.Windows.Apprep.ChxApp",
+  "packageFullName": "Microsoft.Windows.Apprep.ChxApp_1000.19041.4239.0_neutral_neutral_cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.Windows.CallingShellApp",
+  "packageFullName": "Microsoft.Windows.CallingShellApp_1000.19041.4239.0_neutral_neutral_cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.Windows.CapturePicker",
+  "packageFullName": "Microsoft.Windows.CapturePicker_10.0.19041.4239_neutral__cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.Windows.CloudExperienceHost",
+  "packageFullName": "Microsoft.Windows.CloudExperienceHost_10.0.19041.6396_neutral_neutral_cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.Windows.ContentDeliveryManager",
+  "packageFullName": "Microsoft.Windows.ContentDeliveryManager_10.0.19041.4239_neutral_neutral_cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.Windows.NarratorQuickStart",
+  "packageFullName": "Microsoft.Windows.NarratorQuickStart_10.0.19041.4239_neutral_neutral_8wekyb3d8bbwe",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.Windows.OOBENetworkCaptivePortal",
+  "packageFullName": "Microsoft.Windows.OOBENetworkCaptivePortal_10.0.19041.4239_neutral__cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.Windows.OOBENetworkConnectionFlow",
+  "packageFullName": "Microsoft.Windows.OOBENetworkConnectionFlow_10.0.19041.4239_neutral__cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.Windows.ParentalControls",
+  "packageFullName": "Microsoft.Windows.ParentalControls_1000.19041.4239.0_neutral_neutral_cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.Windows.PeopleExperienceHost",
+  "packageFullName": "Microsoft.Windows.PeopleExperienceHost_10.0.19041.4239_neutral_neutral_cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.Windows.PinningConfirmationDialog",
+  "packageFullName": "Microsoft.Windows.PinningConfirmationDialog_1000.19041.4239.0_neutral__cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.Windows.Search",
+  "packageFullName": "Microsoft.Windows.Search_1.14.18.19041_neutral_neutral_cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.Windows.SecHealthUI",
+  "packageFullName": "Microsoft.Windows.SecHealthUI_10.0.19041.4239_neutral__cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.Windows.ShellExperienceHost",
+  "packageFullName": "Microsoft.Windows.ShellExperienceHost_10.0.19041.5072_neutral_neutral_cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.Windows.StartMenuExperienceHost",
+  "packageFullName": "Microsoft.Windows.StartMenuExperienceHost_10.0.19041.5438_neutral_neutral_cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.Windows.XGpuEjectDialog",
+  "packageFullName": "Microsoft.Windows.XGpuEjectDialog_10.0.19041.4239_neutral_neutral_cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.XboxGameCallableUI",
+  "packageFullName": "Microsoft.XboxGameCallableUI_1000.19041.4239.0_neutral_neutral_cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "MicrosoftWindows.Client.CBS",
+  "packageFullName": "MicrosoftWindows.Client.CBS_1000.19062.1000.0_x64__cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "MicrosoftWindows.UndockedDevKit",
+  "packageFullName": "MicrosoftWindows.UndockedDevKit_10.0.19041.4239_neutral_neutral_cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "NcsiUwpApp",
+  "packageFullName": "NcsiUwpApp_1000.19041.4239.0_neutral_neutral_8wekyb3d8bbwe",
+  "allUsers": true
+ },
+ {
+  "packageName": "Windows.CBSPreview",
+  "packageFullName": "Windows.CBSPreview_10.0.19041.4239_neutral_neutral_cw5n1h2txyewy",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.BingSearch",
+  "packageFullName": "Microsoft.BingSearch_1.2.162.0_x64__8wekyb3d8bbwe",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.WindowsCamera",
+  "packageFullName": "Microsoft.WindowsCamera_2026.2610.4.0_x64__8wekyb3d8bbwe",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.StorePurchaseApp",
+  "packageFullName": "Microsoft.StorePurchaseApp_22610.1401.2.0_x64__8wekyb3d8bbwe",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.DesktopAppInstaller",
+  "packageFullName": "Microsoft.DesktopAppInstaller_1.30.320.0_x64__8wekyb3d8bbwe",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.HEIFImageExtension",
+  "packageFullName": "Microsoft.HEIFImageExtension_1.2.70.0_x64__8wekyb3d8bbwe",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.Winget.Source",
+  "packageFullName": "Microsoft.Winget.Source_2026.1211.903.2_neutral__8wekyb3d8bbwe",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.WindowsStore",
+  "packageFullName": "Microsoft.WindowsStore_22611.1401.8.0_x64__8wekyb3d8bbwe",
+  "allUsers": true
+ },
+ {
+  "packageName": "Microsoft.ZuneMusic",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.ZuneVideo",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.SkypeApp",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.BingWeather",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.BingNews",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.GetHelp",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.Getstarted",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.MicrosoftSolitaireCollection",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.MicrosoftOfficeHub",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.People",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.YourPhone",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.XboxApp",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.XboxGamingOverlay",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.MixedReality.Portal",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.3DBuilder",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.Microsoft3DViewer",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.MicrosoftStickyNotes",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.OneConnect",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.Print3D",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.Wallet",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.WindowsAlarms",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.WindowsMaps",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.WindowsFeedbackHub",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.Todos",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.PowerAutomateDesktop",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.Windows.DevHome",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.Copilot",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Clipchamp.Clipchamp",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "MicrosoftTeams",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.OutlookForWindows",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.549981C3F5F10",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.Windows.Photos",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.WindowsCalculator",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.ScreenSketch",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.Paint",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.WindowsNotepad",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.WindowsTerminal",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "MicrosoftCorporationII.QuickAssist",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.MicrosoftJournal",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.BlockNote",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.Windows.Clock",
+  "packageFullName": "",
+  "allUsers": false
+ },
+ {
+  "packageName": "Microsoft.GamingApp",
+  "packageFullName": "",
+  "allUsers": false
+ }
+]
