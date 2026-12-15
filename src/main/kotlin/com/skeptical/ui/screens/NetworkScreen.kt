@@ -1,5 +1,6 @@
 package com.skeptical.ui.screens
 
+import com.skeptical.ui.components.ChipButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -111,6 +112,7 @@ fun NetworkScreen(state: AppState) {
 
     val networkTweaks = state.filteredTweaks(preset = { it.category in networkCategories || it.source in networkSources })
 
+    var tab by remember { mutableStateOf("Overview") }
     Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 22.dp)) {
         PageHeader(
             title = "Network",
@@ -124,7 +126,18 @@ fun NetworkScreen(state: AppState) {
         )
         Spacer(Modifier.height(18.dp))
 
-        Row(Modifier.fillMaxWidth().height(248.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            ChipButton("Overview", tab == "Overview", { tab = "Overview" })
+            ChipButton("Tweaks", tab == "Tweaks", { tab = "Tweaks" }, count = networkTweaks.size)
+        }
+        Spacer(Modifier.height(18.dp))
+
+        if (tab == "Overview") {
+        Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             // Adapters
             SkCard(Modifier.weight(1.1f).fillMaxSize(), padding = PaddingValues(15.dp)) {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
@@ -294,6 +307,7 @@ fun NetworkScreen(state: AppState) {
         }
         Spacer(Modifier.height(14.dp))
 
+        } else {
         TweakBrowser(
             state = state,
             tweaks = networkTweaks,
@@ -304,6 +318,7 @@ fun NetworkScreen(state: AppState) {
             emptyTitle = "No network tweaks match",
             emptyMessage = "Clear the search or filters to see DNS providers, adapter properties, TCP/IP settings, bindings and firewall rules detected on this PC.",
         )
+        }
     }
 }
 

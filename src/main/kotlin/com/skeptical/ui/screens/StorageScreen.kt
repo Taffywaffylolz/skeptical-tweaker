@@ -1,5 +1,6 @@
 package com.skeptical.ui.screens
 
+import com.skeptical.ui.components.ChipButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -113,6 +114,7 @@ fun StorageScreen(state: AppState) {
         )
     }
 
+    var tab by remember { mutableStateOf("Overview") }
     Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 22.dp)) {
         PageHeader(
             title = "Storage",
@@ -124,7 +126,18 @@ fun StorageScreen(state: AppState) {
         )
         Spacer(Modifier.height(18.dp))
 
-        Row(Modifier.fillMaxWidth().height(258.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            ChipButton("Overview", tab == "Overview", { tab = "Overview" })
+            ChipButton("Tweaks", tab == "Tweaks", { tab = "Tweaks" }, count = storageTweaks.size)
+        }
+        Spacer(Modifier.height(18.dp))
+
+        if (tab == "Overview") {
+        Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             // Volumes
             SkCard(Modifier.weight(1f).fillMaxSize(), padding = PaddingValues(14.dp)) {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
@@ -238,6 +251,7 @@ fun StorageScreen(state: AppState) {
         }
         Spacer(Modifier.height(10.dp))
 
+        } else {
         TweakBrowser(
             state = state,
             tweaks = storageTweaks,
@@ -246,5 +260,6 @@ fun StorageScreen(state: AppState) {
             emptyTitle = "No storage tweaks match",
             emptyMessage = "Clear the search or filters to see storage, fsutil/TRIM and maintenance tweaks.",
         )
+        }
     }
 }

@@ -1,5 +1,6 @@
 package com.skeptical.ui.screens
 
+import com.skeptical.ui.components.ChipButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -72,6 +73,7 @@ fun MemoryScreen(state: AppState) {
         it.category == TweakCategory.RAM || it.tags.any { tag -> tag == "ram" || tag == "memory" }
     })
 
+    var tab by remember { mutableStateOf("Overview") }
     Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 22.dp)) {
         PageHeader(
             title = "Memory",
@@ -97,7 +99,18 @@ fun MemoryScreen(state: AppState) {
         )
         Spacer(Modifier.height(18.dp))
 
-        Row(Modifier.fillMaxWidth().height(232.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            ChipButton("Overview", tab == "Overview", { tab = "Overview" })
+            ChipButton("Tweaks", tab == "Tweaks", { tab = "Tweaks" }, count = memTweaks.size)
+        }
+        Spacer(Modifier.height(18.dp))
+
+        if (tab == "Overview") {
+        Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             // Overview
             SkCard(Modifier.weight(1.05f).fillMaxSize(), padding = PaddingValues(15.dp)) {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
@@ -160,6 +173,7 @@ fun MemoryScreen(state: AppState) {
         }
         Spacer(Modifier.height(10.dp))
 
+        } else {
         TweakBrowser(
             state = state,
             tweaks = memTweaks,
@@ -168,5 +182,6 @@ fun MemoryScreen(state: AppState) {
             emptyTitle = "No memory tweaks match",
             emptyMessage = "Clear the search or filters to see RAM optimization and memory-related Windows settings. Real memory limits depend on hardware and running apps.",
         )
+        }
     }
 }

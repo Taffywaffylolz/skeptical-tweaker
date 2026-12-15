@@ -1,5 +1,6 @@
 package com.skeptical.ui.screens
 
+import com.skeptical.ui.components.ChipButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -81,6 +82,7 @@ fun GpuScreen(state: AppState) {
     })
     val hasLiveUtil = live.utilization != null
 
+    var tab by remember { mutableStateOf("Overview") }
     Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 22.dp)) {
         PageHeader(
             title = "GPU",
@@ -92,7 +94,18 @@ fun GpuScreen(state: AppState) {
         )
         Spacer(Modifier.height(18.dp))
 
-        Row(Modifier.fillMaxWidth().height(214.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            ChipButton("Overview", tab == "Overview", { tab = "Overview" })
+            ChipButton("Tweaks", tab == "Tweaks", { tab = "Tweaks" }, count = gpuTweaks.size)
+        }
+        Spacer(Modifier.height(18.dp))
+
+        if (tab == "Overview") {
+        Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             SkCard(Modifier.weight(1.1f).fillMaxSize(), padding = PaddingValues(15.dp)) {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
                     SectionTitle("Detected graphics adapters", "${gpus.size} adapter${if (gpus.size == 1) "" else "s"} from WMI / OSHI")
@@ -153,7 +166,7 @@ fun GpuScreen(state: AppState) {
         }
         Spacer(Modifier.height(14.dp))
 
-        SkCard(Modifier.fillMaxWidth().height(148.dp), padding = PaddingValues(14.dp)) {
+        SkCard(Modifier.fillMaxWidth().weight(1f), padding = PaddingValues(14.dp)) {
             Column(Modifier.fillMaxSize()) {
                 SectionTitle(
                     "Per-app graphics preferences (HKCU\\Software\\Microsoft\\DirectX\\UserGpuPreferences)",
@@ -189,6 +202,7 @@ fun GpuScreen(state: AppState) {
         }
         Spacer(Modifier.height(10.dp))
 
+        } else {
         TweakBrowser(
             state = state,
             tweaks = gpuTweaks,
@@ -197,6 +211,7 @@ fun GpuScreen(state: AppState) {
             emptyTitle = "No GPU tweaks match",
             emptyMessage = "Clear the search or filters to see GPU, display and NVIDIA/AMD related tweaks supported by this PC.",
         )
+        }
     }
 }
 

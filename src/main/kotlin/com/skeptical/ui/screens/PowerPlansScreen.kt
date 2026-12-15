@@ -1,5 +1,6 @@
 package com.skeptical.ui.screens
 
+import com.skeptical.ui.components.ChipButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -93,6 +94,7 @@ fun PowerPlansScreen(state: AppState) {
         it.source == TweakSource.POWER || it.source == TweakSource.POWER_HIDDEN
     })
 
+    var tab by remember { mutableStateOf("Overview") }
     Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 22.dp)) {
         PageHeader(
             title = "Power Plans",
@@ -105,7 +107,18 @@ fun PowerPlansScreen(state: AppState) {
         )
         Spacer(Modifier.height(18.dp))
 
-        Row(Modifier.fillMaxWidth().height(238.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            ChipButton("Overview", tab == "Overview", { tab = "Overview" })
+            ChipButton("Tweaks", tab == "Tweaks", { tab = "Tweaks" }, count = powerTweaks.size)
+        }
+        Spacer(Modifier.height(18.dp))
+
+        if (tab == "Overview") {
+        Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             // Plans
             SkCard(Modifier.weight(1f).fillMaxSize(), padding = PaddingValues(14.dp)) {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
@@ -184,6 +197,7 @@ fun PowerPlansScreen(state: AppState) {
         }
         Spacer(Modifier.height(10.dp))
 
+        } else {
         TweakBrowser(
             state = state,
             tweaks = powerTweaks,
@@ -192,5 +206,6 @@ fun PowerPlansScreen(state: AppState) {
             emptyTitle = "No power tweaks match",
             emptyMessage = "Clear the search or filters to see the power configuration settings exposed by this PC.",
         )
+        }
     }
 }

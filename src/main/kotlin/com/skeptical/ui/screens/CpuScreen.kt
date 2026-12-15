@@ -1,5 +1,7 @@
 package com.skeptical.ui.screens
 
+import com.skeptical.ui.components.ChipButton
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -82,6 +84,7 @@ fun CpuScreen(state: AppState) {
         it.category == TweakCategory.CPU || it.category == TweakCategory.INTEL || it.source == TweakSource.POWER_HIDDEN
     })
 
+    var tab by remember { mutableStateOf("Overview") }
     Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 22.dp)) {
         PageHeader(
             title = "CPU",
@@ -93,7 +96,18 @@ fun CpuScreen(state: AppState) {
         )
         Spacer(Modifier.height(18.dp))
 
-        Row(Modifier.fillMaxWidth().height(218.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            ChipButton("Overview", tab == "Overview", { tab = "Overview" })
+            ChipButton("Tweaks", tab == "Tweaks", { tab = "Tweaks" }, count = cpuTweaks.size)
+        }
+        Spacer(Modifier.height(18.dp))
+
+        if (tab == "Overview") {
+        Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             SkCard(Modifier.weight(1.2f).fillMaxSize(), padding = PaddingValues(15.dp)) {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -133,7 +147,7 @@ fun CpuScreen(state: AppState) {
         }
         Spacer(Modifier.height(14.dp))
 
-        SkCard(Modifier.fillMaxWidth().height(182.dp), padding = PaddingValues(14.dp)) {
+        SkCard(Modifier.fillMaxWidth().weight(1f), padding = PaddingValues(14.dp)) {
             Column(Modifier.fillMaxSize()) {
                 SectionTitle(
                     "Processor power settings (active plan: ${d?.powerPlan ?: "—"})",
@@ -164,6 +178,7 @@ fun CpuScreen(state: AppState) {
         }
         Spacer(Modifier.height(10.dp))
 
+        } else {
         TweakBrowser(
             state = state,
             tweaks = cpuTweaks,
@@ -172,5 +187,6 @@ fun CpuScreen(state: AppState) {
             emptyTitle = "No processor tweaks match",
             emptyMessage = "Clear the search or filters to see CPU, Intel and processor power settings.",
         )
+        }
     }
 }
