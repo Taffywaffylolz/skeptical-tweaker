@@ -46,12 +46,12 @@ import com.skeptical.ui.theme.SkColors
 
 @Composable
 fun TweaksScreen(state: AppState) {
-    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp)) {
+    Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 22.dp)) {
         PageHeader(
             title = "Tweaks",
             subtitle = "Browse, search and apply every tweak in the library. Each change is verified and backed up.",
         )
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(20.dp))
         TweakBrowser(state, state.filteredTweaks(), Modifier.fillMaxWidth().weight(1f), showScopeTabs = true)
     }
 }
@@ -71,7 +71,7 @@ fun WindowsOptimizationScreen(state: AppState) {
     val supported = allPerf.count { state.runtimeStates[it.id]?.status != com.skeptical.models.TweakStatus.UNAVAILABLE }
     val recommendedInView = allPerf.count { it.recommended }
 
-    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp)) {
+    Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 22.dp)) {
         PageHeader(
             title = "Windows Optimization",
             subtitle = "Performance, interface, File Explorer and maintenance options for Windows 10 and 11.",
@@ -85,15 +85,15 @@ fun WindowsOptimizationScreen(state: AppState) {
                 }, icon = Icons.Rounded.RocketLaunch, style = SkButtonStyle.SECONDARY, compact = true)
             },
         )
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(20.dp))
 
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             StatTile("OPTIMIZATION TWEAKS", allPerf.size.toString(), Modifier.weight(1f), sub = "Performance, UI, Explorer, maintenance", icon = Icons.Rounded.Speed, iconColor = accent)
             StatTile("RECOMMENDED", recommendedInView.toString(), Modifier.weight(1f), sub = "Safe starting points in this section", icon = Icons.Rounded.Recommend, iconColor = SkColors.Info)
             StatTile("APPLIED HERE", appliedInView.toString(), Modifier.weight(1f), sub = "Backed up by Skeptical for this account", icon = Icons.Rounded.CheckCircle, iconColor = SkColors.Success)
             StatTile("SUPPORTED ON THIS PC", supported.toString(), Modifier.weight(1f), sub = "Not marked unavailable by handlers", icon = Icons.Rounded.Tune, iconColor = SkColors.Warning)
         }
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(18.dp))
 
         TweakBrowser(
             state = state,
@@ -116,7 +116,7 @@ fun PrivacyScreen(state: AppState) {
     val diagnosticLogs = remember(snap) { snap?.tweaks?.count { it.source == TweakSource.EVENT_LOG } ?: 0 }
     val highRisk = privacyAll.count { it.risk == com.skeptical.models.RiskLevel.HIGH || it.risk == com.skeptical.models.RiskLevel.EXPERIMENTAL }
 
-    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp)) {
+    Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 22.dp)) {
         PageHeader(
             title = "Privacy",
             subtitle = "Telemetry, diagnostic data, background tasks, event logging and privacy-related settings.",
@@ -125,15 +125,15 @@ fun PrivacyScreen(state: AppState) {
                 SkButton("Diagnostics", { SystemActionsService.openUrl("ms-settings:privacy-diagnostics") }, icon = Icons.Rounded.OpenInNew, style = SkButtonStyle.SECONDARY, compact = true)
             },
         )
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(20.dp))
 
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             StatTile("PRIVACY LIBRARY", privacyAll.size.toString(), Modifier.weight(1f), sub = "Privacy, telemetry and security entries", icon = Icons.Rounded.Shield, iconColor = accent)
             StatTile("APPLIED BY YOU", applied.toString(), Modifier.weight(1f), sub = "Revert any of them from Restore & Backups", icon = Icons.Rounded.CheckCircle, iconColor = SkColors.Success)
             StatTile("TELEMETRY TASKS", telemetryTasks.toString(), Modifier.weight(1f), sub = "Scheduled tasks in the telemetry category", icon = Icons.Rounded.Recommend, iconColor = SkColors.Info)
             StatTile("DIAGNOSTIC LOGS", diagnosticLogs.toString(), Modifier.weight(1f), sub = "Non-protected event channels you can size-cap or disable", icon = Icons.Rounded.Backup, iconColor = SkColors.Warning)
         }
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(18.dp))
 
         SkCard(Modifier.fillMaxWidth(), padding = androidx.compose.foundation.layout.PaddingValues(14.dp), background = SkColors.Surface) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -150,7 +150,7 @@ fun PrivacyScreen(state: AppState) {
                 }
             }
         }
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(18.dp))
 
         TweakBrowser(
             state = state,

@@ -123,7 +123,7 @@ fun AuthScreen(state: AppState) {
                     .align(Alignment.BottomEnd)
                     .background(Brush.radialGradient(listOf(Color(0x337C3AED), Color.Transparent)), CircleShape)
             )
-            Column(Modifier.fillMaxSize().padding(horizontal = 40.dp, vertical = 32.dp)) {
+            Column(Modifier.fillMaxSize().padding(horizontal = 48.dp, vertical = 36.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Image(
                         AppIcon.logo,
@@ -138,7 +138,7 @@ fun AuthScreen(state: AppState) {
                 }
                 Spacer(Modifier.weight(0.8f))
                 Text("Tune Windows\nwith confidence.", color = SkColors.TextPrimary, fontSize = 36.sp, fontWeight = FontWeight.Bold, lineHeight = 42.sp, letterSpacing = (-1.0).sp)
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(14.dp))
                 Text(
                     "A serious optimization suite for Windows 10 and 11. Real system settings, real verification and a backup before every single change.",
                     color = SkColors.TextSecondary, fontSize = 13.sp, lineHeight = 20.sp, modifier = Modifier.widthIn(max = 420.dp),
@@ -191,7 +191,7 @@ fun AuthScreen(state: AppState) {
                 Text(heading, color = SkColors.TextPrimary, fontSize = 23.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.4).sp)
                 Spacer(Modifier.height(5.dp))
                 Text(sub, color = SkColors.TextMuted, fontSize = 12.sp, lineHeight = 17.sp)
-                Spacer(Modifier.height(16.dp))
+                Spacer(Modifier.height(20.dp))
 
                 if (mode == AuthMode.SIGN_IN || mode == AuthMode.REGISTER) {
                     Row(
@@ -204,16 +204,16 @@ fun AuthScreen(state: AppState) {
                         AuthTab("Sign in", mode == AuthMode.SIGN_IN, Modifier.weight(1f)) { switchMode(AuthMode.SIGN_IN) }
                         AuthTab("Create account", mode == AuthMode.REGISTER, Modifier.weight(1f)) { switchMode(AuthMode.REGISTER) }
                     }
-                    Spacer(Modifier.height(14.dp))
+                    Spacer(Modifier.height(18.dp))
                 }
 
                 state.authError?.let { err ->
                     AuthBanner(err, isError = true)
-                    Spacer(Modifier.height(12.dp))
+                    Spacer(Modifier.height(14.dp))
                 }
                 state.authInfo?.let { info ->
                     AuthBanner(info, isError = false)
-                    Spacer(Modifier.height(12.dp))
+                    Spacer(Modifier.height(14.dp))
                 }
                 state.resetCode?.let { code ->
                     Column(
@@ -242,7 +242,7 @@ fun AuthScreen(state: AppState) {
                         Spacer(Modifier.height(6.dp))
                         Text("No email service is connected to this local account system, so the code is shown here once. It expires in 15 minutes.", color = SkColors.TextMuted, fontSize = 11.sp, lineHeight = 16.sp)
                     }
-                    Spacer(Modifier.height(14.dp))
+                    Spacer(Modifier.height(18.dp))
                 }
 
                 var showPassword by remember { mutableStateOf(false) }
@@ -262,7 +262,7 @@ fun AuthScreen(state: AppState) {
                         }
                         Spacer(Modifier.height(8.dp))
                         SkButton("Sign in", { state.login(email, password) }, Modifier.fillMaxWidth().height(38.dp), loading = state.authBusy, enabled = !state.authBusy)
-                        Spacer(Modifier.height(16.dp))
+                        Spacer(Modifier.height(20.dp))
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                             Text("New to Skeptical? ", color = SkColors.TextMuted, fontSize = 12.sp)
                             Text("Create an account", color = accent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.clip(SmallShape).clickable { switchMode(AuthMode.REGISTER) }.padding(horizontal = 3.dp, vertical = 4.dp))
@@ -278,9 +278,9 @@ fun AuthScreen(state: AppState) {
                         Text("At least 8 characters, including one letter and one number. The same password may be used by different accounts.", color = SkColors.TextMuted, fontSize = 11.sp, lineHeight = 16.sp)
                         Spacer(Modifier.height(10.dp))
                         SkTextField(confirm, { confirm = it }, Modifier.fillMaxWidth(), placeholder = "Confirm password", leadingIcon = Icons.Rounded.Lock, isPassword = !showPassword, onSubmit = { if (!state.authBusy) state.register(email, displayName, password, confirm) })
-                        Spacer(Modifier.height(16.dp))
+                        Spacer(Modifier.height(20.dp))
                         SkButton("Create account", { state.register(email, displayName, password, confirm) }, Modifier.fillMaxWidth().height(38.dp), loading = state.authBusy, enabled = !state.authBusy)
-                        Spacer(Modifier.height(14.dp))
+                        Spacer(Modifier.height(18.dp))
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
                             Text("Already have an account? ", color = SkColors.TextMuted, fontSize = 12.sp)
                             Text("Sign in", color = accent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.clip(SmallShape).clickable { switchMode(AuthMode.SIGN_IN) }.padding(horizontal = 3.dp, vertical = 4.dp))
@@ -288,9 +288,9 @@ fun AuthScreen(state: AppState) {
                     }
                     AuthMode.RESET_REQUEST -> {
                         SkTextField(email, { email = it }, Modifier.fillMaxWidth(), placeholder = "Account email address", leadingIcon = Icons.Rounded.Email, keyboardType = KeyboardType.Email, onSubmit = { if (!state.authBusy) state.requestPasswordReset(email) })
-                        Spacer(Modifier.height(16.dp))
+                        Spacer(Modifier.height(20.dp))
                         SkButton("Create reset code", { state.requestPasswordReset(email) }, Modifier.fillMaxWidth().height(38.dp), loading = state.authBusy, enabled = !state.authBusy)
-                        Spacer(Modifier.height(14.dp))
+                        Spacer(Modifier.height(18.dp))
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
                             Text("Remembered your password? ", color = SkColors.TextMuted, fontSize = 12.sp)
                             Text("Back to sign in", color = accent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.clip(SmallShape).clickable { switchMode(AuthMode.SIGN_IN) }.padding(horizontal = 3.dp, vertical = 4.dp))
@@ -304,9 +304,9 @@ fun AuthScreen(state: AppState) {
                         SkTextField(confirm, { confirm = it }, Modifier.fillMaxWidth(), placeholder = "Confirm new password", leadingIcon = Icons.Rounded.Lock, isPassword = !showPassword, onSubmit = { if (!state.authBusy) state.resetPassword(email, resetCodeInput, password, confirm) })
                         Spacer(Modifier.height(4.dp))
                         Text("At least 8 characters, including one letter and one number. Resetting signs out existing sessions.", color = SkColors.TextMuted, fontSize = 11.sp, lineHeight = 16.sp)
-                        Spacer(Modifier.height(16.dp))
+                        Spacer(Modifier.height(20.dp))
                         SkButton("Change password", { state.resetPassword(email, resetCodeInput, password, confirm) }, Modifier.fillMaxWidth().height(38.dp), loading = state.authBusy, enabled = !state.authBusy)
-                        Spacer(Modifier.height(14.dp))
+                        Spacer(Modifier.height(18.dp))
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
                             Text("Didn't get a code? ", color = SkColors.TextMuted, fontSize = 12.sp)
                             Text("Request a new one", color = accent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.clip(SmallShape).clickable { switchMode(AuthMode.RESET_REQUEST); state.resetCode?.let { } }.padding(horizontal = 3.dp, vertical = 4.dp))

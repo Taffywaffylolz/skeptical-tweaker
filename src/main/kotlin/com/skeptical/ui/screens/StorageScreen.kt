@@ -113,7 +113,7 @@ fun StorageScreen(state: AppState) {
         )
     }
 
-    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp)) {
+    Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 22.dp)) {
         PageHeader(
             title = "Storage",
             subtitle = "Volumes, physical drive health, temporary file cleanup and storage-related Windows settings.",
@@ -122,9 +122,9 @@ fun StorageScreen(state: AppState) {
                 SkButton("Optimize Drives", { SystemActionsService.openUrl("dfrgui.exe") }, icon = Icons.Rounded.FolderOpen, style = SkButtonStyle.SECONDARY, compact = true)
             },
         )
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(18.dp))
 
-        Row(Modifier.fillMaxWidth().height(258.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth().height(258.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             // Volumes
             SkCard(Modifier.weight(1f).fillMaxSize(), padding = PaddingValues(14.dp)) {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {

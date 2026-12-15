@@ -108,7 +108,7 @@ fun SettingsScreen(state: AppState) {
     val settings = state.settings
     val user = state.user
 
-    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp)) {
+    Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 22.dp)) {
         PageHeader(
             title = "Settings",
             subtitle = "Appearance, startup behaviour, safety, notifications, logging, updates and account.",
@@ -123,9 +123,9 @@ fun SettingsScreen(state: AppState) {
                 }, icon = Icons.Rounded.Article, style = SkButtonStyle.SECONDARY, compact = true)
             },
         )
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(18.dp))
 
-        Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             // Left column
             Column(Modifier.weight(1f).fillMaxSize().verticalScroll(rememberScrollState())) {
                 SettingsCard("Appearance", "Theme and accent colour are saved to your account.", Icons.Rounded.Palette) {
@@ -152,7 +152,7 @@ fun SettingsScreen(state: AppState) {
                             }
                         }
                     }
-                    Spacer(Modifier.height(12.dp))
+                    Spacer(Modifier.height(14.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text("Accent colour", color = SkColors.TextSecondary, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold)
                         Spacer(Modifier.weight(1f))
@@ -181,7 +181,7 @@ fun SettingsScreen(state: AppState) {
                     Spacer(Modifier.height(4.dp))
                     Text("Violet, orchid and indigo keep the black and purple look. Other accents are available for personal preference.", color = SkColors.TextMuted, fontSize = 10.5.sp, lineHeight = 15.sp)
                 }
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(14.dp))
 
                 SettingsCard("Startup behaviour", "Choose where Skeptical opens after sign-in.", Icons.Rounded.Speed) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -200,7 +200,7 @@ fun SettingsScreen(state: AppState) {
                         state.updateSettings(settings.copy(rememberLastPage = it))
                     }
                 }
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(14.dp))
 
                 SettingsCard("Safety & backups", "Controls that protect you before a change is applied.", Icons.Rounded.Shield) {
                     SettingToggleRow("Confirm high-risk tweaks", "Ask for confirmation before applying High or Experimental risk tweaks.", settings.confirmHighRisk) {
@@ -212,14 +212,14 @@ fun SettingsScreen(state: AppState) {
                     Spacer(Modifier.height(4.dp))
                     Text("Skeptical always saves a backup of the previous state before applying a tweak. Backups cannot be turned off.", color = SkColors.TextMuted, fontSize = 10.5.sp, lineHeight = 15.sp)
                 }
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(14.dp))
 
                 SettingsCard("Updates", "Saved preference for the update check.", Icons.Rounded.Refresh) {
                     SettingToggleRow("Check for updates", "Store the preference to check for new Skeptical releases. This build does not contact an update server automatically.", settings.checkUpdates) {
                         state.updateSettings(settings.copy(checkUpdates = it))
                     }
                 }
-                Spacer(Modifier.height(14.dp))
+                Spacer(Modifier.height(18.dp))
             }
 
             // Right column
@@ -250,7 +250,7 @@ fun SettingsScreen(state: AppState) {
                         }, icon = Icons.Rounded.CleaningServices, style = SkButtonStyle.SECONDARY, compact = true)
                     }
                 }
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(14.dp))
 
                 SettingsCard("Application", "Version, library and local data.", Icons.Rounded.Settings) {
                     InfoRow("Version", "Skeptical 1.0.0")
@@ -270,7 +270,7 @@ fun SettingsScreen(state: AppState) {
                         }
                     }
                 }
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(14.dp))
 
                 if (user != null) {
                     var displayName by remember(user.id, user.displayName) { mutableStateOf(user.displayName) }
@@ -284,7 +284,7 @@ fun SettingsScreen(state: AppState) {
                             SkTextField(displayName, { displayName = it }, Modifier.weight(1f), placeholder = "Display name")
                             SkButton("Update name", { state.updateProfile(displayName) }, icon = Icons.Rounded.Person, style = SkButtonStyle.SECONDARY, compact = true)
                         }
-                        Spacer(Modifier.height(12.dp))
+                        Spacer(Modifier.height(14.dp))
                         Text("Change password", color = SkColors.TextSecondary, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold)
                         Spacer(Modifier.height(5.dp))
                         SkTextField(currentPw, { currentPw = it }, Modifier.fillMaxWidth(), placeholder = "Current password", isPassword = true, leadingIcon = Icons.Rounded.Lock)
@@ -322,7 +322,7 @@ fun SettingsScreen(state: AppState) {
                             Text(err, color = SkColors.Danger, fontSize = 11.5.sp, lineHeight = 16.sp)
                         }
                     }
-                    Spacer(Modifier.height(14.dp))
+                    Spacer(Modifier.height(18.dp))
                 }
 
                 SettingsCard("About Skeptical", "Premium Windows PC optimization and tweaking.", Icons.Rounded.Tune) {
@@ -331,7 +331,7 @@ fun SettingsScreen(state: AppState) {
                         color = SkColors.TextSecondary, fontSize = 11.5.sp, lineHeight = 17.sp,
                     )
                 }
-                Spacer(Modifier.height(14.dp))
+                Spacer(Modifier.height(18.dp))
             }
         }
     }

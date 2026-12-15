@@ -104,7 +104,7 @@ fun StartupScreen(state: AppState) {
     val machineCount = startup.size - userCount
     val disabledBySkeptical = tweakByKey.values.count { state.appliedRecords.containsKey(it.id) }
 
-    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp)) {
+    Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 22.dp)) {
         PageHeader(
             title = "Startup Manager",
             subtitle = "Programs and shortcuts that start with Windows, read from the Run keys and Startup folders on this PC.",
@@ -116,15 +116,15 @@ fun StartupScreen(state: AppState) {
                 SkButton("Reload library", { state.reloadCatalog() }, icon = Icons.Rounded.Refresh, style = SkButtonStyle.SECONDARY, compact = true, loading = state.catalogLoading)
             },
         )
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(18.dp))
 
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             StatTile("STARTUP ITEMS", startup.size.toString(), Modifier.weight(1f), sub = "Run keys and Startup folders", icon = Icons.Rounded.RocketLaunch, iconColor = accent)
             StatTile("CURRENT USER", userCount.toString(), Modifier.weight(1f), sub = "HKCU Run key and user Startup folder", icon = Icons.Rounded.RocketLaunch, iconColor = SkColors.Info)
             StatTile("ALL USERS", machineCount.toString(), Modifier.weight(1f), sub = "Machine Run keys and common Startup folder", icon = Icons.Rounded.RocketLaunch, iconColor = SkColors.Warning)
             StatTile("DISABLED BY SKEPTICAL", disabledBySkeptical.toString(), Modifier.weight(1f), sub = "Startup entries with an active backup", icon = Icons.Rounded.RocketLaunch, iconColor = SkColors.Success)
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(14.dp))
 
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             SkTextField(query, { query = it }, Modifier.weight(1f), placeholder = "Search startup name, command, location or source…", leadingIcon = Icons.Rounded.Search)

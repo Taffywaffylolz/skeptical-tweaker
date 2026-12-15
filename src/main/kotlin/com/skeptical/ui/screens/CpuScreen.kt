@@ -82,7 +82,7 @@ fun CpuScreen(state: AppState) {
         it.category == TweakCategory.CPU || it.category == TweakCategory.INTEL || it.source == TweakSource.POWER_HIDDEN
     })
 
-    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp)) {
+    Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 22.dp)) {
         PageHeader(
             title = "CPU",
             subtitle = "Processor details, live utilization and the processor power settings exposed by this PC.",
@@ -91,9 +91,9 @@ fun CpuScreen(state: AppState) {
                 SkButton("Task Manager", { SystemActionsService.openTaskManager() }, icon = Icons.Rounded.OpenInNew, style = SkButtonStyle.SECONDARY, compact = true)
             },
         )
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(18.dp))
 
-        Row(Modifier.fillMaxWidth().height(218.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth().height(218.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             SkCard(Modifier.weight(1.2f).fillMaxSize(), padding = PaddingValues(15.dp)) {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -131,7 +131,7 @@ fun CpuScreen(state: AppState) {
                 }
             }
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(14.dp))
 
         SkCard(Modifier.fillMaxWidth().height(182.dp), padding = PaddingValues(14.dp)) {
             Column(Modifier.fillMaxSize()) {

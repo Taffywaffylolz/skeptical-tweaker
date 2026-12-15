@@ -93,7 +93,7 @@ fun PowerPlansScreen(state: AppState) {
         it.source == TweakSource.POWER || it.source == TweakSource.POWER_HIDDEN
     })
 
-    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp)) {
+    Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 22.dp)) {
         PageHeader(
             title = "Power Plans",
             subtitle = "Windows power schemes on this PC, the active plan's exposed settings and the power configuration tweaks in the library.",
@@ -103,9 +103,9 @@ fun PowerPlansScreen(state: AppState) {
                 SkButton("Classic power options", { SystemActionsService.openUrl("powercfg.cpl") }, icon = Icons.Rounded.OpenInNew, style = SkButtonStyle.SECONDARY, compact = true)
             },
         )
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(18.dp))
 
-        Row(Modifier.fillMaxWidth().height(238.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth().height(238.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             // Plans
             SkCard(Modifier.weight(1f).fillMaxSize(), padding = PaddingValues(14.dp)) {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {

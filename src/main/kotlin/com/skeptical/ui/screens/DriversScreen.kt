@@ -70,7 +70,7 @@ fun DriversScreen(state: AppState) {
         }
     }
 
-    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp)) {
+    Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 22.dp)) {
         PageHeader(
             title = "Drivers",
             subtitle = "Signed drivers installed on this PC, read from Win32_PnPSignedDriver. Skeptical lists drivers and never downloads or replaces binaries.",
@@ -82,9 +82,9 @@ fun DriversScreen(state: AppState) {
                 }, icon = Icons.Rounded.Refresh, style = SkButtonStyle.SECONDARY, compact = true)
             },
         )
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(18.dp))
 
-        SkCard(Modifier.fillMaxWidth().weight(1f), padding = PaddingValues(15.dp)) {
+        SkCard(Modifier.fillMaxWidth().weight(1f), padding = PaddingValues(18.dp)) {
             Column(Modifier.fillMaxSize()) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
                     SkTextField(query, { query = it }, Modifier.weight(1f), placeholder = "Search device, provider, class, version or signer…", leadingIcon = Icons.Rounded.Search)

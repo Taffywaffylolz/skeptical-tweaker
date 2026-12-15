@@ -63,7 +63,7 @@ fun TweakCard(state: AppState, tweak: Tweak, modifier: Modifier = Modifier) {
 
     SkCard(
         modifier = modifier.fillMaxWidth(),
-        padding = PaddingValues(15.dp),
+        padding = PaddingValues(18.dp),
         onClick = { state.openDetail(tweak) },
         borderColor = if (selected) accent.copy(alpha = 0.55f) else null,
     ) {
@@ -127,7 +127,7 @@ fun TweakCard(state: AppState, tweak: Tweak, modifier: Modifier = Modifier) {
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(14.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (applied) {
                     SkButton(

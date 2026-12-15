@@ -182,7 +182,7 @@ fun GamingScreen(state: AppState) {
     }
     val startupCount = state.catalogSnapshot?.discovery?.startup?.map { it.name + it.sourceType }?.distinct()?.size ?: 0
 
-    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp)) {
+    Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 22.dp)) {
         PageHeader(
             title = "Gaming",
             subtitle = "Per-game graphics preferences, Windows gaming settings and real-time hardware load. Anti-cheat and game security are never modified.",
@@ -191,7 +191,7 @@ fun GamingScreen(state: AppState) {
                 SkButton("Game Mode", { SystemActionsService.openUrl("ms-settings:gaming-gamemode") }, icon = Icons.Rounded.SportsEsports, style = SkButtonStyle.SECONDARY, compact = true)
             },
         )
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(14.dp))
 
         // Live load strip
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -200,9 +200,9 @@ fun GamingScreen(state: AppState) {
             GameStat(Modifier.weight(1f), "MEMORY", d?.let { Format.percent(it.memory.usagePercent) } ?: "—", d?.let { "${Format.bytes(it.memory.usedBytes)} of ${Format.bytes(it.memory.totalBytes)}" } ?: "Collecting…", Icons.Rounded.Storage, SkColors.Info)
             GameStat(Modifier.weight(1f), "STARTUP ITEMS", startupCount.toString(), "Manage in Startup Manager", Icons.Rounded.Wifi, SkColors.Warning)
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(14.dp))
 
-        Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             // Left: game profile cards
             Column(Modifier.weight(1.3f).verticalScroll(rememberScrollState())) {
                 SectionTitle(
@@ -257,7 +257,7 @@ fun GamingScreen(state: AppState) {
                     }
                 }
                 if (gamingRegistry.isNotEmpty()) {
-                    Spacer(Modifier.height(12.dp))
+                    Spacer(Modifier.height(14.dp))
                     SectionTitle("Recommended gaming tweaks", "Registry entries in the Gaming Performance category")
                     Spacer(Modifier.height(9.dp))
                     gamingRegistry.forEach { t ->
@@ -269,7 +269,7 @@ fun GamingScreen(state: AppState) {
                         state.applyPreset(TweakCategory.GAMING_PERFORMANCE)
                     }, style = SkButtonStyle.SECONDARY, modifier = Modifier.fillMaxWidth())
                 }
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(14.dp))
                 SkCard(Modifier.fillMaxWidth(), padding = PaddingValues(15.dp)) {
                     Column {
                         SectionTitle("Background and input")

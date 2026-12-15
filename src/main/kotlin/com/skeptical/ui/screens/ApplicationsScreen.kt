@@ -105,7 +105,7 @@ fun ApplicationsScreen(state: AppState) {
         capabilities.filter { c -> RemovalTarget.Capability(c.name).id !in removed && (q.isEmpty() || c.name.lowercase().contains(q)) }
     }
 
-    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp)) {
+    Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 22.dp)) {
         PageHeader(
             title = "Applications",
             subtitle = "Delete installed programs, app packages, Windows features and capabilities one at a time. Force delete removes only the item you choose and cannot be undone.",
@@ -124,15 +124,15 @@ fun ApplicationsScreen(state: AppState) {
                 }, icon = Icons.Rounded.Refresh, style = SkButtonStyle.SECONDARY, compact = true, loading = state.catalogLoading || state.programsLoading)
             },
         )
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(18.dp))
 
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             StatTile("INSTALLED PROGRAMS", programs?.size?.toString() ?: "…", Modifier.weight(1f), sub = "Classic Apps & features entries", icon = Icons.Rounded.Apps, iconColor = accent)
             StatTile("APP PACKAGES", packages.size.toString(), Modifier.weight(1f), sub = "Store / UWP packages for this user", icon = Icons.Rounded.Apps, iconColor = SkColors.Info)
             StatTile("WINDOWS FEATURES", features.size.toString(), Modifier.weight(1f), sub = "Optional features present on this PC", icon = Icons.Rounded.Apps, iconColor = SkColors.Warning)
             StatTile("CAPABILITIES", capabilities.size.toString(), Modifier.weight(1f), sub = "Installed Windows capabilities", icon = Icons.Rounded.Apps, iconColor = SkColors.Success)
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(14.dp))
 
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
             ChipButton(TAB_PROGRAMS, tab == TAB_PROGRAMS, { tab = TAB_PROGRAMS }, count = programs?.size)
@@ -147,7 +147,7 @@ fun ApplicationsScreen(state: AppState) {
         }
         Spacer(Modifier.height(10.dp))
 
-        SkCard(Modifier.fillMaxWidth().weight(1f), padding = PaddingValues(15.dp)) {
+        SkCard(Modifier.fillMaxWidth().weight(1f), padding = PaddingValues(18.dp)) {
             Column(Modifier.fillMaxSize()) {
                 val searchHint = when (tab) {
                     TAB_PROGRAMS -> "Search program name, publisher, version or folder…"

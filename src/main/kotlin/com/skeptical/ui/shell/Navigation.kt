@@ -205,7 +205,7 @@ fun Sidebar(state: AppState) {
     val accent = LocalAccent.current
     val scroll = rememberScrollState()
     Row(Modifier.width(204.dp).fillMaxHeight().background(SkColors.Sidebar)) {
-        Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(scroll).padding(horizontal = 10.dp, vertical = 8.dp)) {
+        Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(scroll).padding(horizontal = 12.dp, vertical = 8.dp)) {
             val groups = remember { listOf("Overview", "Optimize", "Hardware", "System", "Safety") }
             groups.forEach { group ->
                 val pages = AppPage.entries.filter { it.group == group }
@@ -228,7 +228,7 @@ fun Sidebar(state: AppState) {
                         .clip(RoundedCornerShape(10.dp))
                         .background(accent.copy(alpha = 0.07f))
                         .border(1.dp, accent.copy(alpha = 0.18f), RoundedCornerShape(10.dp))
-                        .padding(horizontal = 9.dp, vertical = 7.dp),
+                        .padding(horizontal = 10.dp, vertical = 8.dp),
                 ) {
                     Column {
                         Text("LIBRARY LOADED", color = accent.copy(alpha = 0.8f), fontSize = 8.5.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.8.sp)
@@ -270,7 +270,7 @@ private fun NavItem(page: AppPage, selected: Boolean, accent: Color, onClick: ()
             .clip(RoundedCornerShape(8.dp))
             .background(bg)
             .clickable(interactionSource = interaction, indication = null, onClick = onClick)
-            .padding(horizontal = 8.dp),
+            .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (selected) {
@@ -316,7 +316,7 @@ fun TopBar(state: AppState) {
                 .fillMaxWidth()
                 .height(52.dp)
                 .background(SkColors.Bg.copy(alpha = 0.55f))
-                .padding(horizontal = 20.dp),
+                .padding(horizontal = 28.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f)) {

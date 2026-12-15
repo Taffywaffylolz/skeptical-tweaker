@@ -72,7 +72,7 @@ fun MemoryScreen(state: AppState) {
         it.category == TweakCategory.RAM || it.tags.any { tag -> tag == "ram" || tag == "memory" }
     })
 
-    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp)) {
+    Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 22.dp)) {
         PageHeader(
             title = "Memory",
             subtitle = "Physical RAM usage, installed modules, virtual memory and Windows Memory Diagnostic.",
@@ -95,9 +95,9 @@ fun MemoryScreen(state: AppState) {
                 }, icon = Icons.Rounded.HealthAndSafety, style = SkButtonStyle.SECONDARY, compact = true)
             },
         )
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(18.dp))
 
-        Row(Modifier.fillMaxWidth().height(232.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth().height(232.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             // Overview
             SkCard(Modifier.weight(1.05f).fillMaxSize(), padding = PaddingValues(15.dp)) {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {

@@ -79,7 +79,7 @@ fun RestoreScreen(state: AppState) {
         if (!r.ok) state.toast(r.message, r.detail, ToastKind.ERROR)
     }
 
-    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp)) {
+    Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 22.dp)) {
         PageHeader(
             title = "Restore & Backups",
             subtitle = "Every tweak saves the previous state before it is applied. Revert one change, one backup, or everything Skeptical applied.",
@@ -93,15 +93,15 @@ fun RestoreScreen(state: AppState) {
                 }, icon = Icons.Rounded.FolderOpen, style = SkButtonStyle.SECONDARY, compact = true)
             },
         )
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(18.dp))
 
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             StatTile("APPLIED TWEAKS", applied.size.toString(), Modifier.weight(1f), sub = "Currently applied by this account", icon = Icons.Rounded.CheckCircle, iconColor = accent)
             StatTile("ACTIVE BACKUPS", activeBackups.toString(), Modifier.weight(1f), sub = "Saved previous states ready to restore", icon = Icons.Rounded.Backup, iconColor = SkColors.Success)
             StatTile("REVERTED", revertedCount.toString(), Modifier.weight(1f), sub = "$failedCount failed backup record${if (failedCount == 1) "" else "s"}", icon = Icons.Rounded.Restore, iconColor = SkColors.Info)
             StatTile("ACTIVITY ENTRIES", state.activity.size.toString(), Modifier.fillMaxWidth(0.24f), sub = "Recent apply and revert history", icon = Icons.Rounded.History, iconColor = SkColors.Warning)
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(14.dp))
 
         SkCard(Modifier.fillMaxWidth(), padding = PaddingValues(13.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
@@ -131,7 +131,7 @@ fun RestoreScreen(state: AppState) {
                 Text("Skeptical is not running as administrator, so Windows restore points cannot be created from here. Restart Skeptical as administrator to enable this button.", color = SkColors.Warning, fontSize = 11.sp)
             }
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(14.dp))
 
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
             ChipButton("Backups", tab == "Backups", { tab = "Backups" }, icon = Icons.Rounded.Backup, count = backups.size)
@@ -143,7 +143,7 @@ fun RestoreScreen(state: AppState) {
         }
         Spacer(Modifier.height(9.dp))
 
-        SkCard(Modifier.fillMaxWidth().weight(1f), padding = PaddingValues(14.dp)) {
+        SkCard(Modifier.fillMaxWidth().weight(1f), padding = PaddingValues(16.dp)) {
             Column(Modifier.fillMaxSize()) {
                 if (tab == "Backups") {
                     if (backups.isEmpty()) {

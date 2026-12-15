@@ -61,10 +61,14 @@ fun TweakBrowser(
     Column(modifier) {
         if (topContent != null) {
             topContent()
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(18.dp))
         }
         if (showScopeTabs) {
-            Row(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 val snap = catalog
                 val scopeCounts = remember(snap) {
                     mapOf(
@@ -83,7 +87,7 @@ fun TweakBrowser(
                     ChipButton(scope.label, state.scopeFilter == scope, { state.scopeFilter = scope }, count = count)
                 }
             }
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(16.dp))
         }
 
         // Search + sort row
@@ -109,10 +113,16 @@ fun TweakBrowser(
                 onSelect = { state.sort = it },
             )
         }
-        Spacer(Modifier.height(9.dp))
+        Spacer(Modifier.height(12.dp))
 
-        // Filter dropdowns
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Filter dropdowns (centred; the Reset button sits at the end when filters are active)
+        val filtersActive = state.query.isNotBlank() || state.filterCategory != null || state.filterRisk != null || state.filterCompat != CompatFilter.ALL || state.filterSource != null || state.sort != TweakSort.RECOMMENDED
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                modifier = Modifier.weight(1f),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
             SkDropdown<TweakCategory?>(
                 label = "Category",
                 selectedText = state.filterCategory?.title ?: "All categories",
@@ -137,12 +147,13 @@ fun TweakBrowser(
                 options = listOf<Pair<TweakSource?, String>>(null to "All sources") + TweakSource.entries.map { it as TweakSource? to it.label },
                 onSelect = { state.filterSource = it },
             )
-            Spacer(Modifier.weight(1f))
-            if (state.query.isNotBlank() || state.filterCategory != null || state.filterRisk != null || state.filterCompat != CompatFilter.ALL || state.filterSource != null || state.sort != TweakSort.RECOMMENDED) {
+            }
+            if (filtersActive) {
+                Spacer(Modifier.width(8.dp))
                 SkButton("Reset", { state.clearFilters() }, style = SkButtonStyle.GHOST, compact = true)
             }
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(16.dp))
 
         // Selection bar
         val allShownSelected = tweaks.isNotEmpty() && tweaks.all { it.id in state.selectedIds }
@@ -153,7 +164,7 @@ fun TweakBrowser(
                 .clip(RoundedCornerShape(11.dp))
                 .background(if (anySelected) accent.copy(alpha = 0.09f) else SkColors.Surface.copy(alpha = 0.65f))
                 .border(1.dp, if (anySelected) accent.copy(alpha = 0.3f) else SkColors.Border, RoundedCornerShape(11.dp))
-                .padding(horizontal = 12.dp, vertical = 7.dp),
+                .padding(horizontal = 14.dp, vertical = 9.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             SkCheckbox(allShownSelected, { checked ->
@@ -188,7 +199,7 @@ fun TweakBrowser(
                 SkButton("Clear", { state.clearSelection() }, style = SkButtonStyle.GHOST, compact = true, enabled = !state.batchRunning)
             }
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(14.dp))
 
         if (tweaks.isEmpty()) {
             Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.TopCenter) {
@@ -208,9 +219,9 @@ fun TweakBrowser(
             LazyVerticalGrid(
                 columns = GridCells.Adaptive(minSize = 300.dp),
                 modifier = Modifier.fillMaxWidth().weight(1f),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                contentPadding = PaddingValues(bottom = 26.dp),
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+                contentPadding = PaddingValues(bottom = 28.dp),
             ) {
                 items(tweaks, key = { it.id }) { tweak ->
                     TweakCard(state, tweak)

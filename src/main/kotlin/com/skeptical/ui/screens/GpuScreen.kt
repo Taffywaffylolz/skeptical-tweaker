@@ -81,7 +81,7 @@ fun GpuScreen(state: AppState) {
     })
     val hasLiveUtil = live.utilization != null
 
-    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp)) {
+    Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 22.dp)) {
         PageHeader(
             title = "GPU",
             subtitle = "Graphics adapters detected on this PC, live load where the driver exposes it, and per-app Windows graphics preferences.",
@@ -90,9 +90,9 @@ fun GpuScreen(state: AppState) {
                 SkButton("Display settings", { SystemActionsService.openDisplaySettings() }, icon = Icons.Rounded.OpenInNew, style = SkButtonStyle.SECONDARY, compact = true)
             },
         )
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(18.dp))
 
-        Row(Modifier.fillMaxWidth().height(214.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth().height(214.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             SkCard(Modifier.weight(1.1f).fillMaxSize(), padding = PaddingValues(15.dp)) {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
                     SectionTitle("Detected graphics adapters", "${gpus.size} adapter${if (gpus.size == 1) "" else "s"} from WMI / OSHI")
@@ -151,7 +151,7 @@ fun GpuScreen(state: AppState) {
                 }
             }
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(14.dp))
 
         SkCard(Modifier.fillMaxWidth().height(148.dp), padding = PaddingValues(14.dp)) {
             Column(Modifier.fillMaxSize()) {

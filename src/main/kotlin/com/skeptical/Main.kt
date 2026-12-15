@@ -202,7 +202,7 @@ private fun MainShell(state: AppState) {
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 SidebarContent(state)
             }
-            Box(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp)) {
+            Box(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 10.dp)) {
                 SidebarUserCard(state)
             }
         }

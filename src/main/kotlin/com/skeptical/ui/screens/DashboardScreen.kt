@@ -125,7 +125,7 @@ fun DashboardScreen(state: AppState) {
     val cpuHist = d?.history?.cpu ?: emptyList()
     val gpuHist = d?.history?.gpu ?: emptyList()
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 28.dp, vertical = 22.dp)) {
         PageHeader(
             title = "Dashboard",
             subtitle = "Live data from this PC${d?.let { " • updated ${Format.time(state.dashboardUpdatedAt)}" } ?: ""}",
@@ -149,7 +149,7 @@ fun DashboardScreen(state: AppState) {
                 Spacer(Modifier.width(10.dp))
                 Text("Discovering this PC and building the tweak library… The dashboard stays usable while the catalog loads.", color = SkColors.TextSecondary, fontSize = 12.5.sp)
             }
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(18.dp))
         }
         state.catalogError?.let { err ->
             SkCard(Modifier.fillMaxWidth(), background = SkColors.Danger.copy(alpha = 0.08f), borderColor = SkColors.Danger.copy(alpha = 0.3f), padding = PaddingValues(14.dp)) {
@@ -160,7 +160,7 @@ fun DashboardScreen(state: AppState) {
                     SkButton("Retry", { state.reloadCatalog() }, style = SkButtonStyle.SECONDARY, compact = true)
                 }
             }
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(18.dp))
         }
 
         // ---------------------------------------------------------------- health + quick actions
@@ -179,7 +179,7 @@ fun DashboardScreen(state: AppState) {
                         }
                         Spacer(Modifier.height(6.dp))
                         Text(summary, color = SkColors.TextSecondary, fontSize = 12.5.sp, lineHeight = 18.sp)
-                        Spacer(Modifier.height(12.dp))
+                        Spacer(Modifier.height(14.dp))
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             MiniInfo("OS", d?.let { "${it.osName} ${it.osVersion}".trim() } ?: "—")
                             MiniInfo("Uptime", d?.let { Format.uptime(it.uptimeSeconds) } ?: "—")
@@ -238,10 +238,10 @@ fun DashboardScreen(state: AppState) {
                 }
             }
         }
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(20.dp))
 
         // ---------------------------------------------------------------- stat tiles
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             StatTile(
                 "CPU UTILIZATION",
                 if (d != null) Format.percent(d.cpu.utilization) else "—",
@@ -277,14 +277,14 @@ fun DashboardScreen(state: AppState) {
                 onClick = { state.navigate(AppPage.TWEAKS); state.scopeFilter = TweakScope.APPLIED },
             )
         }
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(20.dp))
 
         // ---------------------------------------------------------------- performance + storage
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             SkCard(Modifier.weight(1.65f)) {
                 Column {
                     SectionTitle("Performance history", "Live samples, one every 2 seconds")
-                    Spacer(Modifier.height(14.dp))
+                    Spacer(Modifier.height(18.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
                         Column(Modifier.weight(1f)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -326,7 +326,7 @@ fun DashboardScreen(state: AppState) {
                     SectionTitle("Storage volumes", "Live free space", trailing = {
                         SkButton("Details", { state.navigate(AppPage.STORAGE) }, style = SkButtonStyle.GHOST, compact = true)
                     })
-                    Spacer(Modifier.height(12.dp))
+                    Spacer(Modifier.height(14.dp))
                     val volumes = d?.disks ?: emptyList()
                     if (volumes.isEmpty()) {
                         Text("No fixed volumes were reported yet.", color = SkColors.TextMuted, fontSize = 12.sp)
@@ -348,10 +348,10 @@ fun DashboardScreen(state: AppState) {
                 }
             }
         }
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(18.dp))
 
         // ---------------------------------------------------------------- network + system
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             SkCard(Modifier.weight(1.2f)) {
                 Column {
                     SectionTitle("Network", "Active adapter and throughput", trailing = {
@@ -376,7 +376,7 @@ fun DashboardScreen(state: AppState) {
                             Text("↑ ${Format.bytesPerSec(net?.sentBytesPerSec ?: 0.0)}", color = SkColors.Info, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }
-                    Spacer(Modifier.height(12.dp))
+                    Spacer(Modifier.height(14.dp))
                     DualLineChart(
                         d?.history?.netDown ?: emptyList(),
                         d?.history?.netUp ?: emptyList(),
@@ -408,10 +408,10 @@ fun DashboardScreen(state: AppState) {
                 }
             }
         }
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(18.dp))
 
         // ---------------------------------------------------------------- activity + recently applied + categories
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             SkCard(Modifier.weight(1.15f)) {
                 Column {
                     SectionTitle("Recent activity", "Your latest actions and account events", trailing = {

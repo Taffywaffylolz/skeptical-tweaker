@@ -98,7 +98,7 @@ fun ServicesScreen(state: AppState) {
     val disabled = services.count { it.startMode.equals("Disabled", true) }
     val appliedHere = tweaksByService.values.flatten().count { state.appliedRecords.containsKey(it.id) }
 
-    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp)) {
+    Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 22.dp)) {
         PageHeader(
             title = "Services",
             subtitle = "Windows services discovered on this PC. Expand a service to apply or revert its Skeptical service tweaks.",
@@ -110,17 +110,17 @@ fun ServicesScreen(state: AppState) {
                 SkButton("Reload library", { state.reloadCatalog() }, icon = Icons.Rounded.Refresh, style = SkButtonStyle.SECONDARY, compact = true, loading = state.catalogLoading)
             },
         )
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(18.dp))
 
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             StatTile("SERVICES DISCOVERED", services.size.toString(), Modifier.weight(1f), sub = "Read from Windows service control manager", icon = Icons.Rounded.Build, iconColor = accent)
             StatTile("RUNNING NOW", running.toString(), Modifier.weight(1f), sub = "Current state is Running", icon = Icons.Rounded.Build, iconColor = SkColors.Success)
             StatTile("AUTOMATIC START", automatic.toString(), Modifier.weight(1f), sub = "$disabled disabled by Windows settings", icon = Icons.Rounded.Build, iconColor = SkColors.Warning)
             StatTile("APPLIED BY SKEPTICAL", appliedHere.toString(), Modifier.weight(1f), sub = "Service tweaks with an active backup", icon = Icons.Rounded.Build, iconColor = SkColors.Info)
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(14.dp))
 
-        SkCard(Modifier.fillMaxWidth().weight(1f), padding = PaddingValues(15.dp)) {
+        SkCard(Modifier.fillMaxWidth().weight(1f), padding = PaddingValues(18.dp)) {
             Column(Modifier.fillMaxSize()) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
                     SkTextField(

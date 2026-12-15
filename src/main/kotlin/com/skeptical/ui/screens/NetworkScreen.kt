@@ -111,7 +111,7 @@ fun NetworkScreen(state: AppState) {
 
     val networkTweaks = state.filteredTweaks(preset = { it.category in networkCategories || it.source in networkSources })
 
-    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp)) {
+    Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 22.dp)) {
         PageHeader(
             title = "Network",
             subtitle = "Adapters, DNS, TCP/IP, latency tests and firewall rules on this PC. DNS or TCP changes do not automatically lower ping.",
@@ -122,9 +122,9 @@ fun NetworkScreen(state: AppState) {
                 }, icon = Icons.Rounded.Dns, style = SkButtonStyle.SECONDARY, compact = true, loading = actionBusy == "flush")
             },
         )
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(18.dp))
 
-        Row(Modifier.fillMaxWidth().height(248.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth().height(248.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             // Adapters
             SkCard(Modifier.weight(1.1f).fillMaxSize(), padding = PaddingValues(15.dp)) {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
@@ -292,7 +292,7 @@ fun NetworkScreen(state: AppState) {
                 }
             }
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(14.dp))
 
         TweakBrowser(
             state = state,

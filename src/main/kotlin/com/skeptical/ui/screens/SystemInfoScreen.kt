@@ -82,7 +82,7 @@ fun SystemInfoScreen(state: AppState) {
         }
     }
 
-    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp)) {
+    Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 22.dp)) {
         PageHeader(
             title = "System Information",
             subtitle = "Hardware and Windows inventory collected from OSHI and WMI on this PC.",
@@ -102,7 +102,7 @@ fun SystemInfoScreen(state: AppState) {
                 }, icon = Icons.Rounded.ContentCopy, style = SkButtonStyle.SECONDARY, compact = true, enabled = info != null)
             },
         )
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(18.dp))
 
         val i = info
         if (i == null) {
@@ -118,7 +118,7 @@ fun SystemInfoScreen(state: AppState) {
             }
         } else {
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     SkCard(Modifier.weight(1f), padding = PaddingValues(15.dp)) {
                         Column {
                             SectionTitle("Windows", "${i.computerName} • ${i.username}")
@@ -157,9 +157,9 @@ fun SystemInfoScreen(state: AppState) {
                         }
                     }
                 }
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(14.dp))
 
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     SkCard(Modifier.weight(1f), padding = PaddingValues(15.dp)) {
                         Column(Modifier.heightInMax(250.dp).verticalScroll(rememberScrollState())) {
                             SectionTitle("Graphics adapters", "${i.gpus.size} reported")
@@ -206,9 +206,9 @@ fun SystemInfoScreen(state: AppState) {
                         }
                     }
                 }
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(14.dp))
 
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     SkCard(Modifier.weight(1.4f), padding = PaddingValues(15.dp)) {
                         Column {
                             SectionTitle("Network adapters", "${i.networkAdapters.size} adapters")
@@ -235,7 +235,7 @@ fun SystemInfoScreen(state: AppState) {
                         }
                     }
                 }
-                Spacer(Modifier.height(16.dp))
+                Spacer(Modifier.height(20.dp))
             }
         }
     }

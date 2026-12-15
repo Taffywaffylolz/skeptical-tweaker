@@ -102,7 +102,7 @@ import com.skeptical.util.Format
 @Composable
 fun SkCard(
     modifier: Modifier = Modifier,
-    padding: PaddingValues = PaddingValues(18.dp),
+    padding: PaddingValues = PaddingValues(20.dp),
     background: Color = SkColors.Surface,
     onClick: (() -> Unit)? = null,
     borderColor: Color? = null,
@@ -218,7 +218,7 @@ fun SkButton(
     )
     val alpha by animateFloatAsState(if (active) 1f else 0.45f, label = "buttonAlpha")
     val pressScale by animateFloatAsState(if (pressed && active) 0.96f else 1f, animationSpec = tween(90), label = "buttonScale")
-    val height = if (compact) 30.dp else 36.dp
+    val height = if (compact) 32.dp else 38.dp
     Row(
         modifier = modifier
             .height(height)
@@ -232,7 +232,7 @@ fun SkButton(
             .background(if (style == SkButtonStyle.PRIMARY) Brush.horizontalGradient(listOf(if (active) baseBg else baseBg.copy(alpha = 0.4f), if (active) (if (hovered) accent.copy(alpha = 0.82f) else accent.copy(alpha = 0.88f)) else accent.copy(alpha = 0.3f))) else Brush.horizontalGradient(listOf(bg, bg)))
             .then(if (borderColor != null) Modifier.border(1.dp, borderColor, SmallShape) else Modifier)
             .clickable(interactionSource = interaction, indication = null, enabled = active, onClick = onClick)
-            .padding(horizontal = if (compact) 10.dp else 14.dp),
+            .padding(horizontal = if (compact) 12.dp else 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
     ) {
@@ -586,7 +586,7 @@ fun StatTile(
 ) {
     val accent = LocalAccent.current
     val tint = iconColor ?: accent
-    SkCard(modifier = modifier, padding = PaddingValues(16.dp), onClick = onClick) {
+    SkCard(modifier = modifier, padding = PaddingValues(18.dp), onClick = onClick) {
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (icon != null) {
@@ -629,12 +629,12 @@ fun ChipButton(text: String, selected: Boolean, onClick: () -> Unit, modifier: M
     val accent = LocalAccent.current
     Row(
         modifier
-            .height(30.dp)
+            .height(32.dp)
             .clip(PillShape)
             .background(if (selected) accent.copy(alpha = 0.18f) else SkColors.SurfaceHigh)
             .border(1.dp, if (selected) accent.copy(alpha = 0.55f) else SkColors.Border, PillShape)
             .clickable(onClick = onClick)
-            .padding(horizontal = 11.dp),
+            .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) {
