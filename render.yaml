@@ -6,9 +6,10 @@ databases:
 
 services:
   - type: web
-    name: skeptical-auth
+    name: skeptical-login
     runtime: node
     plan: free
+    region: oregon
     rootDir: server
     buildCommand: npm install --omit=dev
     startCommand: node server.js

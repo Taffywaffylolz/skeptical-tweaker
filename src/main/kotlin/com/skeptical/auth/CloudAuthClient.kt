@@ -28,7 +28,7 @@ class CloudAuthClient(val baseUrl: String) {
     private val base = baseUrl.trim().trimEnd('/')
     private val json = Json { ignoreUnknownKeys = true }
     private val http: HttpClient by lazy {
-        HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(8)).followRedirects(HttpClient.Redirect.NORMAL).build()
+        HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(15)).followRedirects(HttpClient.Redirect.NORMAL).build()
     }
 
     data class Resp(
@@ -152,7 +152,7 @@ class CloudAuthClient(val baseUrl: String) {
 
     private fun send(method: String, path: String, body: String?, token: String?): Pair<Int, String> {
         val builder = HttpRequest.newBuilder(URI.create(base + path))
-            .timeout(Duration.ofSeconds(15))
+            .timeout(Duration.ofSeconds(45))
             .header("Accept", "application/json")
         if (body != null) {
             builder.header("Content-Type", "application/json")
@@ -232,6 +232,6 @@ class CloudAuthClient(val baseUrl: String) {
         }
 
         /** Filled with the Render Web Service URL (https://<name>.onrender.com) after deployment. */
-        const val DEFAULT_BASE_URL: String = ""
+        const val DEFAULT_BASE_URL: String = "https://skeptical-login.onrender.com"
     }
 }
