@@ -8,7 +8,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -78,7 +77,6 @@ import com.skeptical.ui.theme.PillShape
 import com.skeptical.ui.theme.SkColors
 import com.skeptical.ui.theme.SmallShape
 import com.skeptical.winapi.AdminUtils
-import kotlin.math.roundToInt
 
 @Composable
 fun FrameWindowScope.TitleBar(state: AppState, windowState: WindowState, onExit: () -> Unit) {
@@ -98,32 +96,23 @@ fun FrameWindowScope.TitleBar(state: AppState, windowState: WindowState, onExit:
                     .pointerInput(window, windowState.placement) {
                         detectDragGestures(
                             onDragStart = {
-                                val start = window.location
-                                drag.originX = start.x
-                                drag.originY = start.y
-                                drag.offsetX = 0f
-                                drag.offsetY = 0f
-                                drag.active = windowState.placement != WindowPlacement.Maximized
+                                // Remember where the cursor grabbed the title bar, so the window follows the
+                                // real cursor position instead of accumulating deltas that oscillate as the
+                                // window moves under the pointer.
+                                val pointer = java.awt.MouseInfo.getPointerInfo()?.location
+                                val origin = window.location
+                                drag.active = windowState.placement != WindowPlacement.Maximized && pointer != null
+                                drag.grabX = (pointer?.x ?: 0) - origin.x
+                                drag.grabY = (pointer?.y ?: 0) - origin.y
                             },
-                            onDrag = { change, dragAmount ->
+                            onDrag = { change, _ ->
                                 change.consume()
                                 if (!drag.active) return@detectDragGestures
-                                drag.offsetX += dragAmount.x
-                                drag.offsetY += dragAmount.y
-                                window.location = java.awt.Point(
-                                    drag.originX + drag.offsetX.roundToInt(),
-                                    drag.originY + drag.offsetY.roundToInt(),
-                                )
+                                val pointer = java.awt.MouseInfo.getPointerInfo()?.location ?: return@detectDragGestures
+                                window.location = java.awt.Point(pointer.x - drag.grabX, pointer.y - drag.grabY)
                             },
                             onDragEnd = { drag.active = false },
                             onDragCancel = { drag.active = false },
-                        )
-                    }
-                    .pointerInput(windowState.placement) {
-                        detectTapGestures(
-                            onDoubleTap = {
-                                windowState.placement = if (windowState.placement == WindowPlacement.Maximized) WindowPlacement.Floating else WindowPlacement.Maximized
-                            },
                         )
                     }
             ) {
@@ -157,13 +146,11 @@ fun FrameWindowScope.TitleBar(state: AppState, windowState: WindowState, onExit:
     Box(Modifier.fillMaxWidth().height(1.dp).background(SkColors.Border.copy(alpha = 0.8f)))
 }
 
-/** Holds drag origin/offset for moving the undecorated window with the mouse. */
+/** Holds drag state for moving the undecorated window with the mouse. */
 private class DragState {
     var active = false
-    var originX = 0
-    var originY = 0
-    var offsetX = 0f
-    var offsetY = 0f
+    var grabX = 0
+    var grabY = 0
 }
 
 @Composable
