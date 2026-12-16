@@ -28,8 +28,20 @@ class TweakEngine(
     private val backupRepo: BackupRepository,
     private val adminProvider: () -> Boolean = { AdminUtils.isAdmin() },
     private val catalogLookup: (String) -> Tweak? = { null },
+    /** Test mode: when SKEPTICAL_DRY_RUN=1 no Windows setting is changed; apply and revert report SKIPPED. */
+    private val dryRun: Boolean = System.getenv("SKEPTICAL_DRY_RUN") == "1",
 ) {
     private val mutex = Mutex()
+
+    private fun logExecution(tweak: Tweak, action: ExecutionAction, status: ExecutionStatus, message: String, detail: String, backupId: Long?) {
+        val safeMessage = message.replace('\n', ' ').take(300)
+        val safeDetail = detail.replace('\n', ' ').take(600)
+        AppLogger.info(
+            "EXEC time=${com.skeptical.util.Format.isoNow()} tweak=${tweak.id} name=\"${tweak.name.replace('\"', '\'')}\" " +
+                "method=${tweak.source.name}:${tweak.spec::class.simpleName} action=$action status=${status.name} " +
+                "result=\"$safeMessage\" detail=\"$safeDetail\" backup=${backupId ?: "-"}"
+        )
+    }
 
     fun isAdmin(): Boolean = adminProvider()
 
@@ -40,7 +52,7 @@ class TweakEngine(
             throw ce
         } catch (t: Throwable) {
             AppLogger.warn("Verification failed for ${tweak.id}: ${t.message}")
-            RuntimeCheck(TweakStatus.ERROR, "Verification failed: ${t.message ?: t.javaClass.simpleName}", "Error")
+            RuntimeCheck(TweakStatus.ERROR, "Verification failed: ${ErrorTranslator.explain(t.message ?: t.javaClass.simpleName)}", "Error")
         }
     }
 
@@ -53,14 +65,24 @@ class TweakEngine(
         }
 
     private suspend fun runApply(userId: Long, tweak: Tweak, batchId: String, admin: Boolean): ExecutionResult {
-        fun result(status: ExecutionStatus, message: String, detail: String = "", backupId: Long? = null) =
-            ExecutionResult(tweak.id, tweak.name, ExecutionAction.APPLY, status, message, detail, backupId)
+        fun result(status: ExecutionStatus, message: String, detail: String = "", backupId: Long? = null): ExecutionResult {
+            val (safeMessage, safeDetail) = if (status == ExecutionStatus.FAILED) ErrorTranslator.explainFailure(message, detail) else message to detail
+            logExecution(tweak, ExecutionAction.APPLY, status, safeMessage, safeDetail, backupId)
+            return ExecutionResult(tweak.id, tweak.name, ExecutionAction.APPLY, status, safeMessage, safeDetail, backupId)
+        }
 
         if (tweak.requiresAdmin && !admin) {
             return result(
                 ExecutionStatus.NEEDS_ADMIN,
                 "Administrator privileges are required for this tweak.",
                 "Restart Skeptical as administrator (button in the top bar or Settings) and try again. No change was made.",
+            )
+        }
+        if (dryRun) {
+            return result(
+                ExecutionStatus.SKIPPED,
+                "Test mode is on (SKEPTICAL_DRY_RUN=1). No Windows setting was changed.",
+                "The tweak definition was loaded and the admin check passed. Unset SKEPTICAL_DRY_RUN to apply changes.",
             )
         }
         val handler = HandlerRegistry.handlerFor(tweak.spec)
@@ -96,10 +118,12 @@ class TweakEngine(
         // 3. Apply through the handler.
         val outcome = try {
             handler.apply(tweak, admin)
+        } catch (ce: CancellationException) {
+            throw ce
         } catch (t: Throwable) {
             AppLogger.warn("Apply failed for ${tweak.id}: ${t.message}")
             val r = result(ExecutionStatus.FAILED, "The tweak could not be applied.", t.message ?: t.javaClass.simpleName)
-            stateRepo.addActivity(userId, "apply", tweak.name, r.message, false)
+            stateRepo.addActivity(userId, "apply", tweak.name, listOf(r.message, r.detail).filter { it.isNotBlank() }.joinToString(" "), false)
             return r
         }
         if (!outcome.result.ok) {
@@ -109,7 +133,7 @@ class TweakEngine(
                 else -> ExecutionStatus.FAILED
             }
             val r = result(status, outcome.result.message, outcome.result.detail)
-            stateRepo.addActivity(userId, "apply", tweak.name, "${status.label}: ${outcome.result.message}", false)
+            stateRepo.addActivity(userId, "apply", tweak.name, "${status.label}: ${listOf(r.message, r.detail).filter { it.isNotBlank() }.joinToString(" ")}", false)
             return r
         }
         val payload = outcome.backup
@@ -144,7 +168,7 @@ class TweakEngine(
         stateRepo.recordRecent(userId, tweak.id)
         stateRepo.addActivity(userId, "apply", tweak.name, outcome.result.message, true)
         AppLogger.info("Applied ${tweak.id}: ${outcome.result.message}")
-        return result(ExecutionStatus.SUCCESS, outcome.result.message, outcome.result.detail, backupId)
+        return result(ExecutionStatus.SUCCESS, outcome.result.message, outcome.result.detail + " Verification: passed (read-back matched the requested state).", backupId)
     }
 
     private fun findConflict(userId: Long, tweakId: String, resource: String, signature: String): BackupRecord? {
@@ -171,8 +195,12 @@ class TweakEngine(
     ): ExecutionResult = withContext(Dispatchers.IO) {
         mutex.withLock {
             val name = tweak?.name ?: backupRecord?.tweakName ?: tweakId
-            fun result(status: ExecutionStatus, message: String, detail: String = "", backupId: Long? = null) =
-                ExecutionResult(tweakId, name, ExecutionAction.REVERT, status, message, detail, backupId)
+            fun result(status: ExecutionStatus, message: String, detail: String = "", backupId: Long? = null): ExecutionResult {
+                val (safeMessage, safeDetail) = if (status == ExecutionStatus.FAILED) ErrorTranslator.explainFailure(message, detail) else message to detail
+                if (tweak != null) logExecution(tweak, ExecutionAction.REVERT, status, safeMessage, safeDetail, backupId)
+                else AppLogger.info("EXEC time=${com.skeptical.util.Format.isoNow()} tweak=$tweakId action=REVERT status=${status.name} result=\"$safeMessage\"")
+                return ExecutionResult(tweakId, name, ExecutionAction.REVERT, status, safeMessage, safeDetail, backupId)
+            }
 
             if (tweak == null) {
                 return@withLock result(ExecutionStatus.FAILED, "This tweak no longer exists in the catalog, so its revert logic is not available.", "The tweak may belong to hardware, a network adapter or an app that was removed.")
@@ -188,8 +216,13 @@ class TweakEngine(
             val payload = decodePayload(record.beforeState)
                 ?: return@withLock result(ExecutionStatus.FAILED, "The stored backup data is unreadable, so the previous state cannot be restored.", "Backup #${record.id}")
 
+            if (dryRun) {
+                return@withLock result(ExecutionStatus.SKIPPED, "Test mode is on (SKEPTICAL_DRY_RUN=1). No Windows setting was changed.", "Unset SKEPTICAL_DRY_RUN to revert changes.")
+            }
             val res = try {
                 HandlerRegistry.handlerFor(tweak.spec).revert(tweak, payload, admin)
+            } catch (ce: CancellationException) {
+                throw ce
             } catch (t: Throwable) {
                 AppLogger.warn("Revert failed for ${tweak.id}: ${t.message}")
                 OpResult(false, "The revert operation failed unexpectedly.", t.message ?: t.javaClass.simpleName)
@@ -208,7 +241,7 @@ class TweakEngine(
             stateRepo.recordRecent(userId, tweakId)
             stateRepo.addActivity(userId, "revert", name, res.message, true)
             AppLogger.info("Reverted ${tweak.id}: ${res.message}")
-            result(ExecutionStatus.SUCCESS, res.message, res.detail, record.id)
+            result(ExecutionStatus.SUCCESS, res.message, res.detail + " Verification: passed (previous state restored and read back).", record.id)
         }
     }
 

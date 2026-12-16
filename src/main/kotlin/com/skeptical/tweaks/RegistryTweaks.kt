@@ -13,6 +13,7 @@ object RegistryTweaks {
             RegistryTweaksNetworkSecurity.tweaks() +
             RegistryTweaksApps.tweaks() +
             RegistryTweaksExtra.tweaks() +
-            RegistryTweaksExtra2.tweaks()
+            RegistryTweaksExtra2.tweaks() +
+            RegistryTweaksPolicies.tweaks()
     }
 }

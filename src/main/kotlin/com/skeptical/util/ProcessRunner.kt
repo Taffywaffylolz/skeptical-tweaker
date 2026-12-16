@@ -28,6 +28,8 @@ object ProcessRunner {
             }
             val finished = process.waitFor(timeoutSeconds, TimeUnit.SECONDS)
             if (!finished) {
+                // Kill child processes as well so a timed-out Windows tool cannot keep locks or pipes open.
+                try { process.toHandle().descendants().forEach { it.destroyForcibly() } } catch (_: Throwable) { }
                 process.destroyForcibly()
                 CmdResult(-1, outputFuture.get(2, TimeUnit.SECONDS).trim(), timedOut = true)
             } else {

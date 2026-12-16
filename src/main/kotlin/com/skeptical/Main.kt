@@ -75,10 +75,13 @@ import com.skeptical.ui.components.SkProgressBar
 import com.skeptical.ui.components.DialogHeader
 import com.skeptical.ui.components.ToastHost
 import com.skeptical.ui.components.Badge
+import com.skeptical.ui.screens.ActivityLogScreen
 import com.skeptical.ui.screens.ApplicationsScreen
 import com.skeptical.ui.screens.AuthScreen
 import com.skeptical.ui.screens.CpuScreen
 import com.skeptical.ui.screens.DashboardScreen
+import com.skeptical.ui.screens.DebloatEverythingDialog
+import com.skeptical.ui.screens.DebloatReportDialog
 import com.skeptical.ui.screens.DebloatScreen
 import com.skeptical.ui.screens.DriversScreen
 import com.skeptical.ui.screens.GamingScreen
@@ -190,6 +193,8 @@ fun main() = application {
                 }
                 if (state.batchRunning) BatchProgressDialog(state)
                 state.batchSummary?.let { summary -> BatchSummaryDialog(state, summary) }
+                if (state.debloatWizardOpen && !state.batchRunning) DebloatEverythingDialog(state)
+                state.debloatReport?.let { report -> DebloatReportDialog(state, report) }
                 ResizeHandles(windowState)
             }
         }
@@ -237,6 +242,7 @@ private fun MainShell(state: AppState) {
                         AppPage.APPLICATIONS -> ApplicationsScreen(state)
                         AppPage.POWER_PLANS -> PowerPlansScreen(state)
                         AppPage.RESTORE -> RestoreScreen(state)
+                        AppPage.ACTIVITY -> ActivityLogScreen(state)
                         AppPage.SETTINGS -> SettingsScreen(state)
                     }
                 }
@@ -316,7 +322,7 @@ private fun BatchProgressDialog(state: AppState) {
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(state.batchTitle, color = SkColors.TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                Text("Working through the operation queue…", color = SkColors.TextMuted, fontSize = 11.5.sp)
+                Text(state.debloatProgressText.ifBlank { "Working through the operation queue…" }, color = SkColors.TextMuted, fontSize = 11.5.sp, maxLines = 1)
             }
         }
         Spacer(Modifier.height(18.dp))

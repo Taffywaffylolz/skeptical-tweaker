@@ -255,6 +255,7 @@ fun DebloatScreen(state: AppState) {
             title = "Debloat",
             subtitle = "Remove preinstalled apps, packages, programs, services, tasks and features that most debloat guides remove. Every row shows if it is safe to remove.",
             actions = {
+                SkButton("DEBLOAT EVERYTHING", { state.openDebloatEverything() }, icon = Icons.Rounded.DeleteSweep, style = SkButtonStyle.PRIMARY, compact = true, enabled = snap != null && !state.batchRunning)
                 SkButton("Applications", { state.navigate(AppPage.APPLICATIONS) }, icon = Icons.Rounded.Apps, style = SkButtonStyle.SECONDARY, compact = true)
                 SkButton("Reload", {
                     state.reloadCatalog()

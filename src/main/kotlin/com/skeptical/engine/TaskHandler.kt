@@ -106,8 +106,13 @@ object TaskHandler : SpecHandler {
                 if (!after.ok) return OpResult(false, "Could not verify the task after re-enabling it.", firstErrorLine(after.error))
                 val originalDisabled = backup.text.equals("Disabled", true)
                 if (originalDisabled) {
-                    // The task was already disabled before Skeptical touched it; keep it that way.
-                    return OpResult(true, "Task was already disabled before applying; it remains disabled.")
+                    // The task was already disabled before Skeptical touched it; put it back to Disabled.
+                    val back = runPs("Disable-ScheduledTask -TaskPath ${q(path)} -TaskName ${q(spec.taskName)} -ErrorAction Stop | Out-Null; Write-Output 'OK'", 40)
+                    if (!back.ok) return OpResult(false, "Could not restore the task to its original Disabled state.", firstErrorLine(back.error))
+                    val check = stateScript(path, spec.taskName)
+                    val checkState = check.output.lines().lastOrNull { it.isNotBlank() }?.trim().orEmpty()
+                    return if (check.ok && checkState.equals("Disabled", true)) OpResult(true, "Task was already disabled before applying; it is back in the Disabled state.")
+                    else OpResult(false, "The task did not return to its original Disabled state.", "Task state after change: ${checkState.ifBlank { "unknown" }}.")
                 }
                 return if (!state.equals("Disabled", true)) OpResult(true, "Task re-enabled and verified.", "Task state is $state.")
                 else OpResult(false, "The task is still disabled after the revert command.")

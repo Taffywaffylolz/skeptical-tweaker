@@ -41,6 +41,9 @@ object CatalogAssembler {
         all += StaticTweakFactory.logTweaks()
         all += PowerTweaks.tweaks()
         all += PowerTweaksExtra.tweaks()
+        // Live power-plan options are added only for settings that no hand-written tweak already covers.
+        val coveredPower = all.asSequence().map { com.skeptical.models.TweakRules.resourceKey(it.spec) }.toHashSet()
+        all += LivePowerTweaks.tweaks().filter { com.skeptical.models.TweakRules.resourceKey(it.spec) !in coveredPower }
         all += TcpTweaks.tweaks()
         all += GameTweaks.tweaks()
         all += SystemTweaks.tweaks()

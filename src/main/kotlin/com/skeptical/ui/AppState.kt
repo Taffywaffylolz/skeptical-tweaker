@@ -9,6 +9,7 @@ import androidx.compose.material.icons.rounded.Dashboard
 import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.DeveloperBoard
 import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Memory
 import androidx.compose.material.icons.rounded.RocketLaunch
@@ -42,13 +43,20 @@ import com.skeptical.models.TweakRuntimeState
 import com.skeptical.models.TweakSource
 import com.skeptical.models.TweakStatus
 import com.skeptical.models.User
+import com.skeptical.engine.ErrorTranslator
 import com.skeptical.services.ActionResult
+import com.skeptical.services.BloatKind
+import com.skeptical.services.DebloatCandidate
+import com.skeptical.services.DebloatOutcome
+import com.skeptical.services.DebloatReport
+import com.skeptical.services.DebloatService
 import com.skeptical.services.InstalledProgram
 import com.skeptical.services.LiveSample
 import com.skeptical.services.RemovalService
 import com.skeptical.services.RemovalTarget
 import com.skeptical.tweaks.CatalogSnapshot
 import com.skeptical.util.AppLogger
+import com.skeptical.util.AppPaths
 import com.skeptical.util.Format
 import com.skeptical.winapi.AdminUtils
 import kotlinx.coroutines.CancellationException
@@ -58,10 +66,12 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.nio.file.Files
 import java.util.concurrent.ConcurrentHashMap
 
 enum class AppPage(
@@ -88,6 +98,7 @@ enum class AppPage(
     APPLICATIONS("Applications", "Installed apps and background packages", Icons.Rounded.Apps, "System"),
     POWER_PLANS("Power Plans", "Power schemes and active settings", Icons.Rounded.Bolt, "System"),
     RESTORE("Restore & Backups", "Backups, rollback and restore points", Icons.Rounded.Backup, "Safety"),
+    ACTIVITY("Activity & Logs", "Execution history, errors and exports", Icons.Rounded.History, "Safety"),
     SETTINGS("Settings", "Appearance, safety, account and app", Icons.Rounded.Settings, "Safety");
 
     companion object {
@@ -222,6 +233,11 @@ class AppState(val container: AppContainer) {
     private var batchJob: Job? = null
     var accountMessage by mutableStateOf<String?>(null)
     var accountError by mutableStateOf<String?>(null)
+
+    // ---------------------------------------------------------------- debloat everything
+    var debloatWizardOpen by mutableStateOf(false); private set
+    var debloatProgressText by mutableStateOf(""); private set
+    var debloatReport by mutableStateOf<DebloatReport?>(null); private set
 
     // ---------------------------------------------------------------- force delete (programs / apps / features / capabilities)
     var installedPrograms by mutableStateOf<List<InstalledProgram>?>(null); private set
@@ -1254,4 +1270,144 @@ class AppState(val container: AppContainer) {
     }
 
     fun dismissBatchSummary() { batchSummary = null }
+
+    // ================================================================ debloat everything
+
+    fun openDebloatEverything() {
+        if (batchRunning) return
+        refreshPrograms()
+        debloatWizardOpen = true
+    }
+
+    fun closeDebloatEverything() { debloatWizardOpen = false }
+
+    fun dismissDebloatReport() { debloatReport = null }
+
+    /** Runs the confirmed Debloat Everything selection one item at a time with verification. */
+    fun startDebloatEverything(selected: List<DebloatCandidate>, createRestorePoint: Boolean) {
+        val uid = user?.id ?: return
+        if (batchRunning || selected.isEmpty()) return
+        debloatWizardOpen = false
+        batchRunning = true
+        batchTitle = "Debloat Everything"
+        batchProgress = 0 to selected.size
+        debloatProgressText = "Preparing the selected operations…"
+        batchJob = scope.launch {
+            val outcomes = ArrayList<DebloatOutcome>(selected.size)
+            var restoreNote = ""
+            try {
+                if (createRestorePoint) {
+                    if (isAdmin) {
+                        val rp = withContext(io) { container.maintenance.createRestorePoint("Skeptical: Debloat Everything") }
+                        restoreNote = if (rp.ok) "Windows restore point created." else "Restore point was not created: ${listOf(rp.message, rp.detail).filter { it.isNotBlank() }.joinToString(" ")}"
+                        if (!rp.ok) toast("Restore point was not created", rp.detail.ifBlank { rp.message }, ToastKind.WARNING)
+                    } else {
+                        restoreNote = "Windows restore point skipped: Skeptical is not running as administrator."
+                    }
+                }
+                for ((index, c) in selected.withIndex()) {
+                    if (!currentCoroutineContext().isActive) {
+                        for (rest in selected.drop(index)) {
+                            outcomes += DebloatOutcome(rest.key, rest.title, rest.kind, DebloatService.STATUS_CANCELLED, "Cancelled before this item was processed.")
+                        }
+                        break
+                    }
+                    debloatProgressText = "Processing ${index + 1} of ${selected.size}: ${c.title}"
+                    try {
+                        if (c.tweak != null) {
+                            val res = container.engine.apply(uid, c.tweak)
+                            val status = when (res.status) {
+                                ExecutionStatus.SUCCESS -> DebloatService.STATUS_SUCCESS
+                                ExecutionStatus.UNAVAILABLE, ExecutionStatus.NEEDS_ADMIN, ExecutionStatus.SKIPPED -> DebloatService.STATUS_SKIPPED
+                                else -> DebloatService.STATUS_FAILED
+                            }
+                            val ok = res.status == ExecutionStatus.SUCCESS
+                            val message = if (ok && res.backupId == null) "Already in the requested state. No change was needed." else res.message
+                            outcomes += DebloatOutcome(c.key, c.title, c.kind, status, message, res.detail, c.tweak.id, ok, ok && res.backupId != null)
+                        } else if (c.target != null) {
+                            val res = withContext(io) { RemovalService.forceDelete(c.target) }
+                            val status = when {
+                                res.ok -> DebloatService.STATUS_SUCCESS
+                                res.needsAdmin -> DebloatService.STATUS_SKIPPED
+                                else -> DebloatService.STATUS_FAILED
+                            }
+                            outcomes += DebloatOutcome(c.key, c.title, c.kind, status, res.message, res.detail, null, res.ok, false)
+                        }
+                    } catch (ce: CancellationException) {
+                        outcomes += DebloatOutcome(c.key, c.title, c.kind, DebloatService.STATUS_CANCELLED, "Cancelled before this item finished.")
+                        for (rest in selected.drop(index + 1)) {
+                            outcomes += DebloatOutcome(rest.key, rest.title, rest.kind, DebloatService.STATUS_CANCELLED, "Cancelled before this item was processed.")
+                        }
+                        throw ce
+                    } catch (t: Throwable) {
+                        val why = ErrorTranslator.explain(t.message ?: t.javaClass.simpleName)
+                        outcomes += DebloatOutcome(c.key, c.title, c.kind, DebloatService.STATUS_FAILED, "The operation failed unexpectedly: $why")
+                    } finally {
+                        batchProgress = (index + 1) to selected.size
+                    }
+                }
+            } catch (ce: CancellationException) {
+                toast("Debloat Everything cancelled", "Items already processed stay as they are. The remaining items were skipped.", ToastKind.INFO)
+            } catch (e: Throwable) {
+                toast("Debloat Everything failed", ErrorTranslator.explain(e.message ?: e.javaClass.simpleName), ToastKind.ERROR)
+            } finally {
+                batchRunning = false
+                batchProgress = null
+                debloatProgressText = ""
+                if (outcomes.isNotEmpty()) debloatReport = DebloatReport(outcomes, restoreNote)
+                if (outcomes.any { it.ok && it.kind != BloatKind.PROGRAM }) {
+                    forceDeletedIds = forceDeletedIds + outcomes.filter { it.ok && it.kind == BloatKind.PROGRAM }.map { it.key }
+                    reloadCatalog()
+                }
+                reloadUserData()
+            }
+        }
+    }
+
+    /** Reverts every reversible change made by the last Debloat Everything run. */
+    fun revertDebloatApplied(report: DebloatReport) {
+        val tweaks = report.revertableTweakIds.mapNotNull { container.catalogById[it] }
+        debloatReport = null
+        if (tweaks.isEmpty()) {
+            toast("Nothing to revert", "No item in this Debloat Everything run has a reversible backup.", ToastKind.INFO)
+            return
+        }
+        requestBulkRevert(tweaks, "Revert Debloat Everything")
+    }
+
+    /** Writes activity, recent application log lines and backup metadata to a text file. */
+    fun exportLogs() {
+        scope.launch {
+            val file = withContext(io) {
+                try {
+                    val target = AppPaths.dataDir.resolve("skeptical-log-export-${System.currentTimeMillis()}.txt")
+                    val sb = StringBuilder()
+                    sb.appendLine("Skeptical activity and log export")
+                    sb.appendLine("Generated: ${Format.isoNow()}")
+                    sb.appendLine("Account: ${user?.email ?: "not signed in"}")
+                    sb.appendLine("App version: 1.0.0")
+                    sb.appendLine()
+                    sb.appendLine("== Activity (${activity.size} recent entries) ==")
+                    activity.forEach { a ->
+                        sb.appendLine("${a.createdAt} | ${a.kind} | ${if (a.success) "OK" else "FAILED"} | ${a.title} | ${a.detail}")
+                    }
+                    sb.appendLine()
+                    sb.appendLine("== Backups (${backups.size}) ==")
+                    backups.forEach { b ->
+                        sb.appendLine("#${b.id} | ${b.createdAt} | ${b.status} | ${b.action} | ${b.tweakId} | ${b.tweakName} | ${b.description}")
+                    }
+                    sb.appendLine()
+                    sb.appendLine("== Application log (${AppLogger.recent().size} recent lines) ==")
+                    AppLogger.recent().forEach { line -> sb.appendLine("${line.time} [${line.level.label}] ${line.message}") }
+                    Files.writeString(target, sb.toString())
+                    target.toAbsolutePath().toString()
+                } catch (t: Throwable) {
+                    AppLogger.warn("Log export failed", t)
+                    null
+                }
+            }
+            if (file != null) toast("Logs exported", file, ToastKind.SUCCESS)
+            else toast("Log export failed", "Could not write the export file. Check free disk space in the Skeptical data folder.", ToastKind.ERROR)
+        }
+    }
 }

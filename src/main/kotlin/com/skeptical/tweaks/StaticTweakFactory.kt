@@ -76,6 +76,30 @@ object StaticTweakFactory {
                 tags = listOf("service", "background", svc.name.lowercase(), "disable"),
             )
 
+            if (!svc.defaultStart.equals("Auto", true) && !svc.defaultStart.equals("Automatic", true)) {
+                out += Tweak(
+                    id = "service.auto.${safeId(svc.name)}",
+                    name = "Set ${svc.displayName} to Automatic",
+                    description = "Start ${svc.displayName} automatically at boot.",
+                    category = TweakCategory.SERVICES,
+                    explanation = "Changes the service startup type to Automatic so Windows starts ${svc.displayName} at every boot. " +
+                        "This is the repair direction for services that were set to Manual or Disabled earlier: apply it if an app or Windows feature " +
+                        "needs this service running and it no longer starts on its own. The change is verified in the Service Control Manager registry key and " +
+                        "can be reverted to the startup type captured before applying. " +
+                        ServicePolicy.explanationFor(svc.name, svc.displayName),
+                    benefits = listOf("Makes sure the service starts with Windows", "Useful when an earlier tweak or guide disabled a service an app needs", "Reversible to the previous startup type"),
+                    requirements = listOf("Administrator privileges", "Service: ${svc.name}"),
+                    risk = if (safe) RiskLevel.LOW else RiskLevel.MEDIUM,
+                    requiresAdmin = true,
+                    spec = ServiceSpec(svc.name, svc.displayName, ServiceStartMode.AUTO),
+                    source = TweakSource.SERVICE,
+                    impact = ImpactLevel.LOW,
+                    recommended = false,
+                    defaultConfig = "${svc.defaultStart} (Windows default recorded for ${svc.name})",
+                    tags = listOf("service", "startup", svc.name.lowercase(), "automatic", "restore"),
+                )
+            }
+
             if (svc.defaultStart.equals("Auto", true) || svc.defaultStart.equals("Automatic", true)) {
                 out += Tweak(
                     id = "service.delayed.${safeId(svc.name)}",

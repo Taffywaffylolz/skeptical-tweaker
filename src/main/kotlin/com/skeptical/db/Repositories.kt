@@ -12,7 +12,19 @@ class SettingsRepository(private val db: Database) {
         return try {
             val json = db.queryOne("SELECT value FROM settings WHERE user_id = ? AND key = 'app_settings'", userId) { it.getString(1) }
             if (json == null) AppSettings() else AppJson.decodeFromString(AppSettings.serializer(), json)
-        } catch (_: Throwable) {
+        } catch (t: Throwable) {
+            // Keep the unreadable settings under a backup key so nothing is lost, log the problem,
+            // and continue with validated defaults instead of crashing or blocking startup.
+            com.skeptical.util.AppLogger.warn("Settings JSON was unreadable; defaults restored", t)
+            try {
+                val raw = db.queryOne("SELECT value FROM settings WHERE user_id = ? AND key = 'app_settings'", userId) { it.getString(1) }
+                if (raw != null) {
+                    db.update(
+                        "INSERT INTO settings(user_id, key, value) VALUES(?,?,?) ON CONFLICT(user_id, key) DO UPDATE SET value = excluded.value",
+                        userId, "app_settings_corrupt_backup", raw
+                    )
+                }
+            } catch (_: Throwable) { }
             AppSettings()
         }
     }

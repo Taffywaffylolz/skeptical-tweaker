@@ -309,7 +309,7 @@ object TweakRules {
         is AppxSpec -> "appx:${spec.packageName.lowercase()}"
         is BcdSpec -> "bcd:${spec.element.lowercase()}"
         is FsutilSpec -> "fsutil:${spec.behavior.lowercase()}"
-        is GameProfileSpec -> "game:${spec.gameId.lowercase()}:${spec.setting.lowercase()}"
+        is GameProfileSpec -> "game:${spec.gameId.lowercase()}:${spec.exeName.lowercase()}:${spec.setting.lowercase()}"
     }
 
     fun targetSignature(spec: TweakSpec): String = when (spec) {
