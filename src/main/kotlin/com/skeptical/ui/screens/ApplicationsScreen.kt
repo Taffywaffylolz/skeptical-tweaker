@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.DeleteForever
+import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
@@ -39,6 +40,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.skeptical.services.InstalledProgram
 import com.skeptical.services.RemovalTarget
+import com.skeptical.services.SafetyAdvisor
+import com.skeptical.services.SafetyAssessment
+import com.skeptical.services.SafetyRating
 import com.skeptical.services.SystemActionsService
 import com.skeptical.ui.AppPage
 import com.skeptical.ui.AppState
@@ -47,10 +51,13 @@ import com.skeptical.ui.components.Badge
 import com.skeptical.ui.components.ChipButton
 import com.skeptical.ui.components.EmptyState
 import com.skeptical.ui.components.PageHeader
+import com.skeptical.ui.components.SafetyBadge
 import com.skeptical.ui.components.SkButton
 import com.skeptical.ui.components.SkButtonStyle
 import com.skeptical.ui.components.SkCard
+import com.skeptical.ui.components.SkDropdown
 import com.skeptical.ui.components.SkTextField
+import com.skeptical.ui.components.safetyColor
 import com.skeptical.ui.components.StatTile
 import com.skeptical.ui.theme.LocalAccent
 import com.skeptical.ui.theme.SkColors
@@ -82,33 +89,49 @@ fun ApplicationsScreen(state: AppState) {
 
     var tab by remember { mutableStateOf(TAB_PROGRAMS) }
     var query by remember { mutableStateOf("") }
+    var safetyFilter by remember { mutableStateOf<SafetyRating?>(null) }
     LaunchedEffect(Unit) { state.refreshPrograms() }
-    LaunchedEffect(tab) { query = "" }
+    LaunchedEffect(tab) {
+        query = ""
+        safetyFilter = null
+    }
 
     val q = query.trim().lowercase()
-    val programRows = remember(programs, q, removed) {
+    val programRows = remember(programs, q, removed, safetyFilter) {
         (programs ?: emptyList()).filter { p ->
-            p.id !in removed && (q.isEmpty() || p.displayName.lowercase().contains(q) || p.publisher.lowercase().contains(q) ||
-                p.installLocation.lowercase().contains(q) || p.version.lowercase().contains(q))
+            p.id !in removed &&
+                (safetyFilter == null || SafetyAdvisor.programSafety(p).rating == safetyFilter) &&
+                (q.isEmpty() || p.displayName.lowercase().contains(q) || p.publisher.lowercase().contains(q) ||
+                    p.installLocation.lowercase().contains(q) || p.version.lowercase().contains(q))
         }
     }
-    val packageRows = remember(packages, q, removed) {
+    val packageRows = remember(packages, q, removed, safetyFilter) {
         packages.filter { p ->
             val id = RemovalTarget.AppPackage(p.name, p.packageFullName).id
-            id !in removed && (q.isEmpty() || p.name.lowercase().contains(q) || p.packageFullName.lowercase().contains(q) || p.installLocation.lowercase().contains(q))
+            id !in removed &&
+                (safetyFilter == null || SafetyAdvisor.appxSafety(p).rating == safetyFilter) &&
+                (q.isEmpty() || p.name.lowercase().contains(q) || p.packageFullName.lowercase().contains(q) || p.installLocation.lowercase().contains(q))
         }
     }
-    val featureRows = remember(features, q, removed) {
-        features.filter { f -> RemovalTarget.Feature(f.name).id !in removed && (q.isEmpty() || f.name.lowercase().contains(q)) }
+    val featureRows = remember(features, q, removed, safetyFilter) {
+        features.filter { f ->
+            RemovalTarget.Feature(f.name).id !in removed &&
+                (safetyFilter == null || SafetyAdvisor.featureSafety(f).rating == safetyFilter) &&
+                (q.isEmpty() || f.name.lowercase().contains(q))
+        }
     }
-    val capabilityRows = remember(capabilities, q, removed) {
-        capabilities.filter { c -> RemovalTarget.Capability(c.name).id !in removed && (q.isEmpty() || c.name.lowercase().contains(q)) }
+    val capabilityRows = remember(capabilities, q, removed, safetyFilter) {
+        capabilities.filter { c ->
+            RemovalTarget.Capability(c.name).id !in removed &&
+                (safetyFilter == null || SafetyAdvisor.capabilitySafety(c).rating == safetyFilter) &&
+                (q.isEmpty() || c.name.lowercase().contains(q))
+        }
     }
 
     Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 22.dp)) {
         PageHeader(
             title = "Applications",
-            subtitle = "Delete installed programs, app packages, Windows features and capabilities one at a time. Force delete removes only the item you choose and cannot be undone.",
+            subtitle = "Delete installed programs, app packages, Windows features and capabilities one at a time. Each row shows if it is safe to remove. Force delete removes only the item you choose and cannot be undone.",
             actions = {
                 SkButton("Installed apps settings", {
                     val r = SystemActionsService.openInstalledApps()
@@ -140,6 +163,9 @@ fun ApplicationsScreen(state: AppState) {
             ChipButton(TAB_FEATURES, tab == TAB_FEATURES, { tab = TAB_FEATURES }, count = featureRows.size)
             ChipButton(TAB_CAPABILITIES, tab == TAB_CAPABILITIES, { tab = TAB_CAPABILITIES }, count = capabilityRows.size)
             Spacer(Modifier.weight(1f))
+            SkButton("Debloat", {
+                state.navigate(AppPage.DEBLOAT)
+            }, icon = Icons.Rounded.DeleteSweep, style = SkButtonStyle.GHOST, compact = true)
             SkButton("Reversible app tweaks", {
                 state.navigate(AppPage.TWEAKS)
                 state.applyPreset(null, null)
@@ -163,6 +189,12 @@ fun ApplicationsScreen(state: AppState) {
                 }
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
                     SkTextField(query, { query = it }, Modifier.weight(1f), placeholder = searchHint, leadingIcon = Icons.Rounded.Search)
+                    SkDropdown<SafetyRating?>(
+                        label = "Safety",
+                        selectedText = safetyFilter?.label ?: "Any safety",
+                        options = listOf<Pair<SafetyRating?, String>>(null to "Any safety") + SafetyRating.entries.map { it as SafetyRating? to it.label },
+                        onSelect = { safetyFilter = it },
+                    )
                     Badge(countText, accent)
                 }
                 Spacer(Modifier.height(10.dp))
@@ -194,6 +226,7 @@ fun ApplicationsScreen(state: AppState) {
                                     RemovalRow(
                                         state = state,
                                         target = RemovalTarget.AppPackage(p.name, p.packageFullName),
+                                        safety = SafetyAdvisor.appxSafety(p),
                                         subtitle = truncateSafe(p.packageFullName.ifBlank { p.packageFamilyName }, 140),
                                         extra = p.installLocation.takeIf { it.isNotBlank() }?.let { "Location: ${truncateSafe(it, 130)}" },
                                         badge = if (p.isFramework) "Framework" to SkColors.Info else null,
@@ -216,6 +249,7 @@ fun ApplicationsScreen(state: AppState) {
                                     RemovalRow(
                                         state = state,
                                         target = RemovalTarget.Feature(f.name),
+                                        safety = SafetyAdvisor.featureSafety(f),
                                         subtitle = if (enabled) "Optional Windows feature — currently enabled" else "Optional Windows feature — currently disabled",
                                         extra = "Removed with DISM (Disable-WindowsOptionalFeature -Remove). A restart may be needed.",
                                         badge = if (enabled) "Enabled" to SkColors.Success else "Disabled" to SkColors.TextMuted,
@@ -245,6 +279,7 @@ fun ApplicationsScreen(state: AppState) {
                                     RemovalRow(
                                         state = state,
                                         target = RemovalTarget.Capability(c.name),
+                                        safety = SafetyAdvisor.capabilitySafety(c),
                                         subtitle = c.name,
                                         extra = "Removed with DISM (Remove-WindowsCapability). State: ${c.state}",
                                         badge = "Installed" to SkColors.Info,
@@ -271,6 +306,7 @@ private fun ProgramRow(state: AppState, p: InstalledProgram) {
     RemovalRow(
         state = state,
         target = RemovalTarget.Program(p),
+        safety = SafetyAdvisor.programSafety(p),
         subtitle = info,
         extra = extra,
         badge = if (p.msiProductCode != null) "MSI" to SkColors.Info else "Uninstaller" to SkColors.TextMuted,
@@ -281,6 +317,7 @@ private fun ProgramRow(state: AppState, p: InstalledProgram) {
 private fun RemovalRow(
     state: AppState,
     target: RemovalTarget,
+    safety: SafetyAssessment,
     subtitle: String,
     extra: String? = null,
     badge: Pair<String, Color>? = null,
@@ -303,11 +340,15 @@ private fun RemovalRow(
                     Spacer(Modifier.height(1.dp))
                     Text(extra, color = SkColors.TextMuted, fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
+                Spacer(Modifier.height(2.dp))
+                Text(safety.reason, color = safetyColor(safety.rating).copy(alpha = 0.9f), fontSize = 10.sp, lineHeight = 14.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             if (badge != null) {
                 Spacer(Modifier.width(8.dp))
                 Badge(badge.first, badge.second)
             }
+            Spacer(Modifier.width(8.dp))
+            SafetyBadge(safety)
             Spacer(Modifier.width(8.dp))
             SkButton(
                 text = "Force delete",

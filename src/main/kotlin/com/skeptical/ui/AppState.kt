@@ -6,6 +6,7 @@ import androidx.compose.material.icons.rounded.Backup
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Build
 import androidx.compose.material.icons.rounded.Dashboard
+import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.DeveloperBoard
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Info
@@ -74,6 +75,7 @@ enum class AppPage(
     GAMING("Gaming", "Game profiles and gaming settings", Icons.Rounded.SportsEsports, "Optimize"),
     WINDOWS_OPTIMIZATION("Windows Optimization", "Performance and maintenance", Icons.Rounded.Speed, "Optimize"),
     PRIVACY("Privacy", "Telemetry, diagnostics and privacy", Icons.Rounded.Shield, "Optimize"),
+    DEBLOAT("Debloat", "Remove preinstalled bloat and extras", Icons.Rounded.DeleteSweep, "Optimize"),
     NETWORK("Network", "Adapters, DNS, TCP/IP and diagnostics", Icons.Rounded.Wifi, "Optimize"),
     CPU("CPU", "Processor information and power settings", Icons.Rounded.Memory, "Hardware"),
     GPU("GPU", "Graphics adapters and preferences", Icons.Rounded.DeveloperBoard, "Hardware"),

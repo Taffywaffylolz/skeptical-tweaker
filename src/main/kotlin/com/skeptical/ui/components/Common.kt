@@ -43,10 +43,12 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Error
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -86,6 +88,8 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.skeptical.models.RiskLevel
 import com.skeptical.models.TweakStatus
+import com.skeptical.services.SafetyAssessment
+import com.skeptical.services.SafetyRating
 import com.skeptical.ui.ToastKind
 import com.skeptical.ui.ToastMessage
 import com.skeptical.ui.theme.CardShape
@@ -491,6 +495,25 @@ fun Badge(text: String, color: Color, modifier: Modifier = Modifier, icon: Image
         }
         Text(text, color = color, fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
     }
+}
+
+fun safetyColor(rating: SafetyRating): Color = when (rating) {
+    SafetyRating.SAFE -> SkColors.Success
+    SafetyRating.USUALLY_SAFE -> SkColors.Info
+    SafetyRating.CAUTION -> SkColors.Warning
+    SafetyRating.KEEP -> SkColors.Danger
+}
+
+fun safetyIcon(rating: SafetyRating): ImageVector = when (rating) {
+    SafetyRating.SAFE -> Icons.Rounded.CheckCircle
+    SafetyRating.USUALLY_SAFE -> Icons.Rounded.Info
+    SafetyRating.CAUTION -> Icons.Rounded.Warning
+    SafetyRating.KEEP -> Icons.Rounded.Lock
+}
+
+@Composable
+fun SafetyBadge(assessment: SafetyAssessment, modifier: Modifier = Modifier) {
+    Badge(assessment.rating.label, safetyColor(assessment.rating), modifier, icon = safetyIcon(assessment.rating))
 }
 
 @Composable

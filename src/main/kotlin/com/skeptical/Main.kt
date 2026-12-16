@@ -79,6 +79,7 @@ import com.skeptical.ui.screens.ApplicationsScreen
 import com.skeptical.ui.screens.AuthScreen
 import com.skeptical.ui.screens.CpuScreen
 import com.skeptical.ui.screens.DashboardScreen
+import com.skeptical.ui.screens.DebloatScreen
 import com.skeptical.ui.screens.DriversScreen
 import com.skeptical.ui.screens.GamingScreen
 import com.skeptical.ui.screens.GpuScreen
@@ -223,6 +224,7 @@ private fun MainShell(state: AppState) {
                         AppPage.GAMING -> GamingScreen(state)
                         AppPage.WINDOWS_OPTIMIZATION -> WindowsOptimizationScreen(state)
                         AppPage.PRIVACY -> PrivacyScreen(state)
+                        AppPage.DEBLOAT -> DebloatScreen(state)
                         AppPage.NETWORK -> NetworkScreen(state)
                         AppPage.CPU -> CpuScreen(state)
                         AppPage.GPU -> GpuScreen(state)
