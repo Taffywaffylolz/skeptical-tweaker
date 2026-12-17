@@ -266,7 +266,7 @@ fun SettingsScreen(state: AppState) {
                 Spacer(Modifier.height(14.dp))
 
                 SettingsCard("Application", "Version, library and local data.", Icons.Rounded.Settings) {
-                    InfoRow("Version", "Skeptical 1.0.0")
+                    InfoRow("Version", "Skeptical 1.1.0")
                     InfoRow("Tweak library", state.catalogSnapshot?.let { snap -> "${snap.total} tweaks • ${state.liveCatalogLabel} • ${snap.duplicatesRemoved} duplicates removed" } ?: "Loading…")
                     InfoRow("Applied tweaks", state.appliedRecords.size.toString())
                     InfoRow("Privileges", if (state.isAdmin) "Administrator" else "Standard user")

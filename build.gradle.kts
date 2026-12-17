@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "com.skeptical"
-version = "1.0.0"
+version = "1.1.0"
 
 dependencies {
     implementation(compose.desktop.currentOs)
@@ -56,7 +56,7 @@ compose.desktop {
             targetFormats(TargetFormat.Exe, TargetFormat.Msi)
             includeAllModules = true
             packageName = "Skeptical"
-            packageVersion = "1.0.0"
+            packageVersion = "1.1.0"
             description = "Skeptical - Windows PC optimization and tweaking suite"
             vendor = "Skeptical"
             copyright = "Copyright (c) 2026 Skeptical"

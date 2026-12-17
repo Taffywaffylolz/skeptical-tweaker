@@ -1452,7 +1452,7 @@ class AppState(val container: AppContainer) {
                     sb.appendLine("Skeptical activity and log export")
                     sb.appendLine("Generated: ${Format.isoNow()}")
                     sb.appendLine("Account: ${user?.email ?: "not signed in"}")
-                    sb.appendLine("App version: 1.0.0")
+                    sb.appendLine("App version: 1.1.0")
                     sb.appendLine()
                     sb.appendLine("== Activity (${activity.size} recent entries) ==")
                     activity.forEach { a ->

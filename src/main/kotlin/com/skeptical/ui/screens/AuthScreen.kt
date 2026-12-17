@@ -133,7 +133,7 @@ fun AuthScreen(state: AppState) {
                     )
                     Spacer(Modifier.width(8.dp))
                     Box(Modifier.clip(PillShape).background(accent.copy(alpha = 0.15f)).border(1.dp, accent.copy(alpha = 0.35f), PillShape).padding(horizontal = 8.dp, vertical = 3.dp)) {
-                        Text("1.0.0", color = accent, fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold)
+                        Text("1.1.0", color = accent, fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
                 Spacer(Modifier.weight(0.8f))
