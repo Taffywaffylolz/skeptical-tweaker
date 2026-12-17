@@ -23,7 +23,7 @@ import kotlinx.serialization.builtins.ListSerializer
  */
 object RegistryTweaksGenerated {
     @Serializable
-    private data class Dto(
+    data class Dto(
         val id: String,
         val name: String,
         val description: String,
@@ -51,8 +51,11 @@ object RegistryTweaksGenerated {
             AppLogger.warn("Could not load generated policy catalog: ${t.message}")
             return emptyList()
         }
-        return dtos.mapNotNull { build(it) }
+        return fromDtos(dtos)
     }
+
+    /** Builds tweaks from server-supplied policy entries with the same validation as bundled ones. */
+    fun fromDtos(dtos: List<Dto>): List<Tweak> = dtos.mapNotNull { build(it) }
 
     private fun build(d: Dto): Tweak? {
         val category = TweakCategory.entries.firstOrNull { it.name == d.category } ?: TweakCategory.WINDOWS_PERFORMANCE

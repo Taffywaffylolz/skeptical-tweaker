@@ -55,6 +55,9 @@ import com.skeptical.services.LiveSample
 import com.skeptical.services.RemovalService
 import com.skeptical.services.RemovalTarget
 import com.skeptical.tweaks.CatalogSnapshot
+import com.skeptical.tweaks.RemoteCatalog
+import com.skeptical.tweaks.RemoteCatalogClient
+import com.skeptical.tweaks.RemoteCatalogDto
 import com.skeptical.util.AppLogger
 import com.skeptical.util.AppPaths
 import com.skeptical.util.Format
@@ -189,6 +192,12 @@ class AppState(val container: AppContainer) {
     var catalogSnapshot by mutableStateOf<CatalogSnapshot?>(null); private set
     var catalogLoading by mutableStateOf(false); private set
     var catalogError by mutableStateOf<String?>(null); private set
+    var remoteCatalog by mutableStateOf<RemoteCatalogDto?>(null); private set
+    var catalogSyncBusy by mutableStateOf(false); private set
+    var catalogSyncMessage by mutableStateOf<String?>(null); private set
+    private var lastCatalogSyncAt = 0L
+    val liveCatalogLabel: String
+        get() = remoteCatalog?.let { "Live catalog v${it.version}" } ?: "Built-in library"
     var dashboard by mutableStateOf<LiveSample?>(null); private set
     var dashboardUpdatedAt by mutableStateOf(0L); private set
     val isAdmin: Boolean = container.isAdmin
@@ -318,6 +327,7 @@ class AppState(val container: AppContainer) {
                 }
             }
             catalogSnapshot = snap
+            remoteCatalog = RemoteCatalog.current
             forceDeletedIds = emptySet()
         } catch (t: Throwable) {
             AppLogger.error("Catalog load failed", t)
@@ -330,6 +340,61 @@ class AppState(val container: AppContainer) {
     fun reloadCatalog() {
         if (catalogLoading) return
         scope.launch { loadCatalog(force = true) }
+    }
+
+    /** Manual "Check now" from Settings: always contacts the catalog API. */
+    fun syncCatalogNow() {
+        scope.launch { syncCatalog(manual = true) }
+    }
+
+    private suspend fun syncCatalog(manual: Boolean) {
+        if (catalogSyncBusy) return
+        if (!manual && !settings.checkUpdates) return
+        val now = System.currentTimeMillis()
+        if (!manual && lastCatalogSyncAt > 0 && now - lastCatalogSyncAt < 10 * 60_000L) return
+        lastCatalogSyncAt = now
+        catalogSyncBusy = true
+        try {
+            when (val result = container.refreshCatalogFromApi()) {
+                is RemoteCatalogClient.FetchResult.Updated -> {
+                    remoteCatalog = result.catalog
+                    val before = catalogSnapshot?.total
+                    while (catalogLoading) delay(100)
+                    loadCatalog(force = true)
+                    val after = catalogSnapshot?.total
+                    val delta = if (before != null && after != null) after - before else 0
+                    val sign = if (delta > 0) "+" else ""
+                    val msg = "Live catalog v${result.catalog.version} loaded" + (if (before != null && after != null) " ($sign$delta tweaks)" else "")
+                    catalogSyncMessage = msg
+                    if (manual) {
+                        val detail = "${result.catalog.policyCount} policy entries and ${result.catalog.logCount} event-log entries from the API."
+                        toast(msg, detail, ToastKind.SUCCESS)
+                    }
+                }
+                is RemoteCatalogClient.FetchResult.UpToDate -> {
+                    remoteCatalog = result.catalog
+                    catalogSyncMessage = result.catalog?.let { "Up to date with live catalog v${it.version}" } ?: "Up to date"
+                    if (manual) toast("Tweak library is up to date", result.catalog?.let { "Live catalog v${it.version}." } ?: "You already have the latest catalog.", ToastKind.INFO)
+                }
+                RemoteCatalogClient.FetchResult.NoCatalog -> {
+                    catalogSyncMessage = "The API has no published catalog yet. Using the built-in library."
+                    if (manual) toast("No live catalog yet", "The built-in tweak library is in use.", ToastKind.INFO)
+                }
+                is RemoteCatalogClient.FetchResult.Failed -> {
+                    catalogSyncMessage = "Catalog check failed: ${result.message}"
+                    AppLogger.warn("Catalog sync failed: ${result.message}")
+                    if (manual) toast("Could not update tweak library", result.message, ToastKind.WARNING)
+                }
+            }
+        } catch (ce: CancellationException) {
+            throw ce
+        } catch (t: Throwable) {
+            catalogSyncMessage = "Catalog check failed: ${t.message ?: t.javaClass.simpleName}"
+            AppLogger.warn("Catalog sync error", t)
+            if (manual) toast("Could not update tweak library", t.message ?: t.javaClass.simpleName, ToastKind.ERROR)
+        } finally {
+            catalogSyncBusy = false
+        }
     }
 
     // ================================================================ force delete
@@ -458,6 +523,8 @@ class AppState(val container: AppContainer) {
         resetCode = null
         booting = false
         container.monitor.invalidatePowerPlan()
+        // Background live-catalog check; never blocks sign-in or fails when offline.
+        scope.launch { syncCatalog(manual = false) }
     }
 
     fun login(email: String, password: String) {

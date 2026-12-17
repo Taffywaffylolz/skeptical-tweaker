@@ -18,7 +18,13 @@ const DATABASE_URL = process.env.DATABASE_URL;
 const SESSION_DAYS = 30;
 const SCRYPT_KEYLEN = 64;
 const MAX_BODY_BYTES = 32 * 1024;
+const MAX_CATALOG_BYTES = 16 * 1024 * 1024;
+const CATALOG_SCHEMA = 1;
+const CATALOG_MAX_ENTRIES = 20000;
 const EMAIL_RE = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/;
+// SHA-256 of the catalog publish key. Only the hash is stored here; the key itself is kept
+// outside the repository and is required for POST /api/catalog/publish.
+const PUBLISH_KEY_SHA256 = 'd6fc7aef69ff777e1530f8fc33db6c742484a2257c25b12339fe25bc4a00e74c';
 
 if (!DATABASE_URL) {
   console.error('DATABASE_URL is not set. Create a PostgreSQL database and connect it to this service.');
@@ -113,13 +119,13 @@ function json(res, status, body) {
   res.end(payload);
 }
 
-function readJson(req) {
+function readJson(req, maxBytes = MAX_BODY_BYTES) {
   return new Promise((resolve, reject) => {
     let size = 0;
     const chunks = [];
     req.on('data', (chunk) => {
       size += chunk.length;
-      if (size > MAX_BODY_BYTES) {
+      if (size > maxBytes) {
         reject(Object.assign(new Error('Request body is too large.'), { status: 413 }));
         req.destroy();
         return;
@@ -309,6 +315,195 @@ async function handleResetRequest(req, res) {
   errorResult(res, 501, 'RESET_UNAVAILABLE', 'Password reset by code is not available for cloud accounts yet.');
 }
 
+// ----------------------------------------------------------------- live catalog
+
+const CATALOG_CATEGORIES = new Set([
+  'WINDOWS_PERFORMANCE', 'GAMING_PERFORMANCE', 'WINDOWS_10', 'WINDOWS_11', 'CPU', 'GPU', 'NVIDIA', 'AMD',
+  'INTEL', 'RAM', 'STORAGE', 'SSD', 'HDD', 'NETWORK', 'DNS', 'TCP_IP', 'PRIVACY', 'TELEMETRY', 'SERVICES',
+  'STARTUP', 'BACKGROUND_APPS', 'POWER', 'INPUT_LATENCY', 'MOUSE', 'KEYBOARD', 'AUDIO', 'DISPLAY',
+  'FILE_EXPLORER', 'WINDOWS_INTERFACE', 'SECURITY', 'APPLICATION', 'BROWSER', 'MAINTENANCE',
+]);
+const PROTECTED_POLICY_RE = /(windows defender|windows firewall|applocker|smartscreen|bitlocker|credential guard|device guard|exploit guard|windows update|waasmedic|update orchestrator|winrm|remote desktop|remote assistance)/i;
+const PROTECTED_LOGS = new Set(['system', 'application', 'security', 'setup', 'windows powershell', 'hardwareevents', 'forwardedevents', 'key management service']);
+const POLICY_ID_RE = /^[a-z0-9][a-z0-9_.-]*$/;
+
+function isPlainObject(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function validatePolicyEntry(p, index) {
+  const where = `policies[${index}]`;
+  if (!isPlainObject(p)) return `${where} must be an object.`;
+  if (typeof p.id !== 'string' || p.id.length > 160 || !POLICY_ID_RE.test(p.id)) return `${where}.id is invalid.`;
+  for (const field of ['name', 'description', 'explanation', 'key', 'valueName', 'on']) {
+    if (typeof p[field] !== 'string' || !p[field].trim()) return `${where}.${field} must be a non-empty string.`;
+  }
+  if (p.name.length > 300) return `${where}.name is too long.`;
+  if (p.description.length > 1000) return `${where}.description is too long.`;
+  if (p.explanation.length < 40 || p.explanation.length > 4000) return `${where}.explanation must be 40 to 4000 characters.`;
+  if (p.key.length > 1024 || p.key.includes('\u0000')) return `${where}.key is invalid.`;
+  if (p.valueName.length > 500) return `${where}.valueName is too long.`;
+  if (!CATALOG_CATEGORIES.has(p.category)) return `${where}.category is not a known category.`;
+  const hive = String(p.hive || '').toUpperCase();
+  if (!['HKCU', 'HKLM', 'HKCR', 'HKU', 'HKCC'].includes(hive)) return `${where}.hive is invalid.`;
+  const type = String(p.type || '').toUpperCase();
+  if (!['DWORD', 'QWORD', 'SZ', 'EXPAND_SZ'].includes(type)) return `${where}.type is invalid.`;
+  const checkValue = (value, label) => {
+    if (typeof value !== 'string') return `${where}.${label} must be a string.`;
+    if (type === 'DWORD' || type === 'QWORD') {
+      if (!/^\d+$/.test(value)) return `${where}.${label} must be a non-negative integer string.`;
+      const n = Number(value);
+      if (!Number.isSafeInteger(n)) return `${where}.${label} is too large.`;
+      if (type === 'DWORD' && n > 4294967295) return `${where}.${label} is outside the DWORD range.`;
+    } else if (value.length > 32767) return `${where}.${label} is too long.`;
+    return null;
+  };
+  const onError = checkValue(p.on, 'on');
+  if (onError) return onError;
+  if (p.off !== undefined && p.off !== null) {
+    const offError = checkValue(p.off, 'off');
+    if (offError) return offError;
+    if (p.off === p.on) return `${where}.off must differ from on.`;
+  }
+  if (p.risk !== undefined && p.risk !== null && !['SAFE', 'LOW', 'MEDIUM', 'HIGH', 'EXPERIMENTAL'].includes(String(p.risk).toUpperCase())) return `${where}.risk is invalid.`;
+  if (p.admin !== undefined && typeof p.admin !== 'boolean') return `${where}.admin must be a boolean.`;
+  if (p.windows !== undefined && (typeof p.windows !== 'string' || p.windows.length > 100)) return `${where}.windows is invalid.`;
+  if (p.tags !== undefined) {
+    if (!Array.isArray(p.tags) || p.tags.length > 50 || p.tags.some((t) => typeof t !== 'string' || t.length > 100)) return `${where}.tags is invalid.`;
+  }
+  if (PROTECTED_POLICY_RE.test(`${p.name} ${p.key} ${p.valueName}`)) return `${where} targets a protected security or update setting.`;
+  return null;
+}
+
+function validateLogEntry(l, index) {
+  const where = `logs[${index}]`;
+  if (!isPlainObject(l)) return `${where} must be an object.`;
+  if (typeof l.logName !== 'string' || !l.logName.trim() || l.logName.length > 512) return `${where}.logName is invalid.`;
+  if (/[\u0000-\u001f]/.test(l.logName)) return `${where}.logName contains control characters.`;
+  const lower = l.logName.toLowerCase();
+  if (PROTECTED_LOGS.has(lower) || lower.includes('defender') || lower.includes('security') || lower.includes('applocker')) return `${where}.logName is a protected event log.`;
+  if (l.logType !== undefined && (typeof l.logType !== 'string' || l.logType.length > 64)) return `${where}.logType is invalid.`;
+  if (l.maxSizeBytes !== undefined && (!Number.isInteger(l.maxSizeBytes) || l.maxSizeBytes < 0 || l.maxSizeBytes > 1099511627776)) return `${where}.maxSizeBytes is invalid.`;
+  if (l.isEnabled !== undefined && typeof l.isEnabled !== 'boolean') return `${where}.isEnabled must be a boolean.`;
+  return null;
+}
+
+function validateCatalogPayload(body) {
+  if (!isPlainObject(body)) return 'Catalog body must be a JSON object.';
+  if (body.schema !== undefined && body.schema !== CATALOG_SCHEMA) return 'Unsupported catalog schema.';
+  const policies = body.policies === undefined ? [] : body.policies;
+  const logs = body.logs === undefined ? [] : body.logs;
+  if (!Array.isArray(policies) || !Array.isArray(logs)) return 'policies and logs must be arrays.';
+  if (policies.length > CATALOG_MAX_ENTRIES || logs.length > CATALOG_MAX_ENTRIES) return 'Too many catalog entries.';
+  if (policies.length === 0 && logs.length === 0) return 'The catalog has no policies or logs.';
+  const policyIds = new Set();
+  for (let i = 0; i < policies.length; i++) {
+    const err = validatePolicyEntry(policies[i], i);
+    if (err) return err;
+    if (policyIds.has(policies[i].id)) return `Duplicate policy id: ${policies[i].id}`;
+    policyIds.add(policies[i].id);
+  }
+  const logNames = new Set();
+  for (let i = 0; i < logs.length; i++) {
+    const err = validateLogEntry(logs[i], i);
+    if (err) return err;
+    const key = logs[i].logName.toLowerCase();
+    if (logNames.has(key)) return `Duplicate log name: ${logs[i].logName}`;
+    logNames.add(key);
+  }
+  return null;
+}
+
+function publishKeyMatches(provided) {
+  if (typeof provided !== 'string' || provided.length < 16 || provided.length > 256) return false;
+  const actual = crypto.createHash('sha256').update(provided).digest();
+  const expected = Buffer.from(PUBLISH_KEY_SHA256, 'hex');
+  return actual.length === expected.length && crypto.timingSafeEqual(actual, expected);
+}
+
+async function handleCatalogGet(req, res) {
+  const result = await pool.query(
+    'SELECT version, checksum, payload, policy_count, log_count, note, created_at FROM catalog_releases ORDER BY version DESC LIMIT 1',
+  );
+  if (result.rowCount === 0) return errorResult(res, 404, 'NO_CATALOG', 'No catalog has been published yet.');
+  const row = result.rows[0];
+  const etag = `"${row.checksum}"`;
+  const inm = String(req.headers['if-none-match'] || '');
+  const matched = inm.split(',').map((part) => part.trim()).some((part) => part === etag || part === `W/${etag}` || part === '*');
+  if (matched) {
+    res.writeHead(304, { ETag: etag, 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' });
+    res.end();
+    return;
+  }
+  const stored = JSON.parse(row.payload);
+  const body = {
+    schema: CATALOG_SCHEMA,
+    version: Number(row.version),
+    checksum: row.checksum,
+    publishedAt: row.created_at instanceof Date ? row.created_at.toISOString() : String(row.created_at),
+    policyCount: row.policy_count,
+    logCount: row.log_count,
+    note: row.note || '',
+    policies: stored.policies || [],
+    logs: stored.logs || [],
+  };
+  const payload = JSON.stringify(body);
+  res.writeHead(200, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Content-Length': Buffer.byteLength(payload),
+    'Cache-Control': 'no-cache',
+    ETag: etag,
+    'X-Content-Type-Options': 'nosniff',
+  });
+  res.end(payload);
+}
+
+async function handleCatalogPublish(req, res) {
+  if (!rateLimit(req, 20, 10 * 60 * 1000)) return errorResult(res, 429, 'RATE_LIMITED', 'Too many publish attempts. Wait a few minutes and try again.');
+  const headerKey = req.headers['x-api-key'];
+  const bearer = /^Bearer\s+(.+)$/i.exec(String(req.headers.authorization || ''));
+  const provided = (typeof headerKey === 'string' && headerKey.trim()) || (bearer ? bearer[1].trim() : '');
+  if (!publishKeyMatches(provided)) return errorResult(res, 401, 'UNAUTHORIZED', 'A valid publish key is required.');
+
+  const body = await readJson(req, MAX_CATALOG_BYTES);
+  const problem = validateCatalogPayload(body);
+  if (problem) return errorResult(res, 400, 'INVALID_CATALOG', problem);
+  const policies = body.policies === undefined ? [] : body.policies;
+  const logs = body.logs === undefined ? [] : body.logs;
+  const note = typeof body.note === 'string' ? body.note.trim().slice(0, 300) : '';
+  const payload = JSON.stringify({ schema: CATALOG_SCHEMA, policies, logs });
+  const checksum = sha256(payload);
+
+  const latest = await pool.query('SELECT version, checksum, created_at FROM catalog_releases ORDER BY version DESC LIMIT 1');
+  if (latest.rowCount > 0 && latest.rows[0].checksum === checksum) {
+    return json(res, 200, {
+      ok: true,
+      unchanged: true,
+      version: Number(latest.rows[0].version),
+      checksum,
+      policyCount: policies.length,
+      logCount: logs.length,
+      publishedAt: latest.rows[0].created_at instanceof Date ? latest.rows[0].created_at.toISOString() : String(latest.rows[0].created_at),
+      note,
+    });
+  }
+  const inserted = await pool.query(
+    'INSERT INTO catalog_releases(checksum, payload, policy_count, log_count, note) VALUES($1, $2, $3, $4, $5) RETURNING version, created_at',
+    [checksum, payload, policies.length, logs.length, note],
+  );
+  const row = inserted.rows[0];
+  json(res, 201, {
+    ok: true,
+    unchanged: false,
+    version: Number(row.version),
+    checksum,
+    policyCount: policies.length,
+    logCount: logs.length,
+    publishedAt: row.created_at instanceof Date ? row.created_at.toISOString() : String(row.created_at),
+    note,
+  });
+}
+
 // ----------------------------------------------------------------- server
 
 const routes = {
@@ -319,6 +514,8 @@ const routes = {
   'PATCH /api/auth/profile': handleProfile,
   'POST /api/auth/change-password': handleChangePassword,
   'POST /api/auth/reset/request': handleResetRequest,
+  'GET /api/catalog': handleCatalogGet,
+  'POST /api/catalog/publish': handleCatalogPublish,
 };
 
 const server = http.createServer(async (req, res) => {
@@ -326,7 +523,7 @@ const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
     const path = url.pathname.replace(/\/+$/, '') || '/';
     if (req.method === 'GET' && (path === '/' || path === '/health')) {
-      return json(res, 200, { name: 'Skeptical Auth API', status: 'ok', health: true });
+      return json(res, 200, { name: 'Skeptical API', status: 'ok', health: true, catalog: true });
     }
     const route = routes[`${req.method} ${path}`];
     if (!route) return errorResult(res, 404, 'NOT_FOUND', 'Endpoint not found.');
@@ -362,6 +559,15 @@ async function initDatabase() {
       expires_at TIMESTAMPTZ NOT NULL
     );
     CREATE INDEX IF NOT EXISTS sessions_user_idx ON sessions(user_id);
+    CREATE TABLE IF NOT EXISTS catalog_releases (
+      version BIGSERIAL PRIMARY KEY,
+      checksum TEXT NOT NULL,
+      payload TEXT NOT NULL,
+      policy_count INTEGER NOT NULL,
+      log_count INTEGER NOT NULL,
+      note TEXT NOT NULL DEFAULT '',
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    );
   `);
 }
 

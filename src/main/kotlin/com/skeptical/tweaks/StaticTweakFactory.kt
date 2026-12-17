@@ -220,9 +220,9 @@ object StaticTweakFactory {
         return l in protectedLogs || l.contains("defender") || l.contains("security") || l.contains("applocker")
     }
 
-    fun logTweaks(): List<Tweak> {
+    fun logTweaks(logs: List<StaticResources.LogDto> = StaticResources.logs): List<Tweak> {
         val out = ArrayList<Tweak>()
-        for (log in StaticResources.logs) {
+        for (log in logs) {
             if (isProtectedLog(log.logName)) continue
             val catId = safeId(log.logName)
             val label = log.logName.removePrefix("Microsoft-Windows-")

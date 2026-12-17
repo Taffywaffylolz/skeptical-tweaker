@@ -26,20 +26,32 @@ data class CatalogSnapshot(
 
 /** Merges curated catalogs with live host discovery into one unique, ordered tweak collection. */
 object CatalogAssembler {
+    private fun targetKey(t: Tweak): String =
+        com.skeptical.models.TweakRules.resourceKey(t.spec) + "|" + com.skeptical.models.TweakRules.targetSignature(t.spec)
+
     fun build(
         discovery: HostDiscovery,
         firewallRules: List<FirewallRuleInfo> = resolveFirewallRules(discovery),
         includeDynamic: Boolean = true,
+        remote: RemoteCatalogDto? = null,
     ): CatalogSnapshot {
         val all = ArrayList<Tweak>(6000)
         all += RegistryTweaks.all
         // Official policy settings from vendor templates. Skip any policy that writes the same
         // target as a hand-written tweak so the catalog never carries two copies of one setting.
-        val existingTargets = all.asSequence()
-            .map { com.skeptical.models.TweakRules.resourceKey(it.spec) + "|" + com.skeptical.models.TweakRules.targetSignature(it.spec) }
-            .toHashSet()
+        val existingTargets = all.asSequence().map { targetKey(it) }.toHashSet()
+        // Live API entries add to, or replace, bundled policy tweaks. A remote entry replaces a
+        // bundled one with the same id or the same registry target.
+        val remotePolicies = RegistryTweaksGenerated.fromDtos(remote?.policies.orEmpty())
+        val remotePolicyIds = remotePolicies.map { it.id }.toHashSet()
+        val remotePolicyTargets = remotePolicies.map { targetKey(it) }.toHashSet()
         for (t in RegistryTweaksGenerated.all) {
-            val target = com.skeptical.models.TweakRules.resourceKey(t.spec) + "|" + com.skeptical.models.TweakRules.targetSignature(t.spec)
+            val target = targetKey(t)
+            if (t.id in remotePolicyIds || target in remotePolicyTargets) continue
+            if (existingTargets.add(target)) all += t
+        }
+        for (t in remotePolicies) {
+            val target = targetKey(t)
             if (existingTargets.add(target)) all += t
         }
         all += StaticTweakFactory.serviceTweaks()
@@ -47,7 +59,10 @@ object CatalogAssembler {
         all += StaticTweakFactory.capabilityTweaks()
         all += StaticTweakFactory.appxTweaks()
         all += StaticTweakFactory.taskTweaks()
-        all += StaticTweakFactory.logTweaks()
+        val remoteLogs = remote?.logs.orEmpty()
+        val remoteLogNames = remoteLogs.map { it.logName.lowercase() }.toHashSet()
+        val logDtos = StaticResources.logs.filter { it.logName.lowercase() !in remoteLogNames } + remoteLogs
+        all += StaticTweakFactory.logTweaks(logDtos)
         all += PowerTweaks.tweaks()
         all += PowerTweaksExtra.tweaks()
         all += PowerTweaksExtra2.tweaks()
@@ -78,5 +93,5 @@ object CatalogAssembler {
         }
     }
 
-    fun buildFromLiveDiscovery(): CatalogSnapshot = build(SystemDiscovery.discoverAll())
+    fun buildFromLiveDiscovery(remote: RemoteCatalogDto? = null): CatalogSnapshot = build(SystemDiscovery.discoverAll(), remote = remote)
 }

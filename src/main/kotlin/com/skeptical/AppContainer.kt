@@ -17,6 +17,8 @@ import com.skeptical.services.SystemInfoService
 import com.skeptical.services.SystemMonitorService
 import com.skeptical.tweaks.CatalogAssembler
 import com.skeptical.tweaks.CatalogSnapshot
+import com.skeptical.tweaks.RemoteCatalog
+import com.skeptical.tweaks.RemoteCatalogClient
 import com.skeptical.util.AppLogger
 import com.skeptical.winapi.AdminUtils
 import kotlinx.coroutines.Dispatchers
@@ -28,6 +30,8 @@ class AppContainer {
     val authService: AuthService by lazy { AuthService(database) }
     /** Hosted login/register client; disabled (local auth) when no server URL is configured. */
     val cloudAuth: CloudAuthClient by lazy { CloudAuthClient.fromConfig() }
+    /** Hosted live tweak catalog client (same service as auth by default). */
+    val catalogApi: RemoteCatalogClient by lazy { RemoteCatalogClient.fromConfig() }
     val settingsRepo: SettingsRepository by lazy { SettingsRepository(database) }
     val stateRepo: TweakStateRepository by lazy { TweakStateRepository(database) }
     val backupRepo: BackupRepository by lazy { BackupRepository(database) }
@@ -61,15 +65,23 @@ class AppContainer {
     fun loadCatalog(force: Boolean = false): CatalogSnapshot {
         synchronized(catalogLock) {
             if (!force) catalogSnapshot?.let { return it }
-            val snapshot = CatalogAssembler.buildFromLiveDiscovery()
+            val remote = RemoteCatalog.ensureCacheLoaded()
+            val snapshot = CatalogAssembler.buildFromLiveDiscovery(remote)
             catalogById = snapshot.tweaks.associateBy { it.id }
             catalogSnapshot = snapshot
-            AppLogger.info("Catalog loaded: ${snapshot.total} tweaks (${snapshot.duplicatesRemoved} duplicates removed)")
+            val live = remote?.let { " + live catalog v${it.version}" }.orEmpty()
+            AppLogger.info("Catalog loaded: ${snapshot.total} tweaks (${snapshot.duplicatesRemoved} duplicates removed)$live")
             return snapshot
         }
     }
 
     suspend fun loadCatalogAsync(force: Boolean = false): CatalogSnapshot = withContext(Dispatchers.IO) {
         loadCatalog(force)
+    }
+
+    /** Downloads the live catalog if it changed. Never throws; network errors are returned. */
+    suspend fun refreshCatalogFromApi(): RemoteCatalogClient.FetchResult = withContext(Dispatchers.IO) {
+        RemoteCatalog.ensureCacheLoaded()
+        catalogApi.fetch()
     }
 }

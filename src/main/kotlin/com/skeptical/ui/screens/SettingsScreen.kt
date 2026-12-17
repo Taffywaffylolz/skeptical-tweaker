@@ -214,10 +214,23 @@ fun SettingsScreen(state: AppState) {
                 }
                 Spacer(Modifier.height(14.dp))
 
-                SettingsCard("Updates", "Saved preference for the update check.", Icons.Rounded.Refresh) {
-                    SettingToggleRow("Check for updates", "Store the preference to check for new Skeptical releases. This build does not contact an update server automatically.", settings.checkUpdates) {
+                SettingsCard("Updates", "Live tweak library from the Skeptical API.", Icons.Rounded.Refresh) {
+                    SettingToggleRow("Check for updates", "Fetch the latest tweak library automatically in the background. You do not need to download a new app build.", settings.checkUpdates) {
                         state.updateSettings(settings.copy(checkUpdates = it))
                     }
+                    Spacer(Modifier.height(4.dp))
+                    InfoRow("Library source", if (state.catalogSyncBusy) "Checking the catalog API…" else state.liveCatalogLabel)
+                    state.remoteCatalog?.let { live ->
+                        if (live.publishedAt.isNotBlank()) InfoRow("Published", live.publishedAt.take(19).replace('T', ' ') + " UTC")
+                    }
+                    state.catalogSyncMessage?.let { msg ->
+                        Spacer(Modifier.height(2.dp))
+                        Text(msg, color = SkColors.TextMuted, fontSize = 11.sp, lineHeight = 15.sp)
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    SkButton("Check for catalog updates", { state.syncCatalogNow() }, icon = Icons.Rounded.Refresh, style = SkButtonStyle.SECONDARY, compact = true, loading = state.catalogSyncBusy)
+                    Spacer(Modifier.height(6.dp))
+                    Text("The API can add or update official policy/registry tweaks and event-log channels; these merge with the built-in library. Other tweak types still ship with the app. If the API is offline, the last cached or built-in library is used.", color = SkColors.TextMuted, fontSize = 10.5.sp, lineHeight = 15.sp)
                 }
                 Spacer(Modifier.height(18.dp))
             }
@@ -254,7 +267,7 @@ fun SettingsScreen(state: AppState) {
 
                 SettingsCard("Application", "Version, library and local data.", Icons.Rounded.Settings) {
                     InfoRow("Version", "Skeptical 1.0.0")
-                    InfoRow("Tweak library", state.catalogSnapshot?.let { "${it.total} tweaks (${it.duplicatesRemoved} duplicates removed)" } ?: "Loading…")
+                    InfoRow("Tweak library", state.catalogSnapshot?.let { snap -> "${snap.total} tweaks • ${state.liveCatalogLabel} • ${snap.duplicatesRemoved} duplicates removed" } ?: "Loading…")
                     InfoRow("Applied tweaks", state.appliedRecords.size.toString())
                     InfoRow("Privileges", if (state.isAdmin) "Administrator" else "Standard user")
                     InfoRow("Data folder", AppPaths.baseDir.toString())
