@@ -41,13 +41,13 @@ object CatalogAssembler {
         all += StaticTweakFactory.logTweaks()
         all += PowerTweaks.tweaks()
         all += PowerTweaksExtra.tweaks()
-        // Live power-plan options are added only for settings that no hand-written tweak already covers.
-        val coveredPower = all.asSequence().map { com.skeptical.models.TweakRules.resourceKey(it.spec) }.toHashSet()
-        all += LivePowerTweaks.tweaks().filter { com.skeptical.models.TweakRules.resourceKey(it.spec) !in coveredPower }
         all += TcpTweaks.tweaks()
         all += GameTweaks.tweaks()
         all += SystemTweaks.tweaks()
         if (includeDynamic) {
+            // Live power-plan options are read from the running PC and added only when no hand-written tweak covers them.
+            val coveredPower = all.asSequence().map { com.skeptical.models.TweakRules.resourceKey(it.spec) }.toHashSet()
+            all += LivePowerTweaks.tweaks().filter { com.skeptical.models.TweakRules.resourceKey(it.spec) !in coveredPower }
             all += DynamicTweakFactory.tweaks(discovery, firewallRules)
         }
         val unique = LinkedHashMap<String, Tweak>(all.size)

@@ -28,12 +28,40 @@ object StaticResources {
     @Serializable
     data class AppxDto(val packageName: String, val packageFullName: String = "", val allUsers: Boolean = false)
 
-    val services: List<ServiceDto> by lazy { load("catalog/services.json", kotlinx.serialization.builtins.ListSerializer(ServiceDto.serializer())) }
-    val tasks: List<TaskDto> by lazy { load("catalog/tasks.json", kotlinx.serialization.builtins.ListSerializer(TaskDto.serializer())) }
-    val logs: List<LogDto> by lazy { load("catalog/logs.json", kotlinx.serialization.builtins.ListSerializer(LogDto.serializer())) }
-    val features: List<FeatureDto> by lazy { load("catalog/features.json", kotlinx.serialization.builtins.ListSerializer(FeatureDto.serializer())) }
+    val services: List<ServiceDto> by lazy {
+        merge(
+            load("catalog/services.json", kotlinx.serialization.builtins.ListSerializer(ServiceDto.serializer())),
+            UniversalCatalog.services,
+        ) { it.name.lowercase() }
+    }
+    val tasks: List<TaskDto> by lazy {
+        merge(
+            load("catalog/tasks.json", kotlinx.serialization.builtins.ListSerializer(TaskDto.serializer())),
+            UniversalCatalog.tasks,
+        ) { (it.taskPath + it.taskName).lowercase() }
+    }
+    val logs: List<LogDto> by lazy {
+        merge(
+            load("catalog/logs.json", kotlinx.serialization.builtins.ListSerializer(LogDto.serializer())),
+            UniversalCatalog.logs,
+        ) { it.logName.lowercase() }
+    }
+    val features: List<FeatureDto> by lazy {
+        merge(
+            load("catalog/features.json", kotlinx.serialization.builtins.ListSerializer(FeatureDto.serializer())),
+            UniversalCatalog.features,
+        ) { it.featureName.lowercase() }
+    }
     val capabilities: List<CapabilityDto> by lazy { load("catalog/capabilities.json", kotlinx.serialization.builtins.ListSerializer(CapabilityDto.serializer())) }
     val appx: List<AppxDto> by lazy { load("catalog/appx.json", kotlinx.serialization.builtins.ListSerializer(AppxDto.serializer())) }
+
+    private fun <T> merge(base: List<T>, extra: List<T>, key: (T) -> String): List<T> {
+        val seen = HashSet<String>()
+        val out = ArrayList<T>(base.size + extra.size)
+        for (item in base) if (seen.add(key(item))) out.add(item)
+        for (item in extra) if (seen.add(key(item))) out.add(item)
+        return out
+    }
 
     fun readText(path: String): String? {
         return try {

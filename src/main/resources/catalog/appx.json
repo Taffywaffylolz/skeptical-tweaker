@@ -10,28 +10,8 @@
   "allUsers": true
  },
  {
-  "packageName": "AppUp.IntelGraphicsExperience",
-  "packageFullName": "AppUp.IntelGraphicsExperience_1.100.5688.0_x64__8j3eq9eme6ctt",
-  "allUsers": true
- },
- {
-  "packageName": "AppUp.IntelOptaneMemoryandStorageManagement",
-  "packageFullName": "AppUp.IntelOptaneMemoryandStorageManagement_20.0.1024.0_x64__8j3eq9eme6ctt",
-  "allUsers": true
- },
- {
-  "packageName": "RealtekSemiconductorCorp.RealtekAudioControl",
-  "packageFullName": "RealtekSemiconductorCorp.RealtekAudioControl_1.1.137.0_x64__dt26b99r8h8gj",
-  "allUsers": true
- },
- {
   "packageName": "Microsoft.MicrosoftEdge.Stable",
   "packageFullName": "Microsoft.MicrosoftEdge.Stable_157.0.4341.46_neutral__8wekyb3d8bbwe",
-  "allUsers": true
- },
- {
-  "packageName": "AcerIncorporated.AcerPurifiedVoiceConsoleR",
-  "packageFullName": "AcerIncorporated.AcerPurifiedVoiceConsoleR_2.0.14.0_x64__48frkmn4z8aw4",
   "allUsers": true
  },
  {
@@ -57,26 +37,6 @@
  {
   "packageName": "Microsoft.WindowsSoundRecorder",
   "packageFullName": "Microsoft.WindowsSoundRecorder_10.2103.28.0_x64__8wekyb3d8bbwe",
-  "allUsers": true
- },
- {
-  "packageName": "1527c705-839a-4832-9118-54d4Bd6a0c89",
-  "packageFullName": "1527c705-839a-4832-9118-54d4Bd6a0c89_10.0.19041.4239_neutral_neutral_cw5n1h2txyewy",
-  "allUsers": true
- },
- {
-  "packageName": "c5e2524a-ea46-4f67-841f-6a9465d9d515",
-  "packageFullName": "c5e2524a-ea46-4f67-841f-6a9465d9d515_10.0.19041.4239_neutral_neutral_cw5n1h2txyewy",
-  "allUsers": true
- },
- {
-  "packageName": "E2A4F912-2574-4A75-9BB0-0D023378592B",
-  "packageFullName": "E2A4F912-2574-4A75-9BB0-0D023378592B_10.0.19041.4239_neutral_neutral_cw5n1h2txyewy",
-  "allUsers": true
- },
- {
-  "packageName": "F46D4000-FD22-4DB4-AC8E-4E1DDDE828FE",
-  "packageFullName": "F46D4000-FD22-4DB4-AC8E-4E1DDDE828FE_10.0.19041.4239_neutral_neutral_cw5n1h2txyewy",
   "allUsers": true
  },
  {
@@ -207,21 +167,6 @@
  {
   "packageName": "Microsoft.XboxGameCallableUI",
   "packageFullName": "Microsoft.XboxGameCallableUI_1000.19041.4239.0_neutral_neutral_cw5n1h2txyewy",
-  "allUsers": true
- },
- {
-  "packageName": "MicrosoftWindows.Client.CBS",
-  "packageFullName": "MicrosoftWindows.Client.CBS_1000.19062.1000.0_x64__cw5n1h2txyewy",
-  "allUsers": true
- },
- {
-  "packageName": "MicrosoftWindows.UndockedDevKit",
-  "packageFullName": "MicrosoftWindows.UndockedDevKit_10.0.19041.4239_neutral_neutral_cw5n1h2txyewy",
-  "allUsers": true
- },
- {
-  "packageName": "NcsiUwpApp",
-  "packageFullName": "NcsiUwpApp_1000.19041.4239.0_neutral_neutral_8wekyb3d8bbwe",
   "allUsers": true
  },
  {
@@ -396,16 +341,6 @@
  },
  {
   "packageName": "Microsoft.Copilot",
-  "packageFullName": "",
-  "allUsers": false
- },
- {
-  "packageName": "Clipchamp.Clipchamp",
-  "packageFullName": "",
-  "allUsers": false
- },
- {
-  "packageName": "MicrosoftTeams",
   "packageFullName": "",
   "allUsers": false
  },

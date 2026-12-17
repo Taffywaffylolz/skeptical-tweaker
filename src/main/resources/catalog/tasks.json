@@ -1,53 +1,5 @@
 [
  {
-  "taskPath": "\\",
-  "taskName": "BraveSoftwareUpdateTaskMachineCore{E7E5B340-6B20-4F4A-9768-4450AF66F315}"
- },
- {
-  "taskPath": "\\",
-  "taskName": "BraveSoftwareUpdateTaskMachineUA{BADB69EF-E656-48BD-A423-8B68151A3BA0}"
- },
- {
-  "taskPath": "\\",
-  "taskName": "CloudflareWARPServiceRecovery"
- },
- {
-  "taskPath": "\\",
-  "taskName": "MicrosoftEdgeUpdateTaskMachineCore1dd7148e60d9500"
- },
- {
-  "taskPath": "\\",
-  "taskName": "MicrosoftEdgeUpdateTaskMachineUA"
- },
- {
-  "taskPath": "\\",
-  "taskName": "npcapwatchdog"
- },
- {
-  "taskPath": "\\",
-  "taskName": "NvDriverUpdateCheckDaily_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}"
- },
- {
-  "taskPath": "\\",
-  "taskName": "NVIDIA App SelfUpdate_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}"
- },
- {
-  "taskPath": "\\",
-  "taskName": "OneDrive Reporting Task-S-1-5-21-660093416-487372159-2170515777-1001"
- },
- {
-  "taskPath": "\\",
-  "taskName": "OneDrive Standalone Update Task-S-1-5-21-660093416-487372159-2170515777-1001"
- },
- {
-  "taskPath": "\\",
-  "taskName": "OneDrive Startup Task-S-1-5-21-660093416-487372159-2170515777-1001"
- },
- {
-  "taskPath": "\\Microsoft\\VisualStudio\\Updates\\",
-  "taskName": "BackgroundDownload"
- },
- {
   "taskPath": "\\Microsoft\\Windows\\.NET Framework\\",
   "taskName": ".NET Framework NGEN v4.0.30319"
  },
@@ -894,13 +846,5 @@
  {
   "taskPath": "\\Microsoft\\Windows\\WwanSvc\\",
   "taskName": "OobeDiscovery"
- },
- {
-  "taskPath": "\\Microsoft\\XblGameSave\\",
-  "taskName": "XblGameSaveTask"
- },
- {
-  "taskPath": "\\Real\\",
-  "taskName": "Launch"
  }
 ]

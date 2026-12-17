@@ -6,21 +6,9 @@
   "isEnabled": true
  },
  {
-  "logName": "Visual Studio",
-  "logType": "",
-  "maxSizeBytes": 1052672,
-  "isEnabled": true
- },
- {
   "logName": "System",
   "logType": "",
   "maxSizeBytes": 20971520,
-  "isEnabled": true
- },
- {
-  "logName": "OneApp_IGCC",
-  "logType": "",
-  "maxSizeBytes": 1052672,
   "isEnabled": true
  },
  {
@@ -31,12 +19,6 @@
  },
  {
   "logName": "Internet Explorer",
-  "logType": "",
-  "maxSizeBytes": 1052672,
-  "isEnabled": true
- },
- {
-  "logName": "IntelAudioServiceLog",
   "logType": "",
   "maxSizeBytes": 1052672,
   "isEnabled": true
@@ -64,12 +46,6 @@
   "logType": 1,
   "maxSizeBytes": 1052672,
   "isEnabled": false
- },
- {
-  "logName": "SMSApi",
-  "logType": 1,
-  "maxSizeBytes": 1052672,
-  "isEnabled": true
  },
  {
   "logName": "Setup",
@@ -2253,60 +2229,6 @@
   "logName": "Microsoft-Client-License-ESU/Admin",
   "logType": "",
   "maxSizeBytes": 1052672,
-  "isEnabled": true
- },
- {
-  "logName": "Intel-iaLPSS2-UART2/Analytic",
-  "logType": 1,
-  "maxSizeBytes": 1052672,
-  "isEnabled": false
- },
- {
-  "logName": "Intel-iaLPSS2-SPI/Performance",
-  "logType": 1,
-  "maxSizeBytes": 1052672,
-  "isEnabled": false
- },
- {
-  "logName": "Intel-iaLPSS2-SPI/Debug",
-  "logType": 1,
-  "maxSizeBytes": 1052672,
-  "isEnabled": false
- },
- {
-  "logName": "Intel-iaLPSS2-I2C/Performance",
-  "logType": 1,
-  "maxSizeBytes": 1052672,
-  "isEnabled": false
- },
- {
-  "logName": "Intel-iaLPSS2-I2C/Debug",
-  "logType": 1,
-  "maxSizeBytes": 1052672,
-  "isEnabled": false
- },
- {
-  "logName": "Intel-iaLPSS2-GPIO2/Performance",
-  "logType": 1,
-  "maxSizeBytes": 1052672,
-  "isEnabled": false
- },
- {
-  "logName": "Intel-iaLPSS2-GPIO2/Debug",
-  "logType": 1,
-  "maxSizeBytes": 1052672,
-  "isEnabled": false
- },
- {
-  "logName": "Intel-GFX-Info/System",
-  "logType": "",
-  "maxSizeBytes": 20971520,
-  "isEnabled": true
- },
- {
-  "logName": "Intel-GFX-Info/Application",
-  "logType": "",
-  "maxSizeBytes": 20971520,
   "isEnabled": true
  },
  {

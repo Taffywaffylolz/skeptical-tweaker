@@ -41,7 +41,7 @@ object StaticTweakFactory {
                 category = TweakCategory.SERVICES,
                 explanation = "Changes the service startup type from its current value to Manual (demand start). " +
                     "The service stays installed and can still start when a program requests it. " +
-                    "On this PC its recorded default is ${svc.defaultStart}. Revert restores the startup type captured before applying.",
+                    "The standard Windows default is ${svc.defaultStart}. If the service is not installed on the target PC the tweak is shown as Unavailable. Revert restores the startup type captured before applying.",
                 benefits = listOf("Avoids starting the service automatically at boot", "Keeps the service available on demand"),
                 requirements = listOf("Administrator privileges", "Service: ${svc.name}"),
                 risk = if (safe) RiskLevel.LOW else RiskLevel.MEDIUM,
@@ -50,7 +50,7 @@ object StaticTweakFactory {
                 source = TweakSource.SERVICE,
                 impact = ImpactLevel.LOW,
                 recommended = safe,
-                defaultConfig = "${svc.defaultStart} (Windows default recorded for ${svc.name})",
+                defaultConfig = "${svc.defaultStart} (standard Windows default for ${svc.name})",
                 tags = listOf("service", "startup", svc.name.lowercase(), "manual"),
             )
 
@@ -72,7 +72,7 @@ object StaticTweakFactory {
                 source = TweakSource.SERVICE,
                 impact = ImpactLevel.LOW,
                 recommended = false,
-                defaultConfig = "${svc.defaultStart} (Windows default recorded for ${svc.name})",
+                defaultConfig = "${svc.defaultStart} (standard Windows default for ${svc.name})",
                 tags = listOf("service", "background", svc.name.lowercase(), "disable"),
             )
 
@@ -95,7 +95,7 @@ object StaticTweakFactory {
                     source = TweakSource.SERVICE,
                     impact = ImpactLevel.LOW,
                     recommended = false,
-                    defaultConfig = "${svc.defaultStart} (Windows default recorded for ${svc.name})",
+                    defaultConfig = "${svc.defaultStart} (standard Windows default for ${svc.name})",
                     tags = listOf("service", "startup", svc.name.lowercase(), "automatic", "restore"),
                 )
             }
@@ -118,7 +118,7 @@ object StaticTweakFactory {
                     source = TweakSource.SERVICE,
                     impact = ImpactLevel.LOW,
                     recommended = safe,
-                    defaultConfig = "${svc.defaultStart} (Windows default recorded for ${svc.name})",
+                    defaultConfig = "${svc.defaultStart} (standard Windows default for ${svc.name})",
                     tags = listOf("service", "startup", "delayed", svc.name.lowercase()),
                 )
             }
@@ -242,7 +242,7 @@ object StaticTweakFactory {
                 source = TweakSource.EVENT_LOG,
                 impact = ImpactLevel.NONE,
                 recommended = false,
-                defaultConfig = "Channel ${if (log.isEnabled) "enabled" else "disabled"} in the catalog snapshot; maximum size ${com.skeptical.util.Format.bytes(log.maxSizeBytes)}",
+                defaultConfig = "Channel ${if (log.isEnabled) "enabled" else "disabled"} in the catalog reference; typical maximum size ${com.skeptical.util.Format.bytes(log.maxSizeBytes)}",
                 tags = listOf("eventlog", "logging", "privacy", "diagnostics"),
             )
             if (log.isEnabled && log.maxSizeBytes > 512L * 1024L) {
@@ -253,7 +253,7 @@ object StaticTweakFactory {
                     name = "Limit log size: $label ($targetLabel)",
                     description = "Limit the ${log.logName} event log to $targetLabel.",
                     category = TweakCategory.MAINTENANCE,
-                    explanation = "Sets the maximum size of ${log.logName} to $targetLabel (it is ${com.skeptical.util.Format.bytes(log.maxSizeBytes)} by default). " +
+                    explanation = "Sets the maximum size of ${log.logName} to $targetLabel (the catalog reference value is ${com.skeptical.util.Format.bytes(log.maxSizeBytes)}; the tweak reads the real value on the target PC before changing it). " +
                         "Older records are overwritten sooner. This frees a small amount of disk space; on a modern SSD the benefit is negligible. " +
                         "It can remove older diagnostic records you might need for troubleshooting. Revert restores the previous maximum size captured before applying.",
                     benefits = listOf("Caps disk use for this log channel", "Keeps recent events while limiting historical growth", "Disk savings are small on most systems"),
@@ -264,7 +264,7 @@ object StaticTweakFactory {
                     source = TweakSource.EVENT_LOG,
                     impact = ImpactLevel.LOW,
                     recommended = false,
-                    defaultConfig = "Maximum size ${com.skeptical.util.Format.bytes(log.maxSizeBytes)}",
+                    defaultConfig = "Typical maximum size ${com.skeptical.util.Format.bytes(log.maxSizeBytes)}",
                     tags = listOf("eventlog", "storage", "log-size"),
                 )
             }
@@ -299,7 +299,7 @@ object StaticTweakFactory {
                 explanation = "Disables the Windows optional feature $name with DISM. " +
                     "It is unavailable when the feature is not enabled on this PC. Disabling an optional feature removes its components from the active installation and can free disk space; " +
                     "some features require a restart. Revert enables the feature again (a restart may be needed). " +
-                    "Current default state recorded on this PC: ${f.state}. ${if (blocked != null) blocked else ""}",
+                    "State in the Windows catalog reference: ${f.state}. If the feature is not present on the target PC the tweak is shown as Unavailable. ${if (blocked != null) blocked else ""}",
                 benefits = listOf("Removes an optional Windows component you do not use", "Can reduce the attack surface and disk footprint"),
                 requirements = listOf("Administrator privileges", "DISM feature: $name"),
                 risk = if (blocked != null) RiskLevel.HIGH else RiskLevel.MEDIUM,
@@ -308,7 +308,7 @@ object StaticTweakFactory {
                 source = TweakSource.FEATURE,
                 impact = ImpactLevel.LOW,
                 recommended = false,
-                defaultConfig = "Feature state recorded: ${f.state}",
+                defaultConfig = "Feature state in catalog reference: ${f.state}",
                 tags = listOf("feature", "dism", "optional", "windows-feature", if (isEnabled) "enabled" else "disabled"),
             )
         }
@@ -341,7 +341,7 @@ object StaticTweakFactory {
                 description = "Remove the optional Windows capability $base.",
                 category = TweakCategory.APPLICATION,
                 explanation = "Removes the optional Windows capability $name with DISM. " +
-                    "The tweak is available only when the capability is installed. Available on this PC according to the catalog snapshot: ${if (c.installed) "installed" else "not installed"}. " +
+                    "The tweak is available only when the capability is installed on the target PC; otherwise it is shown as Unavailable. Catalog reference state: ${if (c.installed) "installed" else "not installed"}. " +
                     "Revert adds the capability again from Windows Update or local payload; internet access may be needed. " +
                     "${if (blocked != null) blocked else ""}",
                 benefits = listOf("Removes an optional on-demand component", "Frees disk space for unused tools and features"),
@@ -352,7 +352,7 @@ object StaticTweakFactory {
                 source = TweakSource.CAPABILITY,
                 impact = ImpactLevel.LOW,
                 recommended = false,
-                defaultConfig = "Capability state in snapshot: ${c.state}",
+                defaultConfig = "Capability state in catalog reference: ${c.state}",
                 tags = listOf("capability", "dism", "optional", if (c.installed) "installed" else "not-installed"),
             )
         }
@@ -399,34 +399,38 @@ object StaticTweakFactory {
         return protectedAppxPrefixes.any { l.startsWith(it) || l == it }
     }
 
+    /** Standard inbox apps offered on every Windows 10/11 PC, whether or not this PC has them. */
+    private val standardBloatware: List<String> by lazy {
+        (removableAppx + UniversalCatalog.extraBloatware).distinctBy { it.lowercase() }.sorted()
+    }
+
     fun appxTweaks(): List<Tweak> {
         val out = ArrayList<Tweak>()
         val seen = HashSet<String>()
-        for (a in StaticResources.appx) {
-            val key = a.packageName.lowercase()
+        for (packageName in standardBloatware) {
+            val key = packageName.lowercase()
             if (!seen.add(key)) continue
-            if (key !in removableAppx) continue
-            if (isProtectedAppx(a.packageName)) continue
+            if (isProtectedAppx(packageName)) continue
             val blocked: String? = null
             out += Tweak(
-                id = "appx.remove.${safeId(a.packageName)}",
-                name = "Remove app: ${a.packageName.substringAfterLast('.')}",
-                description = "Remove the ${a.packageName} app package for the current user.",
+                id = "appx.remove.${safeId(packageName)}",
+                name = "Remove app: ${packageName.substringAfterLast('.')}",
+                description = "Remove the $packageName app package for the current user.",
                 category = TweakCategory.BACKGROUND_APPS,
-                explanation = "Removes ${a.packageName} for the signed-in user with Remove-AppxPackage. The app is not deleted from the system image; " +
+                explanation = "Removes $packageName for the signed-in user with Remove-AppxPackage. The app is not deleted from the system image; " +
                     "its files normally remain in WindowsApps, and Revert re-registers the package from the saved install location. " +
                     "You can also reinstall it from Microsoft Store. Removing a preinstalled app reduces clutter and may stop its background tasks. " +
                     "The speed effect depends on whether the app runs in the background, so no specific gain is promised. " +
                     "This tweak is unavailable when the package is not installed for the current user.",
                 benefits = listOf("Removes an unused preinstalled app for this user", "Can stop the app's background tasks and notifications", "Reversible from the saved package registration"),
-                requirements = listOf("App package: ${a.packageName}"),
+                requirements = listOf("App package: $packageName"),
                 risk = RiskLevel.MEDIUM,
                 requiresAdmin = false,
-                spec = AppxSpec(a.packageName, packageFamilyName = null, installed = a.allUsers, blockedReason = blocked),
+                spec = AppxSpec(packageName, packageFamilyName = null, installed = true, blockedReason = blocked),
                 source = TweakSource.APPX,
                 impact = ImpactLevel.LOW,
                 recommended = false,
-                defaultConfig = if (a.allUsers) "Installed for all users in the catalog snapshot" else "Preinstalled app on supported Windows editions",
+                defaultConfig = "Preinstalled on Windows 10/11 editions that include this app",
                 tags = listOf("appx", "bloatware", "store", "apps", "background"),
             )
         }

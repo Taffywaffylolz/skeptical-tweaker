@@ -91,27 +91,6 @@
   "onHost": true
  },
  {
-  "name": "brave",
-  "displayName": "Brave Update Service (brave)",
-  "defaultStart": "Auto",
-  "description": "",
-  "onHost": true
- },
- {
-  "name": "BraveElevationService",
-  "displayName": "Brave Elevation Service (BraveElevationService)",
-  "defaultStart": "Manual",
-  "description": "",
-  "onHost": true
- },
- {
-  "name": "bravem",
-  "displayName": "Brave Update Service (bravem)",
-  "defaultStart": "Manual",
-  "description": "",
-  "onHost": true
- },
- {
   "name": "BrokerInfrastructure",
   "displayName": "Background Tasks Infrastructure Service",
   "defaultStart": "Auto",
@@ -168,13 +147,6 @@
   "onHost": true
  },
  {
-  "name": "CloudflareWARP",
-  "displayName": "Cloudflare One Client",
-  "defaultStart": "Auto",
-  "description": "",
-  "onHost": true
- },
- {
   "name": "COMSysApp",
   "displayName": "COM+ System Application",
   "defaultStart": "Manual",
@@ -186,13 +158,6 @@
   "displayName": "CoreMessaging",
   "defaultStart": "Auto",
   "description": "Cannot be disabled. Manages communication between system components.",
-  "onHost": true
- },
- {
-  "name": "cplspcon",
-  "displayName": "Intel(R) Content Protection HDCP Service",
-  "defaultStart": "Auto",
-  "description": "",
   "onHost": true
  },
  {
@@ -252,13 +217,6 @@
   "onHost": true
  },
  {
-  "name": "diagnosticshub.standardcollector.service",
-  "displayName": "Microsoft (R) Diagnostics Hub Standard Collector Service",
-  "defaultStart": "Manual",
-  "description": "Collect real-time Event Tracing for Windows (ETW) events.",
-  "onHost": true
- },
- {
   "name": "diagsvc",
   "displayName": "Diagnostic Execution Service",
   "defaultStart": "Manual",
@@ -270,13 +228,6 @@
   "displayName": "Connected User Experiences and Telemetry",
   "defaultStart": "Auto",
   "description": "Feedback and Diagnostics.",
-  "onHost": true
- },
- {
-  "name": "DiscordSystemHelperPhoenix",
-  "displayName": "Discord System Helper Phoenix",
-  "defaultStart": "Manual",
-  "description": "",
   "onHost": true
  },
  {
@@ -336,13 +287,6 @@
   "onHost": true
  },
  {
-  "name": "dptftcs",
-  "displayName": "Intel(R) Dynamic Tuning Technology Telemetry Service",
-  "defaultStart": "Auto",
-  "description": "",
-  "onHost": true
- },
- {
   "name": "DsmSvc",
   "displayName": "Device Setup Manager",
   "defaultStart": "Manual",
@@ -371,13 +315,6 @@
   "onHost": true
  },
  {
-  "name": "EasyAntiCheat_EOS",
-  "displayName": "Easy Anti-Cheat (Epic Online Services)",
-  "defaultStart": "Manual",
-  "description": "",
-  "onHost": true
- },
- {
   "name": "edgeupdate",
   "displayName": "Microsoft Edge Update Service (edgeupdate)",
   "defaultStart": "Auto",
@@ -399,13 +336,6 @@
   "onHost": true
  },
  {
-  "name": "ELANFPService",
-  "displayName": "ELAN Service",
-  "defaultStart": "Auto",
-  "description": "",
-  "onHost": true
- },
- {
   "name": "embeddedmode",
   "displayName": "Embedded Mode",
   "defaultStart": "Manual",
@@ -417,20 +347,6 @@
   "displayName": "Enterprise App Management Service",
   "defaultStart": "Manual",
   "description": "Cannot be disabled. Enterprise Application management.",
-  "onHost": true
- },
- {
-  "name": "EpicGamesUpdater",
-  "displayName": "Epic Games Updater",
-  "defaultStart": "Manual",
-  "description": "",
-  "onHost": true
- },
- {
-  "name": "EpicOnlineServices",
-  "displayName": "Epic Online Services",
-  "defaultStart": "Manual",
-  "description": "",
   "onHost": true
  },
  {
@@ -546,13 +462,6 @@
   "onHost": true
  },
  {
-  "name": "igccservice",
-  "displayName": "Intel(R) Graphics Command Center Service",
-  "defaultStart": "Auto",
-  "description": "",
-  "onHost": true
- },
- {
   "name": "IKEEXT",
   "displayName": "IKE and AuthIP IPsec Keying Modules",
   "defaultStart": "Manual",
@@ -567,27 +476,6 @@
   "onHost": true
  },
  {
-  "name": "Intel(R) Platform License Manager Service",
-  "displayName": "Intel(R) Platform License Manager Service",
-  "defaultStart": "Auto",
-  "description": "",
-  "onHost": true
- },
- {
-  "name": "IntelAudioService",
-  "displayName": "Intel(R) Audio Service",
-  "defaultStart": "Auto",
-  "description": "",
-  "onHost": true
- },
- {
-  "name": "ipfsvc",
-  "displayName": "Intel(R) Innovation Platform Framework Service",
-  "defaultStart": "Auto",
-  "description": "",
-  "onHost": true
- },
- {
   "name": "iphlpsvc",
   "displayName": "IP Helper",
   "defaultStart": "Auto",
@@ -599,13 +487,6 @@
   "displayName": "IP Translation Configuration Service",
   "defaultStart": "Manual",
   "description": "IPv6 translation.",
-  "onHost": true
- },
- {
-  "name": "jhi_service",
-  "displayName": "Intel(R) Dynamic Application Loader Host Interface Service",
-  "defaultStart": "Auto",
-  "description": "",
   "onHost": true
  },
  {
@@ -826,20 +707,6 @@
   "onHost": true
  },
  {
-  "name": "NvContainerLocalSystem",
-  "displayName": "NVIDIA LocalSystem Container",
-  "defaultStart": "Auto",
-  "description": "",
-  "onHost": true
- },
- {
-  "name": "NVDisplay.ContainerLocalSystem",
-  "displayName": "NVIDIA Display Container LS",
-  "defaultStart": "Auto",
-  "description": "",
-  "onHost": true
- },
- {
   "name": "p2pimsvc",
   "displayName": "Peer Networking Identity Manager",
   "defaultStart": "Manual",
@@ -1012,20 +879,6 @@
   "displayName": "Remote Procedure Call (RPC)",
   "defaultStart": "Auto",
   "description": "Object activation for COM and DCOM. Cannot be disabled.",
-  "onHost": true
- },
- {
-  "name": "RstMwService",
-  "displayName": "Intel(R) Storage Middleware Service",
-  "defaultStart": "Auto",
-  "description": "",
-  "onHost": true
- },
- {
-  "name": "RtkAudioUniversalService",
-  "displayName": "Realtek Audio Universal Service",
-  "defaultStart": "Auto",
-  "description": "",
   "onHost": true
  },
  {
@@ -1222,13 +1075,6 @@
   "displayName": "State Repository Service",
   "defaultStart": "Manual",
   "description": "Reports Application State. Cannot be disabled.",
-  "onHost": true
- },
- {
-  "name": "Steam Client Service",
-  "displayName": "Steam Client Service",
-  "defaultStart": "Manual",
-  "description": "",
   "onHost": true
  },
  {
@@ -1463,24 +1309,10 @@
   "onHost": true
  },
  {
-  "name": "VSInstallerElevationService",
-  "displayName": "Visual Studio Installer Elevation Service",
-  "defaultStart": "Manual",
-  "description": "",
-  "onHost": true
- },
- {
   "name": "VSS",
   "displayName": "Volume Shadow Copy",
   "defaultStart": "Manual",
   "description": "Manages and implements Volume Shadow copies used for backup and other purposes.",
-  "onHost": true
- },
- {
-  "name": "VSStandardCollectorService150",
-  "displayName": "Visual Studio Standard Collector Service 150",
-  "defaultStart": "Manual",
-  "description": "",
   "onHost": true
  },
  {
@@ -1778,139 +1610,6 @@
   "onHost": true
  },
  {
-  "name": "AarSvc_112ac0",
-  "displayName": "Agent Activation Runtime_112ac0",
-  "defaultStart": "Manual",
-  "description": "",
-  "onHost": true
- },
- {
-  "name": "BcastDVRUserService_112ac0",
-  "displayName": "GameDVR and Broadcast User Service_112ac0",
-  "defaultStart": "Manual",
-  "description": "",
-  "onHost": true
- },
- {
-  "name": "BluetoothUserService_112ac0",
-  "displayName": "Bluetooth User Support Service_112ac0",
-  "defaultStart": "Manual",
-  "description": "",
-  "onHost": true
- },
- {
-  "name": "CaptureService_112ac0",
-  "displayName": "CaptureService_112ac0",
-  "defaultStart": "Manual",
-  "description": "",
-  "onHost": true
- },
- {
-  "name": "cbdhsvc_112ac0",
-  "displayName": "Clipboard User Service_112ac0",
-  "defaultStart": "Manual",
-  "description": "",
-  "onHost": true
- },
- {
-  "name": "CDPUserSvc_112ac0",
-  "displayName": "Connected Devices Platform User Service_112ac0",
-  "defaultStart": "Auto",
-  "description": "",
-  "onHost": true
- },
- {
-  "name": "ConsentUxUserSvc_112ac0",
-  "displayName": "ConsentUX_112ac0",
-  "defaultStart": "Manual",
-  "description": "",
-  "onHost": true
- },
- {
-  "name": "CredentialEnrollmentManagerUserSvc_112ac0",
-  "displayName": "CredentialEnrollmentManagerUserSvc_112ac0",
-  "defaultStart": "Manual",
-  "description": "",
-  "onHost": true
- },
- {
-  "name": "DeviceAssociationBrokerSvc_112ac0",
-  "displayName": "DeviceAssociationBroker_112ac0",
-  "defaultStart": "Manual",
-  "description": "",
-  "onHost": true
- },
- {
-  "name": "DevicePickerUserSvc_112ac0",
-  "displayName": "DevicePicker_112ac0",
-  "defaultStart": "Manual",
-  "description": "",
-  "onHost": true
- },
- {
-  "name": "DevicesFlowUserSvc_112ac0",
-  "displayName": "DevicesFlow_112ac0",
-  "defaultStart": "Manual",
-  "description": "",
-  "onHost": true
- },
- {
-  "name": "MessagingService_112ac0",
-  "displayName": "MessagingService_112ac0",
-  "defaultStart": "Manual",
-  "description": "",
-  "onHost": true
- },
- {
-  "name": "OneSyncSvc_112ac0",
-  "displayName": "Sync Host_112ac0",
-  "defaultStart": "Auto",
-  "description": "",
-  "onHost": true
- },
- {
-  "name": "PimIndexMaintenanceSvc_112ac0",
-  "displayName": "Contact Data_112ac0",
-  "defaultStart": "Manual",
-  "description": "",
-  "onHost": true
- },
- {
-  "name": "PrintWorkflowUserSvc_112ac0",
-  "displayName": "PrintWorkflow_112ac0",
-  "defaultStart": "Manual",
-  "description": "",
-  "onHost": true
- },
- {
-  "name": "UdkUserSvc_112ac0",
-  "displayName": "Udk User Service_112ac0",
-  "defaultStart": "Manual",
-  "description": "",
-  "onHost": true
- },
- {
-  "name": "UnistoreSvc_112ac0",
-  "displayName": "User Data Storage_112ac0",
-  "defaultStart": "Manual",
-  "description": "",
-  "onHost": true
- },
- {
-  "name": "UserDataSvc_112ac0",
-  "displayName": "User Data Access_112ac0",
-  "defaultStart": "Manual",
-  "description": "",
-  "onHost": true
- },
- {
-  "name": "WpnUserService_112ac0",
-  "displayName": "Windows Push Notifications User Service_112ac0",
-  "defaultStart": "Auto",
-  "description": "",
-  "onHost": true
- },
- {
   "name": "AppMgmt",
   "displayName": "Application Management",
   "defaultStart": "Manual",
@@ -2006,20 +1705,6 @@
   "displayName": "Offline Files",
   "defaultStart": "Manual",
   "description": "Perform offline maintenance on the offline files cache. Not Available in Win 10 home.",
-  "onHost": false
- },
- {
-  "name": "OneDrive Updater Service",
-  "displayName": "OneDrive Updater Service",
-  "defaultStart": "Manual",
-  "description": "",
-  "onHost": false
- },
- {
-  "name": "sysmon",
-  "displayName": "sysmon",
-  "defaultStart": "",
-  "description": "",
   "onHost": false
  },
  {
