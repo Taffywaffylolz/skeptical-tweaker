@@ -1,0 +1,2612 @@
+[
+ {
+  "logName": "Microsoft-Windows-Shell-Core/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-AppXDeploymentServer/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-TCPIP/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-TWinUI/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DxgKrnl/Performance",
+  "logType": "Performance",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-XAML/Default",
+  "logType": "Default",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Search-Core/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Dwm-Core/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WinINet/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-Power/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-MPS-SRV/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-UIAutomationCore/Perf",
+  "logType": "Perf",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Narrator/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WMPNSS-Service/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WLAN-AutoConfig/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-PerfTrack-IEFRAME/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-USB-USBPORT/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WebIO/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DXGI/Logging",
+  "logType": "Logging",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Win32k/Tracing",
+  "logType": "Tracing",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-glcnd/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-NDIS/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Storage-Storport/Operational",
+  "logType": "Operational",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-Pdc/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Win32k/Messages",
+  "logType": "Messages",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DUI/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-MPS-CLNT/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Direct3D12/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Dwm-Udwm/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-NWiFi/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-AppxPackaging/Performance",
+  "logType": "Performance",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-USB-USBHUB/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-XAML-Diagnostics/Default",
+  "logType": "Default",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Storage-Storport/Diagnose",
+  "logType": "Diagnose",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-TSF-msctf/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-MediaFoundation-PlayAPI/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-AppXDeploymentServer/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Speech-UserExperience/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-AppModel-State/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Dism-Api/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Dwm-API/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Wired-AutoConfig/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-glcnd/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Runtime-Networking/Tracing",
+  "logType": "Tracing",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-AppHost/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-IEFRAME/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DUSER/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DirectComposition/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-UserModePowerService/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Runtime-WebAPI/Tracing",
+  "logType": "Tracing",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-VolumeSnapshot-Driver/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-IndirectDisplays-ClassExtension-Events/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-SleepStudy/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DirectManipulation/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-AsynchronousCausality/Causality",
+  "logType": "Causality",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DeviceSync/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-AppXDeployment/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WinHttp/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Hyper-V-VID-Analytic",
+  "logType": "",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Runtime-Windows-Media/WinRTCaptureEngine",
+  "logType": "WinRTCaptureEngine",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WinNat/Trace",
+  "logType": "Trace",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-NCSI/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Energy-Estimation-Engine/Trace",
+  "logType": "Trace",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Diagnosis-ScriptedDiagnosticsProvider/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-FailoverClustering-Client/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DXGI/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Runtime-Web-Http/Tracing",
+  "logType": "Tracing",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Direct3D11/Logging",
+  "logType": "Logging",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Direct3DShaderCache/Default",
+  "logType": "Default",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-HomeGroup Control Panel Performance/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-SMBServer/Performance",
+  "logType": "Performance",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Shell-LockScreenContent/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-FileHistory-UI-Events/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-stobject/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-Boot/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DeviceAssociationService/Performance",
+  "logType": "Performance",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-EaseOfAccess/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-FileHistory-Catalog/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-File/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Hyper-V-VID-Admin",
+  "logType": "",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-SMBClient/Connectivity",
+  "logType": "Connectivity",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-Process/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-LUA-ConsentUI/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-NlaSvc/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WindowsColorSystem/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-Acpi/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Media-Streaming/DMR",
+  "logType": "DMR",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-PortableDeviceSyncProvider/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DSC/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WMPNSS-PublicAPI/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Application-Experience/Program-Compatibility-Assistant/Analytic",
+  "logType": "Program-Compatibility-Assistant/Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DeviceUx/Performance",
+  "logType": "Performance",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Diagnostics-Networking/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-IME-TIP/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-UserPnp/Performance",
+  "logType": "Performance",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-UIRibbon/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-EnhancedStorage-EhStorTcgDrv/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-Power/Thermal-Diagnostic",
+  "logType": "Thermal-Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Runtime-Networking-BackgroundTransfer/Tracing",
+  "logType": "Tracing",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-BackgroundTaskInfrastructure/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Direct3D11/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-LiveDump/Operational",
+  "logType": "Operational",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-UxTheme/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-ShareMedia-ControlPanel/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-mobsync/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Network-Connection-Broker",
+  "logType": "",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Diagnostics-PerfTrack/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-OOBE-Machine-DUI/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-AppModel-Runtime/Diagnostics",
+  "logType": "Diagnostics",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-LDAP-Client/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-SetupCl/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-IPSEC-SRV/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Win32k/Power",
+  "logType": "Power",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-Registry/Performance",
+  "logType": "Performance",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-CAPI2/Operational",
+  "logType": "Operational",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DXP/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-User Control Panel/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Storage-Storport/Health",
+  "logType": "Health",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-ReadyBoostDriver/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-LiveId/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Storage-ClassPnP/Diagnose",
+  "logType": "Diagnose",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Shell-ZipFolder/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-OLE/Clipboard-Performance",
+  "logType": "Clipboard-Performance",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-ThemeCPL/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Superfetch/PfApLog",
+  "logType": "PfApLog",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Help/Operational",
+  "logType": "Operational",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-EventTracing/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WMPDMCUI/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-InputSwitch/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-SMBServer/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-UAC-FileVirtualization/Operational",
+  "logType": "Operational",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-LiveDump/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-PowerCpl/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-HealthCenter/Performance",
+  "logType": "Performance",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DAL-Provider/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Diagnosis-PLA/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-StorPort/Operational",
+  "logType": "Operational",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WindowsUIImmersive/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DSC/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-SearchUI/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Network-Setup/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Schannel-Events/Perf",
+  "logType": "Perf",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Ntfs/Performance",
+  "logType": "Performance",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-ShellCommon-StartLayoutPopulation/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-User Control Panel Usage/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-ntshrui",
+  "logType": "",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Sdbus/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Storage-ATAPort/Diagnose",
+  "logType": "Diagnose",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-QoS-qWAVE/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-Network/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WABSyncProvider/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-Memory/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Ndu/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-IME-JPAPI/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-ParentalControls/Operational",
+  "logType": "Operational",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-MSFTEDIT/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Media-Streaming/DMC",
+  "logType": "DMC",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WebServices/Tracing",
+  "logType": "Tracing",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-HealthCenter/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Storage-Disk/Diagnose",
+  "logType": "Diagnose",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-PortableDeviceStatusProvider/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Crypto-NCrypt/Operational",
+  "logType": "Operational",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-MediaFoundation-MFReadWrite/SinkWriter",
+  "logType": "SinkWriter",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-NDIS-PacketCapture/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-PowerCfg/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-TWinAPI/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DxpTaskSyncProvider/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Runtime/CreateInstance",
+  "logType": "CreateInstance",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DeviceSetupManager/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-ThemeUI/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WSC-SRV/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Subsys-SMSS/Operational",
+  "logType": "Operational",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-QoS-Pacer/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DesktopActivityModerator/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Direct3D10/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-IME-CustomerFeedbackManager/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-Prefetch/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Winsrv/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-COM/RundownInstrumentation",
+  "logType": "RundownInstrumentation",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Client-Licensing-Platform/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Direct3D10_1/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WMI-Activity/Trace",
+  "logType": "Trace",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-IME-JPLMP/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WinINet/WebSocket",
+  "logType": "WebSocket",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-AppHost/Internal",
+  "logType": "Internal",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WebcamProvider/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-MediaFoundation-MFReadWrite/SourceReader",
+  "logType": "SourceReader",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-AppCompat/Performance",
+  "logType": "Performance",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-FMS/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Shell-Shwebsvc",
+  "logType": "",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-ShimEngine/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-AppModel-State/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Crypto-RSAEnh/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-UIAnimation/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Battery/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-PerfTrack-MSHTML/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Dwm-Dwm/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Mobile-Broadband-Experience-Api-Internal/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-ATAPort/General",
+  "logType": "General",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Proximity-Common/Performance",
+  "logType": "Performance",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-osk/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Crypto-DSSEnh/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-StoreMgr/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-Registry/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-FileHistory-ConfigManager/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Wininit/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Services/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-LimitsManagement/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-IME-TCCORE/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Sysprep/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Shsvcs/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Search-ProtocolHandlers/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-COM/ExtensionCatalog",
+  "logType": "ExtensionCatalog",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-NetworkProvisioning/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-StorageManagement/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WebPlatStorage-Server",
+  "logType": "",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-FileHistory-Engine/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DirectShow-KernelSupport/Performance",
+  "logType": "Performance",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DeviceSetupManager/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-SruMon/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Mobile-Broadband-Experience-SmsApi/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-MediaFoundation-MFReadWrite/Transform",
+  "logType": "Transform",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-PlayToManager/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Runtime-Windows-Media/WinRTTranscode",
+  "logType": "WinRTTranscode",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Runtime-Windows-Media/WinRTAdaptiveMediaSource",
+  "logType": "WinRTAdaptiveMediaSource",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-IKEDBG/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Win32k/Render",
+  "logType": "Render",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Defrag-Core/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-TSF-msutb/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Diagnosis-Scripted/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-CAPI2/Catalog Database Debug",
+  "logType": "Catalog Database Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WCN-Config-Registrar/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-LanguagePackSetup/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-LiveId/Operational",
+  "logType": "Operational",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Shell-AppWizCpl/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-UxInit/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-HealthCenterCPL/Performance",
+  "logType": "Performance",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-PersistentMemory-PmemDisk/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-IME-OEDCompiler/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-ResetEng-Trace/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-OOBE-FirstLogonAnim/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WMPNSSUI/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-FileHistory-Service/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Crypto-RNG/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-VIRTDISK-Analytic",
+  "logType": "",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Direct3D11/PerfTiming",
+  "logType": "PerfTiming",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-NetworkProvider/Operational",
+  "logType": "Operational",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DisplaySwitch/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WiFiDisplay/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Mobile-Broadband-Experience-Api/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DLNA-Namespace/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-COM/CreateInstance",
+  "logType": "CreateInstance",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-SMBClient/ObjectStateDiagnostic",
+  "logType": "ObjectStateDiagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DCLocator/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Hyper-V-Hypervisor-Operational",
+  "logType": "",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-NetworkProfile/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Direct3D9/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-User-Loader/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Network-and-Sharing-Center/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-LinkLayerDiscoveryProtocol/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Tethering-Manager/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-PhotoAcq/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-BTH-BTHPORT/L2CAP",
+  "logType": "L2CAP",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-OobeLdr/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Data-Pdf/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-ADSI/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Dism-Cli/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-IME-KRAPI/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WinMDE/MDE",
+  "logType": "MDE",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Sdstor/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Shell-DefaultPrograms/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Diagnosis-WDC/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-AxInstallService/Log",
+  "logType": "Log",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WinURLMon/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-COM/Call",
+  "logType": "Call",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Networking-Correlation/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Windeploy/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WinML/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-SMBClient/HelperClassDiagnostic",
+  "logType": "HelperClassDiagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Dwm-Redir/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-Pep/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-SendTo/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DiagCpl/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-SrumTelemetry",
+  "logType": "",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WFP/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Win32k/UIPI",
+  "logType": "UIPI",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WLAN-Driver/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-SystemSettingsHandlers/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-MUI/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-UserPnp/SchedulerOperations",
+  "logType": "SchedulerOperations",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-UserPnp/DeviceMetadata/Debug",
+  "logType": "DeviceMetadata/Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DxgKrnl-Admin",
+  "logType": "",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Storage-Storport/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-LanguagePackSetup/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Hyper-V-Hypervisor-Admin",
+  "logType": "",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-HAL/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-IdCtrls/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-ResourcePublication/Tracing",
+  "logType": "Tracing",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Diagnosis-AdvancedTaskManager/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-SetupPlatform/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Runtime-Windows-Media/WinRTMediaStreamSource",
+  "logType": "WinRTMediaStreamSource",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-CoreWindow/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-CmiSetup/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-StorageSpaces-Driver/Performance",
+  "logType": "Performance",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Media-Streaming/MDE",
+  "logType": "MDE",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-PersistentMemory-ScmBus/Diagnose",
+  "logType": "Diagnose",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-SetupUGC/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-D3D10Level9/PerfTiming",
+  "logType": "PerfTiming",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-ApplicabilityEngine/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DisplayColorCalibration/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Direct3D12/PerfTiming",
+  "logType": "PerfTiming",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-OneCore-Setup/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-User Control Panel Performance/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-TTS/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Diagnosis-PCW/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Diagnosis-DPS/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-UIAutomationCore/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DeviceConfidence/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Win32k/Contention",
+  "logType": "Contention",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WCNWiz/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Subsys-Csr/Operational",
+  "logType": "Operational",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Hyper-V-NETVSC/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-ApphelpCache/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-OOBE-Machine-Core/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DxgKrnl-Operational",
+  "logType": "",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Networking-RealTimeCommunication/Tracing",
+  "logType": "Tracing",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Diagnosis-PCW/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Runtime/Error",
+  "logType": "Error",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Dism-Api/InternalAnalytic",
+  "logType": "InternalAnalytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-COMRuntime/MessageProcessing",
+  "logType": "MessageProcessing",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-PowerEfficiencyDiagnostics/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-ClearTypeTextTuner/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-VHDMP-Analytic",
+  "logType": "",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-NcdAutoSetup/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Proximity-Common/Informational",
+  "logType": "Informational",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Storage-ClassPnP/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-TaskbarCPL/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-IME-CandidateUI/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Win32k/Concurrency",
+  "logType": "Concurrency",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-CredUI/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-IoTrace/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-IME-Broker/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Diagnosis-MSDE/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Setup/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Websocket-Protocol-Component/Tracing",
+  "logType": "Tracing",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-VWiFi/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-MPS-DRV/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-ActionQueue/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-PersistentMemory-PmemDisk/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Diagnosis-DPS/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Runtime-Graphics/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Crashdump/Operational",
+  "logType": "Operational",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-Disk/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Application-Experience/Compatibility-Infrastructure-Debug",
+  "logType": "Compatibility-Infrastructure-Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-COMRuntime/Tracing",
+  "logType": "Tracing",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Tethering-Station/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-ProcessStateManager/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-StorDiag/Operational",
+  "logType": "Operational",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Hyper-V-Guest-Drivers/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-SetupQueue/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-ESE/IODiagnose",
+  "logType": "IODiagnose",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Partition/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-WDI/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-WDI/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-FileInfoMinifilter/Operational",
+  "logType": "Operational",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-D3D10Level9/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-IME-JPTIP/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-IME-TCTIP/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DxgKrnl/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DxgKrnl/Power",
+  "logType": "Power",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DxgKrnl/Contention",
+  "logType": "Contention",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-ShimEngine/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-SMBClient/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DirectSound/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-SMBServer/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-ntshrui-perf",
+  "logType": "",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WlanDlg/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Services-Svchost/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-IME-CustomerFeedbackManagerUI/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-AppCompat/General",
+  "logType": "General",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-CDROM/Operational",
+  "logType": "Operational",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Deplorch/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-IME-JPPRED/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-ATAPort/SATA-LPM",
+  "logType": "SATA-LPM",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Storage-ATAPort/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-System-Profile-HardwareId/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-MobilityCenter/Performance",
+  "logType": "Performance",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Compat-Appraiser/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-RadioManager/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-IME-JPSetting/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-XDV/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-ReadyBoost/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-OLEACC/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Shell-OpenWith/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-MUI/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-StateRepository/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WMI-Activity/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WinINet/UsageLog",
+  "logType": "UsageLog",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Disk/Operational",
+  "logType": "Operational",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Storage-Disk/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-BTH-BTHPORT/HCI",
+  "logType": "HCI",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-BootDiagnostics/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-NetworkBridge/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-AppModel-Runtime/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-AppModel-Runtime/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-SMBServer/Connectivity",
+  "logType": "Connectivity",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Diagnosis-WDI/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-DeviceUx/Informational",
+  "logType": "Informational",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Application-Experience/Program-Compatibility-Assistant/Trace",
+  "logType": "Program-Compatibility-Assistant/Trace",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-COMRuntime/Activations",
+  "logType": "Activations",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-AppXDeploymentServer/Restricted",
+  "logType": "Restricted",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Sdbus/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WinINet/Pca",
+  "logType": "Pca",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-PersistentMemory-Nvdimm/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-NetShell/Performance",
+  "logType": "Performance",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-OLEACC/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Crypto-CNG/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-PersistentMemory-ScmBus/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-UserAccountControl/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-FileHistory-UI-Events/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-IPNAT/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Diagnosis-Scripted/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-ASN1/Operational",
+  "logType": "Operational",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WUSA/Debug",
+  "logType": "Debug",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-StateRepository/Diagnostic",
+  "logType": "Diagnostic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-COM/FreeUnusedLibrary",
+  "logType": "FreeUnusedLibrary",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-COM/ApartmentUninitialize",
+  "logType": "ApartmentUninitialize",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-COM/ApartmentInitialize",
+  "logType": "ApartmentInitialize",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Direct3D12/Logging",
+  "logType": "Logging",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Kernel-ApphelpCache/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-AppSruProv",
+  "logType": "",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-WinHttp-Pca",
+  "logType": "",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-COM/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-IME-KRTIP/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ },
+ {
+  "logName": "Microsoft-Windows-Crypto-BCrypt/Analytic",
+  "logType": "Analytic",
+  "maxSizeBytes": 1048576,
+  "isEnabled": true
+ }
+]

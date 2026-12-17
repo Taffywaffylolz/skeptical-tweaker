@@ -41,10 +41,9 @@ object StaticResources {
         ) { (it.taskPath + it.taskName).lowercase() }
     }
     val logs: List<LogDto> by lazy {
-        merge(
-            load("catalog/logs.json", kotlinx.serialization.builtins.ListSerializer(LogDto.serializer())),
-            UniversalCatalog.logs,
-        ) { it.logName.lowercase() }
+        val base = load("catalog/logs.json", kotlinx.serialization.builtins.ListSerializer(LogDto.serializer()))
+        val universal = load("catalog/logs-universal.json", kotlinx.serialization.builtins.ListSerializer(LogDto.serializer()))
+        merge(merge(base, universal) { it.logName.lowercase() }, UniversalCatalog.logs) { it.logName.lowercase() }
     }
     val features: List<FeatureDto> by lazy {
         merge(

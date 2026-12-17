@@ -830,7 +830,7 @@ class AppState(val container: AppContainer) {
 
     // ================================================================ filtering
 
-    // Memoized base filter result so recompositions reuse the sorted list instead of re-scanning 2,500 tweaks.
+    // Memoized base filter result so recompositions reuse the sorted list instead of re-scanning 5,000+ tweaks.
     private var cacheSnapshot: CatalogSnapshot? = null
     private var cacheQuery: String = ""
     private var cacheCategory: TweakCategory? = null

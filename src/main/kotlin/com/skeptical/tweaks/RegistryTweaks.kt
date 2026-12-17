@@ -16,6 +16,7 @@ object RegistryTweaks {
             RegistryTweaksExtra2.tweaks() +
             RegistryTweaksPolicies.tweaks() +
             RegistryTweaksUniversalBrowsers.tweaks() +
-            RegistryTweaksUniversalSystem.tweaks()
+            RegistryTweaksUniversalSystem.tweaks() +
+            RegistryTweaksUniversalMore.tweaks()
     }
 }

@@ -64,5 +64,14 @@ object UniversalCatalog {
         "MicrosoftCorporationII.MicrosoftFamily",
         "Microsoft.Windows.Weather",
         "Microsoft.Windows.SkyDrive",
+        "Microsoft.Windows.Cortana",
+        "Microsoft.XboxIdentityProvider",
+        "Microsoft.VP9VideoExtensions",
+        "Microsoft.WebMediaExtensions",
+        "Microsoft.WebpImageExtension",
+        "Microsoft.RawImageExtension",
+        "Microsoft.AV1VideoExtension",
+        "Microsoft.HEVCVideoExtension",
+        "Microsoft.MPEG2VideoExtension",
     )
 }

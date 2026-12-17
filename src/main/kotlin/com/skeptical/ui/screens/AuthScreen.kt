@@ -144,8 +144,8 @@ fun AuthScreen(state: AppState) {
                     color = SkColors.TextSecondary, fontSize = 13.sp, lineHeight = 20.sp, modifier = Modifier.widthIn(max = 420.dp),
                 )
                 Spacer(Modifier.height(22.dp))
-                val catalogCount = state.catalogSnapshot?.total ?: 2500
-                BrandFeature(Icons.Rounded.Tune, "${if (state.catalogSnapshot != null) "$catalogCount" else "2,500+"} individual tweaks across services, tasks, events, power, network, apps and more")
+                val catalogCount = state.catalogSnapshot?.total ?: 5000
+                BrandFeature(Icons.Rounded.Tune, "${if (state.catalogSnapshot != null) "$catalogCount" else "5,000+"} individual tweaks across services, tasks, events, power, network, apps and more")
                 BrandFeature(Icons.Rounded.Backup, "Every applied change saves the previous state first, so it can be reverted")
                 BrandFeature(Icons.Rounded.AdminPanelSettings, "Live CPU, GPU, memory, storage and network monitoring from your actual hardware")
                 BrandFeature(

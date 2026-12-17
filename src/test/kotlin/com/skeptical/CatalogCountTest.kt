@@ -40,7 +40,7 @@ class CatalogCountTest {
     fun portableCatalogHasNoHostData() {
         val snapshot = CatalogAssembler.build(HostDiscovery(), firewallRules = emptyList(), includeDynamic = false)
         assertEquals(0, snapshot.duplicatesRemoved, "portable catalog must not contain duplicate ids")
-        assertTrue(snapshot.total >= 2350, "portable catalog has ${snapshot.total} tweaks, expected at least 2350")
+        assertTrue(snapshot.total >= 5000, "portable catalog has ${snapshot.total} tweaks, expected at least 5000")
 
         val hostOnlySources = setOf(
             TweakSource.NET_ADAPTER, TweakSource.DNS, TweakSource.IP_INTERFACE, TweakSource.NET_BINDING,
@@ -69,11 +69,12 @@ class CatalogCountTest {
 
         assertEquals(0, snapshot.duplicatesRemoved, "catalog must not contain duplicate ids")
         assertTrue(snapshot.total >= portable.total, "live catalog (${snapshot.total}) must include the portable catalog (${portable.total})")
-        assertTrue(snapshot.total >= 2500, "live catalog has ${snapshot.total} tweaks, expected at least 2500")
+        assertTrue(snapshot.total >= 5000, "live catalog has ${snapshot.total} tweaks, expected at least 5000")
         assertTrue(snapshot.tweaks.size == snapshot.tweaks.map { it.id }.toSet().size, "ids must be unique")
 
         val registryBased = snapshot.tweaks.count { it.source == TweakSource.REGISTRY || it.source == TweakSource.GAME }
-        assertTrue(registryBased <= 700, "registry-based tweaks: $registryBased, expected <= 700")
+        // Most registry tweaks are official vendor policy settings from the bundled templates.
+        assertTrue(registryBased <= 4000, "registry-based tweaks: $registryBased, expected <= 4000")
         assertComplete(snapshot.tweaks)
 
         println(snapshot.summary())

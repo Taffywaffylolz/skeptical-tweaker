@@ -31,8 +31,17 @@ object CatalogAssembler {
         firewallRules: List<FirewallRuleInfo> = resolveFirewallRules(discovery),
         includeDynamic: Boolean = true,
     ): CatalogSnapshot {
-        val all = ArrayList<Tweak>(3200)
+        val all = ArrayList<Tweak>(6000)
         all += RegistryTweaks.all
+        // Official policy settings from vendor templates. Skip any policy that writes the same
+        // target as a hand-written tweak so the catalog never carries two copies of one setting.
+        val existingTargets = all.asSequence()
+            .map { com.skeptical.models.TweakRules.resourceKey(it.spec) + "|" + com.skeptical.models.TweakRules.targetSignature(it.spec) }
+            .toHashSet()
+        for (t in RegistryTweaksGenerated.all) {
+            val target = com.skeptical.models.TweakRules.resourceKey(t.spec) + "|" + com.skeptical.models.TweakRules.targetSignature(t.spec)
+            if (existingTargets.add(target)) all += t
+        }
         all += StaticTweakFactory.serviceTweaks()
         all += StaticTweakFactory.featureTweaks()
         all += StaticTweakFactory.capabilityTweaks()
@@ -41,6 +50,7 @@ object CatalogAssembler {
         all += StaticTweakFactory.logTweaks()
         all += PowerTweaks.tweaks()
         all += PowerTweaksExtra.tweaks()
+        all += PowerTweaksExtra2.tweaks()
         all += TcpTweaks.tweaks()
         all += GameTweaks.tweaks()
         all += SystemTweaks.tweaks()
